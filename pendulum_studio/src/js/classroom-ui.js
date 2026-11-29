@@ -18,7 +18,7 @@
     preview.append(el('h3','이 자세에서는 몇 점일까요?'),el('p','슬라이더로 한 순간의 상태를 정해 보세요. 정책을 학습하거나 키트를 움직이지 않고, 현재 규칙의 점수만 계산합니다.','inquiry-note'));
     const workspace=el('div',undefined,'inquiry-work'),visual=el('div',undefined,'inquiry-visual'),controls=el('div',undefined,'inquiry-controls');workspace.append(visual,controls);preview.append(workspace);
     visual.innerHTML='<svg viewBox="0 0 240 190" role="img" aria-label="미리보기 진자 자세"><line x1="120" y1="185" x2="120" y2="20" stroke="#c7cfde" stroke-dasharray="4 4"/><rect x="96" y="105" width="48" height="8" rx="4" fill="#ccd5e5"/><line class="preview-rod" x1="120" y1="160" x2="120" y2="45" stroke="#3b6de4" stroke-width="7" stroke-linecap="round"/><circle class="preview-tip" cx="120" cy="45" r="10" fill="#eea437"/></svg>';
-    const score=el('strong','—','preview-score');score.setAttribute('aria-live','polite');visual.append(el('span','이 순간의 보상'),score);
+    const score=el('strong','—','preview-score');score.setAttribute('aria-live','polite');visual.append(el('span','이 순간의 점수'),score);
     const inputs={};
     for(const [key,label,min,max,step,value,unit] of [['phi','직립에서 기울기',-180,180,1,0,'°'],['w','진자 각속도',-25,25,.1,0,'rad/s'],['v','팔 각속도',-20,20,.1,0,'rad/s'],['u','모터 지령',-1,1,.01,0,''],['th','팔 각도',-180,180,1,0,'°']]){
       const line=el('label'),caption=el('span',label),out=el('output'),input=el('input');input.type='range';input.min=min;input.max=max;input.step=step;input.value=value;input.id='inquiry-'+key;input.setAttribute('aria-label',label);line.htmlFor=input.id;line.append(caption,out,input);controls.append(line);inputs[key]=input;
