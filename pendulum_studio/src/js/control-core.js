@@ -212,8 +212,8 @@
    * hardware to move to that initial pose or inject a simulated disturbance. */
   function buildHardwareConfig(C,raw) {
     const o=options(raw);
-    if(C.name!=='rev11' || Math.abs(1/C.ctrl_hz-.02)>1e-12 || Math.abs(C.tau_max-2.52)>1e-12)
-      throw Error('실물 제어기는 rev11 · 50 Hz · 2.52 N·m 기준에서만 내보낼 수 있습니다.');
+    if(C.name!=='rev22' || Math.abs(1/C.ctrl_hz-.02)>1e-12 || Math.abs(C.tau_max-2.52)>1e-12)
+      throw Error('실물 제어기는 rev22 · 50 Hz · 2.52 N·m 기준에서만 내보낼 수 있습니다.');
     if(typeof o.antiWindup!=='boolean')throw Error('누적 제한 설정을 확인해 주세요.');
     const lm=linearize(C);
     let exported;
@@ -226,7 +226,7 @@
       exported=o.method==='lqr'?{K:design.K.slice()}:
         {A:lm.A.map(row=>row.slice()),B:lm.B.slice(),Q:q,R:o.r,P:design.P.map(row=>row.slice()),N:o.horizon};
     }
-    const config={schema:1,kind:'furuta-classical',model:'rev11-control-lab-upright-v1',method:o.method,
+    const config={schema:1,kind:'furuta-classical',model:'rev22-control-lab-upright-v1',method:o.method,
       dt:lm.dt,tau_max:C.tau_max,limit:o.limit,state:['theta','upright_error','theta_dot','alpha_dot'],
       parameters:Object.fromEntries(Object.keys(defaults).map(key=>[key,o[key]])),controller:exported,swingup:buildSwingConfig(C)};
     function finite(value){

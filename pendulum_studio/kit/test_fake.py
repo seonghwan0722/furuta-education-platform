@@ -185,7 +185,7 @@ def main():
     try:
         c = Client(port)
         r = c.ask("H")
-        check("인사", r is not None and r.startswith("I furuta-rev11") and " v2" in r, r)
+        check("인사", r is not None and r.startswith("I furuta-rev22") and " v2" in r, r)
         r = c.ask("Q")
         check("상태(정책 없음)", r == "K idle - -", r)
         r, _, _, _ = c.run(5)
@@ -317,6 +317,19 @@ def main():
         out = finish(sv)
     stops = [x for x in out.splitlines() if "종료:" in x]
     print("    " + (stops[-1] if stops else "(정지 순서 출력 없음)"))
+
+    sv = server(host_dir, port + 6, ["--fake-break-s", "9"])
+    try:
+        c = Client(port + 6)
+        c.upload(raw)
+        r, T, M, lead = c.run(20)
+        check("진자가 부러지면 파손 감시로 정지 (브레이크 푼 뒤 9초에 엔코더 멈춤)",
+              r is not None and r.startswith("R END broken") and len(T) < 1000,
+              "%s, 상태 줄 %d개 (%.1f s), 시작까지 %.1f s" % (r, len(T), len(T) / 50.0, lead or -1))
+        c.close()
+    finally:
+        out = finish(sv)
+    print("    " + " / ".join(x.strip() for x in out.splitlines() if "부러짐" in x or "실행 끝" in x))
 
     print("\n%d / %d 통과" % (sum(res), len(res)))
     return 0 if all(res) else 1

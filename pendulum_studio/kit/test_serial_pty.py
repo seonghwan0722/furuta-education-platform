@@ -53,7 +53,7 @@ def main():
         tx("H")
         r = rx(3.0)
         print("인사:", r)
-        ok &= bool(r and r.startswith("I furuta-rev11") and " v2" in r)
+        ok &= bool(r and r.startswith("I furuta-rev22") and " v2" in r)
         t0 = time.time()
         tx("P BEGIN %d %s relu 1 6,64,64,1" % (len(raw) // 4, crc))
         b = base64.b64encode(raw).decode()

@@ -1,7 +1,7 @@
-/* 회전 도립 진자 rev11 의 동역학과 실기 경로.
+/* 회전 도립 진자 rev22 CAD 동역학과 6관측·50 Hz 교실용 장치 경로.
  *
- * 파이썬의 실기 보정 환경(s2r/s2r_env.py, S2REnv)과 같은 계산을 합니다. 상수는 s2r/export_app.py 가 MuJoCo 모델과
- * 조원 측정값에서 뽑아 assets/model.js 로 내보내고, s2r/check_app_physics.js 가 두 쪽의 결과를 비교합니다.
+ * 파이썬의 실기 보정 환경(s2r/s2r_env.py, S2REnv)과 같은 계산을 합니다. 강체 상수는 tools/export_rev22_model.py가 rev22 MuJoCo 관성 모델에서 추출합니다.
+ * 마찰·센서·지연은 기존 장치 보정 가정이며 새 rev22 실측값이 아닙니다. tests/rev22-model.test.cjs가 독립 MuJoCo 기준과 비교합니다.
  *
  * 동역학: 질량행렬은 진자 각도 a 에만 의존합니다.
  *   M00(a) = c0 + c1 cos a + c2 sin a + c3 cos 2a + c4 sin 2a + J      (J = 팔 축 모터 관성, 조건마다 다름)

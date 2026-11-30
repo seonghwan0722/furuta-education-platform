@@ -33,7 +33,7 @@
     formula: 'r = 1 − 0.3φ² − 0.008ω² − 0.002v² − 0.10u²\n    + 0.5 exp(−11.111111φ²) exp(−0.25ω²)', sources: realApp.sources,
     variables: realApp.variables, nodes: appReward(0.008, 0.10) };
   var rev22 = { name: '우리 rev22 PPO·SAC · 상태 보상 항 살펴보기',
-    why: 'rev22 PPO rwdef와 SAC가 공통으로 쓰는 상태 보상 항을 조립했습니다. 원래 학습에는 추가로 −2×회생량, −0.05×직전 지령과의 차이², 종료 벌점(PPO −300 / SAC −100)이 있습니다. 이 예제에는 그 항이 없으며 앱의 rev11 환경에서 상태 항을 비교하는 학습용 예제입니다. 전체 rev22 학습 보상·실물 정책을 재현하지 않습니다.',
+    why: 'rev22 PPO rwdef와 SAC가 공통으로 쓰는 상태 보상 항을 조립했습니다. 원래 학습에는 추가로 −2×회생량, −0.05×직전 지령과의 차이², 종료 벌점(PPO −300 / SAC −100)이 있습니다. 이 예제에는 그 항이 없으며 앱의 rev22 CAD 환경에서 상태 항을 비교하는 학습용 예제입니다. 전체 rev22 학습 보상·실물 정책을 재현하지 않습니다.',
     formula: 'n = exp(−(φ/0.15)²)\nr상태 = (1+cosφ)/2 + n exp(−ω²) − 0.02u²\n    − 0.15 max(0, |v|−9)² − 0.05nθ² − 0.2nv² − 0.05nω²\n    + 3 × [|φ|≤5° 그리고 |ω|≤0.5 rad/s]\nθ: −π~π로 감싼 팔 각도(rad) · 정지 직립: 5점\n원 학습: 100 Hz·1.5 A / 이 예제 실행: 현재 앱의 50 Hz·1.2 A',
     sources: [{ label: '공통 상태 보상 함수', url: repo + 'python_handoff/train_bench_torch.py' }, { label: 'rev22 보상 수정·학습 코드', url: repo + 'rev22_control/rl/code/train_rev22.py' }],
     variables: { A: '직립 근접도', B: '높이 점수', C: '변수 C', D: '변수 D' },

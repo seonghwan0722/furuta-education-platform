@@ -17,6 +17,7 @@ const {_electron:electron}=require(process.env.RUNTIME_NODE_MODULES+'/playwright
   assert.equal(await page.evaluate(()=>document.querySelector('#controlFrame').contentDocument.querySelectorAll('#records tr').length),3);
   assert.equal(await app.evaluate(({BrowserWindow})=>BrowserWindow.getAllWindows()[0].isVisible()),false);
   await page.evaluate(()=>document.querySelector('#controlFrame').contentDocument.querySelector('#back').click());
+  await page.locator('.gstep[data-step="1"]').click();
   await page.locator('#runPre').click();await page.waitForTimeout(200);await page.locator('#btnStop').click();
   assert.deepEqual(errors,[]);console.log('PASS '+(packaged?'packaged':'source')+' Electron: hidden launch, 3 controllers, original SAC playback, no renderer errors');
  }finally{

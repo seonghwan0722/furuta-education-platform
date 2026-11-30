@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
 const {chromium}=require(process.env.RUNTIME_NODE_MODULES+'/playwright');
-const root=path.resolve(__dirname,'../src'),out=path.resolve(__dirname,'../design/control_validation/ux');
+const root=path.resolve(__dirname,'../src'),out=process.env.BLOCK_SCREENSHOTS||path.resolve(__dirname,'../design/control_validation/ux');
 fs.mkdirSync(out,{recursive:true});
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.svg':'image/svg+xml'};
 const server=http.createServer((req,res)=>{const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);const file=path.resolve(root,'.'+(pathname==='/'?'/index.html':pathname));if(!file.startsWith(root+path.sep)){res.writeHead(403).end();return;}fs.readFile(file,(err,b)=>{if(err){res.writeHead(404).end();return;}res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream'});res.end(b);});});
@@ -58,7 +58,8 @@ const server=http.createServer((req,res)=>{const pathname=decodeURIComponent(new
   assert.ok(await f.locator('body').evaluate(e=>e.scrollWidth<=window.innerWidth+1));
   await f.locator('#back').click();await page.locator('#controlDialog').waitFor({state:'hidden'});
   await page.locator('#mControl').click();
-  await f.locator('#lessonTitle').filter({hasText:'PID'}).waitFor();
+  await f.locator('#lessonTitle').filter({hasText:'LMPC'}).waitFor();
+  await f.locator('[data-method=pid]').click();
   await f.locator('[data-lab-tab=notes]').click();
   assert.equal(await f.locator('#predict').inputValue(),'D를 더하면 흔들림이 줄 것 같다.');
   await f.locator('#back').click();

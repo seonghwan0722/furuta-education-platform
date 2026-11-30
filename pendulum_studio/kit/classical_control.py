@@ -5,7 +5,7 @@ State: [arm angle relative to captured home, wrapped upright error, arm rate,
 pendulum rate], radians and rad/s. Output: normalized torque; the caller must
 retain the existing real actuator/current/speed/braking restrictions.
 
-Design source is control-core.js, rev11-control-lab-upright-v1. Exporting its
+Design source is control-core.js, rev22-control-lab-upright-v1. Exporting its
 linearized design does not establish closed-loop stability on physical hardware.
 """
 import copy
@@ -17,7 +17,7 @@ import numpy as np
 
 MAX_CONFIG_BYTES = 32768
 STATE_NAMES = ['theta', 'upright_error', 'theta_dot', 'alpha_dot']
-MODEL = 'rev11-control-lab-upright-v1'
+MODEL = 'rev22-control-lab-upright-v1'
 
 
 class ControllerError(ValueError):
@@ -116,7 +116,7 @@ def _validate_parameters(config):
 
 
 class EnergySwing:
-    """Experimental energy/inverse-dynamics swing-up, using current rev11 data.
+    """Experimental energy/inverse-dynamics swing-up, using exported rev22 CAD model.
 
     Adapted structurally from furuta_platform/swingup.py EnergyTeacher. Its
     energy_gain=7000, kick_accel=35 and damping_gain=1.5 are inherited design
