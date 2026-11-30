@@ -1,0 +1,134 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff;font-family:'Noto Sans KR',sans-serif}
+.sheet{width:1800px;height:1060px;position:relative;background:#fff}
+svg text{font-family:'Noto Sans KR',sans-serif}
+.mono{font-family:'JetBrains Mono',monospace}
+</style></head><body><div class="sheet"><svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1060" viewBox="0 0 1800 1060"><rect x="0" y="0" width="1800" height="78" fill="#263238"/>
+<text x="30" y="50" font-size="29.4" font-weight="700" text-anchor="start" fill="#ffffff" class="">Furuta 회전 역진자 — 최종 하드웨어 배선도 (rev4c, 블록 단위)</text>
+<text x="1770" y="32" font-size="14.7" font-weight="500" text-anchor="end" fill="#eceff1" class="">Raspberry Pi 5 + RMD-X6 CAN 직접 구동 · 48 V</text>
+<text x="1770" y="58" font-size="14.7" font-weight="700" text-anchor="end" fill="#ffd54f" class="">2026-11-29 · 주황 점선 = 미확인 항목</text>
+<rect x="320" y="90" width="1180" height="200" rx="10" fill="#f3f8fc" stroke="#b0bec5" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="332" y="112" font-size="17.9" font-weight="700" text-anchor="start" fill="#455a64" class="">회전부 — Arm(출력축)과 함께 회전</text>
+<rect x="320" y="300" width="1180" height="248" rx="10" fill="#f6f6f6" stroke="#b0bec5" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="332" y="322" font-size="17.9" font-weight="700" text-anchor="start" fill="#455a64" class="">기둥·모터 고정부</text>
+<rect x="320" y="560" width="1180" height="470" rx="10" fill="#fbf8f3" stroke="#b0bec5" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="1200" y="582" font-size="17.9" font-weight="700" text-anchor="start" fill="#455a64" class="">받침(베이스)·전장부 — 고정</text>
+<rect x="30" y="90" width="270" height="940" rx="10" fill="#ffffff" stroke="#b0bec5" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="42" y="112" font-size="17.9" font-weight="700" text-anchor="start" fill="#455a64" class="">외부</text>
+<rect x="1520" y="90" width="250" height="940" rx="10" fill="#ffffff" stroke="#b0bec5" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="1532" y="112" font-size="17.9" font-weight="700" text-anchor="start" fill="#455a64" class="">외부</text>
+<text x="50" y="140" font-size="17.9" font-weight="700" text-anchor="start" fill="#455a64" class="">범례</text>
+<polyline points="50,166 88,166" fill="none" stroke="#8d6e63" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="98" y="170" font-size="15.4" font-weight="400" text-anchor="start" fill="#1d2327" class="">AC 220 V (L·N·FG)</text>
+<polyline points="50,194 88,194" fill="none" stroke="#d32f2f" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="98" y="198" font-size="15.4" font-weight="400" text-anchor="start" fill="#1d2327" class="">DC 48 V (+V, 직결)</text>
+<polyline points="50,222 88,222" fill="none" stroke="#263238" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="98" y="226" font-size="15.4" font-weight="400" text-anchor="start" fill="#1d2327" class="">48 V 귀환 (−V) · 공통 GND</text>
+<polyline points="50,250 88,250" fill="none" stroke="#6a1b9a" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="98" y="254" font-size="15.4" font-weight="400" text-anchor="start" fill="#1d2327" class="">CAN_H</text>
+<polyline points="50,278 88,278" fill="none" stroke="#ab47bc" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="98" y="282" font-size="15.4" font-weight="400" text-anchor="start" fill="#1d2327" class="">CAN_L</text>
+<polyline points="50,306 88,306" fill="none" stroke="#1565c0" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="98" y="310" font-size="15.4" font-weight="400" text-anchor="start" fill="#1d2327" class="">I²C-1 4선(3V3·GND·SDA·SCL)</text>
+<polyline points="50,334 88,334" fill="none" stroke="#ef6c00" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="98" y="338" font-size="15.4" font-weight="400" text-anchor="start" fill="#1d2327" class="">USB-C (5 V 전원 + 데이터)</text>
+<rect x="50" y="400" width="230" height="46" rx="6" fill="#fffbea" stroke="#f9a825" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="165" y="429" font-size="16.6" font-weight="700" text-anchor="middle" fill="#6d4c41" class="">주황 점선 = 미확인</text>
+<rect x="1220" y="112" width="250" height="160" rx="6" fill="#fafcfd" stroke="#37474f" stroke-width="1.6"/>
+<text x="1345.0" y="140" font-size="19.2" font-weight="700" text-anchor="middle" fill="#1d2327" class="">AS5600 (진자 각도)</text>
+<text x="1345.0" y="166" font-size="15.4" font-weight="400" text-anchor="middle" fill="#37474f" class="">Seeed Grove AS5600 · 12 bit</text>
+<text x="1345.0" y="187" font-size="16.0" font-weight="700" text-anchor="middle" fill="#b71c1c" class="">I²C 0x36 · VCC 3.3 V</text>
+<text x="1345.0" y="208" font-size="15.4" font-weight="400" text-anchor="middle" fill="#37474f" class="">진자 축 자석 Ø8 마주봄</text>
+<text x="1345.0" y="229" font-size="15.4" font-weight="400" text-anchor="middle" fill="#37474f" class="">Arm 끝 진자 축에 장착</text>
+<text x="700" y="150" font-size="17.9" font-weight="500" text-anchor="middle" fill="#455a64" class="">Arm (rev22 ㄱ자 암-진자, 무한 회전)</text>
+<path d="M480,190 H940" stroke="#90a4ae" stroke-width="10" stroke-linecap="round"/>
+<path d="M940,190 V250" stroke="#90a4ae" stroke-width="6" stroke-linecap="round"/>
+<rect x="960" y="236" width="260" height="186" rx="6" fill="#eef4f8" stroke="#37474f" stroke-width="1.6"/>
+<line x1="960" y1="290" x2="1220" y2="290" stroke="#90a4ae" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="1090" y="264" font-size="15.4" font-weight="500" text-anchor="middle" fill="#455a64" class="">슬립링 회전자</text>
+<text x="1090" y="322" font-size="19.2" font-weight="700" text-anchor="middle" fill="#1d2327" class="">슬립링</text>
+<text x="1090" y="347" font-size="15.4" font-weight="700" text-anchor="middle" fill="#455a64" class="">모터 중공축 통과</text>
+<text x="1090" y="371" font-size="15.4" font-weight="400" text-anchor="middle" fill="#455a64" class="">사용 4채널: 3V3·GND·SDA·SCL</text>
+<text x="1090" y="410" font-size="15.4" font-weight="500" text-anchor="middle" fill="#455a64" class="">슬립링 고정자</text>
+<rect x="1228" y="314" width="215.68" height="23" rx="11" fill="#f9a825"/>
+<text x="1335.84" y="332" font-size="14.1" font-weight="700" text-anchor="middle" fill="#3e2723" class="">총 채널 수·형번 미확인</text>
+<rect x="370" y="330" width="320" height="205" rx="6" fill="#fafcfd" stroke="#37474f" stroke-width="1.6"/>
+<text x="530.0" y="358" font-size="19.2" font-weight="700" text-anchor="middle" fill="#1d2327" class="">RMD-X6-P20-60-E</text>
+<text x="530.0" y="384" font-size="15.4" font-weight="400" text-anchor="middle" fill="#37474f" class="">MYACTUATOR · 감속비 19.612</text>
+<text x="530.0" y="405" font-size="16.0" font-weight="700" text-anchor="middle" fill="#b71c1c" class="">48 V · CAN 1 Mbps</text>
+<text x="530.0" y="426" font-size="15.4" font-weight="400" text-anchor="middle" fill="#37474f" class="">드라이버·FOC·출력축 엔코더 내장</text>
+<text x="530.0" y="447" font-size="15.4" font-weight="400" text-anchor="middle" fill="#37474f" class="">CAN ID 요청 0x141 / 응답 0x241</text>
+<text x="530.0" y="468" font-size="15.4" font-weight="400" text-anchor="middle" fill="#37474f" class="">전류 지령 0xA1 (0.01 A/LSB, ±1.5 A 사용)</text>
+<text x="530.0" y="489" font-size="15.4" font-weight="400" text-anchor="middle" fill="#37474f" class="">1.2 A ≈ 2.52 N·m (Kt≈2.1 N·m/A)</text>
+<rect x="690" y="344" width="184.96" height="23" rx="11" fill="#f9a825"/>
+<text x="782.48" y="362" font-size="14.1" font-weight="700" text-anchor="middle" fill="#3e2723" class="">브레이크 유무 미확인</text>
+<rect x="690" y="370" width="215.68" height="23" rx="11" fill="#f9a825"/>
+<text x="797.84" y="388" font-size="14.1" font-weight="700" text-anchor="middle" fill="#3e2723" class="">커넥터·전선 규격 미확인</text>
+<rect x="340" y="700" width="270" height="170" rx="6" fill="#fafcfd" stroke="#37474f" stroke-width="1.6"/>
+<text x="475.0" y="728" font-size="19.2" font-weight="700" text-anchor="middle" fill="#1d2327" class="">MEAN WELL LRS-350-48</text>
+<text x="475.0" y="754" font-size="15.4" font-weight="400" text-anchor="middle" fill="#37474f" class="">AC 입력 L · N · FG</text>
+<text x="475.0" y="775" font-size="16.0" font-weight="700" text-anchor="middle" fill="#b71c1c" class="">출력 48 V · 7.3 A (350 W)</text>
+<text x="475.0" y="796" font-size="15.4" font-weight="400" text-anchor="middle" fill="#37474f" class="">+V / −V 단자</text>
+<rect x="620" y="905" width="250" height="100" rx="6" fill="#fdecea" stroke="#c62828" stroke-width="2.2"/>
+<text x="745" y="935" font-size="19.2" font-weight="700" text-anchor="middle" fill="#b71c1c" class="">⚠ 퓨즈·비상정지 없음</text>
+<text x="745" y="960" font-size="15.4" font-weight="700" text-anchor="middle" fill="#b71c1c" class="">PSU 48 V가 RMD에 직결</text>
+<text x="745" y="984" font-size="15.4" font-weight="400" text-anchor="middle" fill="#5d4037" class="">정지는 SW 인터록·0x80·AC 차단</text>
+<rect x="890" y="655" width="330" height="235" rx="6" fill="#fafcfd" stroke="#37474f" stroke-width="1.6"/>
+<text x="1055.0" y="683" font-size="19.2" font-weight="700" text-anchor="middle" fill="#1d2327" class="">Raspberry Pi 5  +  CAN HAT</text>
+<text x="1055.0" y="709" font-size="15.4" font-weight="400" text-anchor="middle" fill="#37474f" class="">64비트 Raspberry Pi OS</text>
+<text x="1055.0" y="730" font-size="15.4" font-weight="400" text-anchor="middle" fill="#37474f" class="">정책 20 ms(50 Hz) · 제어 슬롯 10 ms</text>
+<text x="1055.0" y="751" font-size="15.4" font-weight="400" text-anchor="middle" fill="#37474f" class="">SEENGREAT RS485 Dual CAN HAT</text>
+<text x="1055.0" y="772" font-size="15.4" font-weight="400" text-anchor="middle" fill="#37474f" class="">MCP2515 ×2 (8 MHz) → can0 사용</text>
+<text x="1055.0" y="793" font-size="16.0" font-weight="700" text-anchor="middle" fill="#b71c1c" class="">Classical CAN 1 Mbps</text>
+<text x="1055.0" y="814" font-size="16.0" font-weight="700" text-anchor="middle" fill="#b71c1c" class="">I²C-1: AS5600 + 기울기 IMU 공유</text>
+<text x="1055.0" y="835" font-size="16.0" font-weight="700" text-anchor="middle" fill="#b71c1c" class="">USB-C: 노트북에서 전원+데이터</text>
+<rect x="1240" y="905" width="255" height="120" rx="6" fill="#fafcfd" stroke="#37474f" stroke-width="1.6"/>
+<text x="1367.5" y="933" font-size="19.2" font-weight="700" text-anchor="middle" fill="#1d2327" class="">기울기 센서 (MPU6500)</text>
+<text x="1367.5" y="959" font-size="15.4" font-weight="400" text-anchor="middle" fill="#37474f" class="">받침 위 설치 · 6축 가속도·자이로</text>
+<text x="1367.5" y="980" font-size="16.0" font-weight="700" text-anchor="middle" fill="#b71c1c" class="">I²C 0x68 · VCC 3.3 V</text>
+<text x="1367.5" y="1001" font-size="15.4" font-weight="400" text-anchor="middle" fill="#37474f" class="">2° 0.1 s 지속 → 정지</text>
+<rect x="55" y="735" width="220" height="95" rx="6" fill="#fafcfd" stroke="#37474f" stroke-width="1.6"/>
+<text x="165.0" y="763" font-size="19.2" font-weight="700" text-anchor="middle" fill="#1d2327" class="">벽 콘센트</text>
+<text x="165.0" y="789" font-size="15.4" font-weight="400" text-anchor="middle" fill="#37474f" class="">AC 220 V 60 Hz</text>
+<text x="165.0" y="810" font-size="15.4" font-weight="400" text-anchor="middle" fill="#37474f" class="">접지(FG) 포함</text>
+<rect x="1545" y="655" width="205" height="150" rx="6" fill="#fafcfd" stroke="#37474f" stroke-width="1.6"/>
+<text x="1647.5" y="683" font-size="19.2" font-weight="700" text-anchor="middle" fill="#1d2327" class="">학생용 노트북</text>
+<text x="1647.5" y="709" font-size="15.4" font-weight="400" text-anchor="middle" fill="#37474f" class="">RL 블록 실험실 앱</text>
+<text x="1647.5" y="730" font-size="15.4" font-weight="400" text-anchor="middle" fill="#37474f" class="">학습·정책 배포</text>
+<text x="1647.5" y="751" font-size="16.0" font-weight="700" text-anchor="middle" fill="#b71c1c" class="">USB로 Pi 전원+데이터</text>
+<polyline points="275,782 340,782" fill="none" stroke="#8d6e63" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="274.8112" y="755.92" width="66.3776" height="22.08" rx="3" fill="#fff" opacity="0.92"/>
+<text x="308" y="770" font-size="14.1" font-weight="700" text-anchor="middle" fill="#8d6e63" class="">L·N·FG</text>
+<polyline points="440,700 440,520" fill="none" stroke="#d32f2f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="446" y="604.64" width="90.1856" height="23.36" rx="3" fill="#fff" opacity="0.92"/>
+<text x="448" y="620" font-size="15.4" font-weight="700" text-anchor="start" fill="#d32f2f" class="">+48 V 직결</text>
+<polyline points="560,700 560,520" fill="none" stroke="#263238" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="564" y="564.64" width="33.0464" height="23.36" rx="3" fill="#fff" opacity="0.92"/>
+<text x="566" y="580" font-size="15.4" font-weight="700" text-anchor="start" fill="#263238" class="">−V</text>
+<polyline points="890,700 625,700 625,520" fill="none" stroke="#6a1b9a" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="890,724 652,724 652,520" fill="none" stroke="#ab47bc" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="729.192" y="676.64" width="61.616" height="23.36" rx="3" fill="#fff" opacity="0.92"/>
+<text x="760" y="692" font-size="15.4" font-weight="700" text-anchor="middle" fill="#6a1b9a" class="">CAN_H</text>
+<rect x="657.768" y="728.64" width="204.464" height="23.36" rx="3" fill="#fff" opacity="0.92"/>
+<text x="760" y="744" font-size="15.4" font-weight="700" text-anchor="middle" fill="#ab47bc" class="">CAN_L  (꼬임선, 1 Mbps)</text>
+<rect x="640" y="771" width="246.4" height="23" rx="11" fill="#f9a825"/>
+<text x="763.2" y="789" font-size="14.1" font-weight="700" text-anchor="middle" fill="#3e2723" class="">120 Ω 종단 위치 미확인</text>
+<polyline points="890,840 610,840" fill="none" stroke="#263238" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="610" cy="840" r="4.5" fill="#263238"/>
+<rect x="647.768" y="816.64" width="204.464" height="23.36" rx="3" fill="#fff" opacity="0.92"/>
+<text x="750" y="832" font-size="15.4" font-weight="700" text-anchor="middle" fill="#263238" class="">CAN HAT GND → PSU −V</text>
+<polyline points="1090,655 1090,422" fill="none" stroke="#1565c0" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1096" y="504.64" width="166.3712" height="23.36" rx="3" fill="#fff" opacity="0.92"/>
+<text x="1098" y="520" font-size="15.4" font-weight="700" text-anchor="start" fill="#1565c0" class="">I²C-1 4선 (기둥 내부)</text>
+<polyline points="1090,236 1090,190 1220,190" fill="none" stroke="#1565c0" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1098" y="166.64" width="90.1856" height="23.36" rx="3" fill="#fff" opacity="0.92"/>
+<text x="1100" y="182" font-size="15.4" font-weight="700" text-anchor="start" fill="#1565c0" class="">Grove 4선</text>
+<polyline points="1220,860 1230,860 1230,965 1240,965" fill="none" stroke="#1565c0" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1545,735 1220,735" fill="none" stroke="#ef6c00" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1306.576" y="711.64" width="156.848" height="23.36" rx="3" fill="#fff" opacity="0.92"/>
+<text x="1385" y="727" font-size="15.4" font-weight="700" text-anchor="middle" fill="#ef6c00" class="">USB-C 5 V + 데이터</text>
+<rect x="1250" y="759" width="261.76" height="23" rx="11" fill="#f9a825"/>
+<text x="1380.88" y="777" font-size="14.1" font-weight="700" text-anchor="middle" fill="#3e2723" class="">노트북 USB 공급 전류 확인</text>
+<text x="340" y="1050" font-size="14.1" font-weight="400" text-anchor="start" fill="#607d8b" class="">출처: 최종 하드웨어 구성표(11-29), 성환 확인(11-29: 센서 3.3 V, 노트북 USB 전원, HAT GND→PSU, 퓨즈·비상정지 없음), handoff_pi_motor_20261119.md, rev22 backend_hw.py</text></svg></div></body></html>

@@ -1,0 +1,366 @@
+{
+ "created": "2026-11-29 16:30:21",
+ "plan": {
+  "name": "rev22 PID/LQR/LMPC hardware tuning (model fitted to 11-28 SAC/PPO logs); variants are added by tune.py",
+  "seed": 22,
+  "policies": {
+   "PID_v0": {
+    "kind": "classic",
+    "file": "classic_lqr_hwid.npz",
+    "gates": {
+     "brakeMax": 0.2,
+     "v1": 8,
+     "v2": 12,
+     "mode": "pid"
+    }
+   },
+   "LQR_v0": {
+    "kind": "classic",
+    "file": "classic_lqr_hwid.npz",
+    "gates": {
+     "brakeMax": 0.2,
+     "v1": 8,
+     "v2": 12,
+     "mode": "lqr"
+    }
+   },
+   "LMPC_v0": {
+    "kind": "classic",
+    "file": "classic_lmpc_hwid.npz",
+    "gates": {
+     "brakeMax": 0.2,
+     "v1": 8,
+     "v2": 12,
+     "mode": "lmpc",
+     "slewBal": 0.3,
+     "predExtra": 5
+    }
+   },
+   "SAC_Py": {
+    "kind": "mlp",
+    "file": "rev22_sac_python_ck0100.npz"
+   }
+  },
+  "anchor": "L0_정상",
+  "conditions": {
+   "L0_정상": {
+    "n_fixed": 1
+   },
+   "hold60": {
+    "fixed_T": 60,
+    "n_fixed": 1
+   }
+  },
+  "skip": {
+   "PID_v0": [
+    "hold60"
+   ],
+   "LQR_v0": [
+    "L0_정상",
+    "hold60"
+   ],
+   "LMPC_v0": [
+    "L0_정상",
+    "hold60"
+   ],
+   "SAC_Py": [
+    "L0_정상",
+    "hold60"
+   ]
+  },
+  "decision": {
+   "p0": 0.5,
+   "p1": 0.9,
+   "alpha": 0.1,
+   "beta": 0.1,
+   "n_min": 1,
+   "anchor_n_min": 5,
+   "n_max": 10,
+   "push_n": 3
+  },
+  "sentinel": {
+   "cell": "SAC_Py|L0_정상",
+   "every": 1000000,
+   "max_fail_streak": 2
+  },
+  "max_invalid_streak": 3,
+  "reset": {
+   "settler": true,
+   "settler_gains": {
+    "k": 0.15,
+    "ka": 0.15,
+    "kp": 1.5,
+    "umax": 0.45
+   },
+   "settle_max_s": 40,
+   "settle_spread_counts": 6,
+   "home_tol_deg": 10,
+   "min_rest_s": 20,
+   "temp_max_c": 48,
+   "temp_rise_max_c": 8,
+   "zero_guard_deg": 5.0,
+   "knock": {
+    "cur_A": 0.6,
+    "pulse_s": 0.2,
+    "max_tries": 3,
+    "wait_s": 3.0
+   },
+   "hang_tol_counts": 60,
+   "still_max_s": 300
+  },
+  "trial": {
+   "T": 30,
+   "T_push": 60,
+   "hold_s": 5,
+   "reach_max_s": 10,
+   "post_s": 5,
+   "arm_lim": 15,
+   "pend_lim": 25,
+   "T_team": 15
+  },
+  "push": {
+   "levels_nm": [
+    0.5,
+    -0.5,
+    1.0,
+    -1.0,
+    1.5,
+    -1.5,
+    2.0,
+    -2.0
+   ],
+   "pulse_s": 0.1,
+   "recover_s": 6
+  },
+  "calibration": {
+   "reps": 3,
+   "pulse_A": 0.6,
+   "pulse_steps": 15,
+   "watch_steps": 50,
+   "early_steps": 15,
+   "min_arm_deg": 1.0,
+   "min_pend_counts": 3
+  },
+  "compute_budget_ms": 6.0,
+  "hardware": {
+   "pi_host_dir": "/home/pi/rev11_s2r/pi_host",
+   "motor_id": 1,
+   "can_channel": "can0",
+   "i2c_bus": 1,
+   "miss_tolerance": 2,
+   "imu_stop_deg": 2.0
+  },
+  "sim": {
+   "stiction": 0.0,
+   "pend_coulomb": 0.001,
+   "zero_error_counts": 0,
+   "seed": 3
+  },
+  "criterion": "team",
+  "team": {
+   "upright_deg": 10.0,
+   "stand_hold_s": 0.5,
+   "stand_max_s": 5.0,
+   "tail_s": 2.0,
+   "tail_frac": 0.9,
+   "accept": {
+    "n": 5,
+    "E15_min": 5,
+    "E16_min": 5,
+    "strict_min": 5,
+    "hold60_n": 3
+   },
+   "rung_criterion": "E15",
+   "with_strict": true
+  }
+ },
+ "calib": {
+  "arm_sign": 1,
+  "pend_sign": -1,
+  "cur_sign": 1,
+  "pulses": [
+   {
+    "sign": 1,
+    "d_arm_deg": 14.509999999999991,
+    "d_pend_counts": -50
+   },
+   {
+    "sign": -1,
+    "d_arm_deg": -19.440000000000055,
+    "d_pend_counts": 75
+   },
+   {
+    "sign": 1,
+    "d_arm_deg": 20.199999999999932,
+    "d_pend_counts": -76
+   },
+   {
+    "sign": -1,
+    "d_arm_deg": -20.210000000000036,
+    "d_pend_counts": 76
+   },
+   {
+    "sign": 1,
+    "d_arm_deg": 20.25999999999999,
+    "d_pend_counts": -76
+   },
+   {
+    "sign": -1,
+    "d_arm_deg": -20.449999999999932,
+    "d_pend_counts": 77
+   }
+  ],
+  "time": "2026-11-29 16:31:06",
+  "home_a92": 534.33,
+  "hang_raw": 1039.857142857143,
+  "rests": [
+   1040.0,
+   1039.0,
+   1040.0,
+   1040.0,
+   1040.0,
+   1040.0,
+   1040.0
+  ]
+ },
+ "trials": [
+  {
+   "cell": "PID_v0|L0_정상",
+   "sentinel": false,
+   "valid": true,
+   "passed": true,
+   "rung_pass": true,
+   "strict_pass": true,
+   "team": {
+    "stand_s": 1.04,
+    "E15": true,
+    "E16": true,
+    "falls": 0,
+    "sway_rms_deg": 1.0157645360777787,
+    "arm_rev_per_min": 0.32934362934362965,
+    "iq_mean": 0.2605092592592594,
+    "iq_mean_turns": null,
+    "temp_last": 30,
+    "imu_max": 0.23,
+    "E17": null
+   },
+   "reach_s": 1.2699999999999998,
+   "interlock": null,
+   "upright_end": true,
+   "wjit": 0.1790306129213644,
+   "max_arm": 11.746065865921837,
+   "regen_J": 0.504,
+   "sat_pct": 5.866666666666666,
+   "Irms": 0.5109461158804651,
+   "t_ctrl_ms_p99": 0.10846348995755761,
+   "late_ms_p99": 0.0,
+   "no_start": false,
+   "pushes": [],
+   "pre": {
+    "hang": 1040.2071450362591,
+    "rest_dev_deg": 0.16,
+    "temp": 30,
+    "settle_s": 29.7,
+    "cool_s": 0
+   },
+   "end": "2026-11-29 16:31:53",
+   "file": "trials/PID_v0__L0_정상/run_0001.csv",
+   "id": 1
+  },
+  {
+   "cell": "LQR_v0|L0_정상",
+   "sentinel": false,
+   "valid": true,
+   "passed": true,
+   "rung_pass": true,
+   "strict_pass": true,
+   "team": {
+    "stand_s": 1.24,
+    "E15": true,
+    "E16": true,
+    "falls": 0,
+    "sway_rms_deg": 0.8258481499804958,
+    "arm_rev_per_min": -0.018823529411764697,
+    "iq_mean": 0.31883228840125366,
+    "iq_mean_turns": null,
+    "temp_last": 30,
+    "imu_max": 0.172,
+    "E17": null
+   },
+   "reach_s": 1.4500000000000004,
+   "interlock": null,
+   "upright_end": true,
+   "wjit": 0.1526854239810584,
+   "max_arm": 11.798425743481667,
+   "regen_J": 0.535,
+   "sat_pct": 6.0,
+   "Irms": 0.5612783623123204,
+   "t_ctrl_ms_p99": 0.10842797000805149,
+   "late_ms_p99": 0.0,
+   "no_start": false,
+   "pushes": [],
+   "pre": {
+    "hang": 1039.997459914528,
+    "rest_dev_deg": 0.09,
+    "temp": 29,
+    "settle_s": 14.3,
+    "cool_s": 0
+   },
+   "end": "2026-11-29 16:32:37",
+   "file": "trials/LQR_v0__L0_정상/run_0002.csv",
+   "id": 2
+  },
+  {
+   "cell": "LMPC_v0|L0_정상",
+   "sentinel": false,
+   "valid": true,
+   "passed": true,
+   "rung_pass": true,
+   "strict_pass": true,
+   "team": {
+    "stand_s": 1.09,
+    "E15": true,
+    "E16": true,
+    "falls": 0,
+    "sway_rms_deg": 0.721758724507537,
+    "arm_rev_per_min": 3.7683462532299754,
+    "iq_mean": 0.23274980635166534,
+    "iq_mean_turns": null,
+    "temp_last": 30,
+    "imu_max": 0.076,
+    "E17": null
+   },
+   "reach_s": 1.2500000000000002,
+   "interlock": null,
+   "upright_end": true,
+   "wjit": 0.14592928757348425,
+   "max_arm": 11.3271868454432,
+   "regen_J": 0.434,
+   "sat_pct": 3.4,
+   "Irms": 0.42758897709521726,
+   "t_ctrl_ms_p99": 0.8395599200730419,
+   "late_ms_p99": 0.0,
+   "no_start": false,
+   "pushes": [],
+   "pre": {
+    "hang": 1039.9981084423205,
+    "rest_dev_deg": 0.18,
+    "temp": 30,
+    "settle_s": 13.7,
+    "cool_s": 0
+   },
+   "end": "2026-11-29 16:33:21",
+   "file": "trials/LMPC_v0__L0_정상/run_0003.csv",
+   "id": 3
+  }
+ ],
+ "block": 3,
+ "pending": [],
+ "counted_since_sentinel": 3,
+ "sentinel_fail_streak": 0,
+ "invalid_streak": 0,
+ "skipped": {},
+ "T0": 30,
+ "status": "done",
+ "last_end_wall": 1795970001.520494
+}
