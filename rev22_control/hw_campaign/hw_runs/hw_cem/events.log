@@ -1,0 +1,120 @@
+[2026-11-28 16:24:28] calib rep0 pulse +0.60 A: arm +23.46 deg, pendulum early -90 counts
+[2026-11-28 16:24:37] calib rep0 pulse -0.60 A: arm -24.94 deg, pendulum early +96 counts
+[2026-11-28 16:24:47] calib rep1 pulse +0.60 A: arm +25.28 deg, pendulum early -99 counts
+[2026-11-28 16:24:56] calib rep1 pulse -0.60 A: arm -25.31 deg, pendulum early +98 counts
+[2026-11-28 16:25:06] calib rep2 pulse +0.60 A: arm +24.55 deg, pendulum early -95 counts
+[2026-11-28 16:25:15] calib rep2 pulse -0.60 A: arm -25.48 deg, pendulum early +98 counts
+[2026-11-28 16:25:21] campaign pendulum zero 3220.3 counts, rests spread 3 counts
+[2026-11-28 16:25:21] calibration: {'arm_sign': 1, 'pend_sign': -1, 'cur_sign': 1, 'pulses': [{'sign': 1, 'd_arm_deg': 23.460000000000036, 'd_pend_counts': -90}, {'sign': -1, 'd_arm_deg': -24.940000000000055, 'd_pend_counts': 96}, {'sign': 1, 'd_arm_deg': 25.279999999999745, 'd_pend_counts': -99}, {'sign': -1, 'd_arm_deg': -25.309999999999945, 'd_pend_counts': 98}, {'sign': 1, 'd_arm_deg': 24.550000000000182, 'd_pend_counts': -95}, {'sign': -1, 'd_arm_deg': -25.480000000000018, 'd_pend_counts': 98}], 'time': '2026-11-28 16:25:21', 'home_a92': -3874.37, 'hang_raw': 3220.285714285714, 'rests': [3220.0, 3221.0, 3220.0, 3222.0, 3219.0, 3221.0, 3219.0]}
+[2026-11-28 16:26:09] #1 CEM|L0_정상 (sentinel): PASS reach 1.3300000000000003 max_arm 9.0 regen 0.197 T 44 -> cell 계속 (n=0)
+[2026-11-28 16:26:09] practice finished (trials are marked sentinel, not counted)
+[2026-11-28 16:26:30] CEM compute on this machine: median 3.40 ms, p99 3.60 ms (budget 6.0 ms)
+[2026-11-28 16:26:30] block 1: 7 cells
+[2026-11-28 16:27:00] #2 CEM|L2_준준극한: FAIL reach None max_arm 13.3 regen 0.225 T 44 -> cell 계속 (n=1)
+[2026-11-28 16:27:45] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 16:29:08] #3 CEM|hold60: PASS reach 1.6100000000000005 max_arm 9.6 regen 0.329 T 44 -> cell 계속 (n=1)
+[2026-11-28 16:29:53] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 16:30:30] #4 CEM|L4_극한: FAIL reach None max_arm 9.9 regen 0.282 T 45 -> cell 계속 (n=1)
+[2026-11-28 16:31:15] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 16:31:52] #5 CEM|L1_미세: PASS reach 1.4900000000000004 max_arm 9.3 regen 0.224 T 45 -> cell 계속 (n=1)
+[2026-11-28 16:32:37] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 16:33:36] #6 CEM|push: PASS reach 3.0299999999999994 max_arm 13.6 regen 0.251 T 46 -> cell 계속 (n=1)
+[2026-11-28 16:34:21] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 16:34:58] #7 CEM|L3_준극한: FAIL reach None max_arm 13.0 regen 0.327 T 46 -> cell 계속 (n=1)
+[2026-11-28 16:35:43] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 16:36:21] #8 CEM|L0_정상: PASS reach 1.5300000000000005 max_arm 11.7 regen 0.206 T 46 -> cell 계속 (n=1)
+[2026-11-28 16:36:21] block 2: 7 cells
+[2026-11-28 16:37:06] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 16:37:44] #9 CEM|L3_준극한: FAIL reach None max_arm 9.7 regen 0.406 T 47 -> cell 실패 (n=2)
+[2026-11-28 16:38:29] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 16:39:27] #10 CEM|push: PASS reach 1.3499999999999999 max_arm 9.7 regen 0.325 T 47 -> cell 계속 (n=2)
+[2026-11-28 16:40:12] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 16:41:35] #11 CEM|hold60: FAIL reach 5.289999999999999 max_arm 13.9 regen 0.304 T 48 -> cell 계속 (n=2)
+[2026-11-28 16:42:20] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 16:42:58] #12 CEM|L2_준준극한: FAIL reach None max_arm 10.9 regen 0.361 T 48 -> cell 실패 (n=2)
+[2026-11-28 16:43:43] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 16:44:21] #13 CEM|L1_미세: PASS reach 4.93 max_arm 10.0 regen 0.312 T 48 -> cell 계속 (n=2)
+[2026-11-28 16:45:06] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 16:45:24] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 16:46:15] #14 CEM|L0_정상 (sentinel): PASS reach 2.0300000000000002 max_arm 13.1 regen 0.352 T 48 -> cell 계속 (n=0)
+[2026-11-28 16:47:00] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 16:47:18] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 16:48:39] #15 CEM|L0_정상: PASS reach 1.43 max_arm 9.7 regen 0.315 T 48 -> cell 계속 (n=2)
+[2026-11-28 16:48:39] block 3: 8 cells
+[2026-11-28 16:49:23] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 16:49:41] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 16:51:31] #16 CEM|L2_준준극한~dist_nm: PASS reach 1.4000000000000006 max_arm 9.5 regen 0.345 T 48 -> cell 계속 (n=1)
+[2026-11-28 16:52:16] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 16:52:33] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 16:53:53] #17 CEM|L0_정상: PASS reach 1.3499999999999999 max_arm 9.8 regen 0.334 T 48 -> cell 계속 (n=3)
+[2026-11-28 16:54:38] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 16:54:56] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 16:57:02] #18 CEM|hold60: PASS reach 1.3300000000000003 max_arm 9.9 regen 0.303 T 48 -> cell 완료 (n=3)
+[2026-11-28 16:57:47] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 16:58:03] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 17:01:24] #19 CEM|L2_준준극한~drop: PASS reach 1.3300000000000003 max_arm 9.6 regen 0.324 T 48 -> cell 계속 (n=1)
+[2026-11-28 17:02:09] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 17:02:26] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 17:03:46] #20 CEM|L2_준준극한~noise_deg: PASS reach 1.4000000000000006 max_arm 12.2 regen 0.312 T 48 -> cell 계속 (n=1)
+[2026-11-28 17:04:31] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 17:04:47] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 17:06:38] #21 CEM|L1_미세: PASS reach 1.4600000000000002 max_arm 9.7 regen 0.392 T 48 -> cell 계속 (n=3)
+[2026-11-28 17:06:40] pendulum stopped standing (-2043 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 17:07:31] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 17:07:47] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 17:09:37] #22 CEM|L2_준준극한~zero_deg: PASS reach 2.8200000000000003 max_arm 9.8 regen 0.331 T 48 -> cell 계속 (n=1)
+[2026-11-28 17:10:22] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 17:10:39] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 17:14:19] #23 CEM|push: PASS reach 1.51 max_arm 9.8 regen 0.361 T 48 -> cell 완료 (n=3)
+[2026-11-28 17:14:19] block 4: 6 cells
+[2026-11-28 17:15:04] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 17:15:22] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 17:16:42] #24 CEM|L2_준준극한~dist_nm: PASS reach 1.72 max_arm 9.5 regen 0.361 T 48 -> cell 계속 (n=2)
+[2026-11-28 17:17:27] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 17:17:45] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 17:19:35] #25 CEM|L2_준준극한~noise_deg: PASS reach 7.24 max_arm 14.1 regen 0.333 T 48 -> cell 계속 (n=2)
+[2026-11-28 17:20:20] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 17:20:38] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 17:22:28] #26 CEM|L0_정상: PASS reach 1.2500000000000002 max_arm 9.8 regen 0.295 T 48 -> cell 계속 (n=4)
+[2026-11-28 17:23:13] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 17:23:32] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 17:27:23] #27 CEM|L0_정상 (sentinel): PASS reach 1.3600000000000005 max_arm 9.7 regen 0.354 T 48 -> cell 계속 (n=0)
+[2026-11-28 17:27:25] pendulum stopped standing (-2046 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 17:28:16] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 17:28:35] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 17:29:55] #28 CEM|L2_준준극한~zero_deg: PASS reach 1.3700000000000003 max_arm 9.6 regen 0.364 T 48 -> cell 계속 (n=2)
+[2026-11-28 17:30:40] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 17:31:00] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 17:33:20] #29 CEM|L2_준준극한~drop: PASS reach 1.68 max_arm 9.7 regen 0.331 T 48 -> cell 계속 (n=2)
+[2026-11-28 17:33:22] pendulum stopped standing (+2042 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 17:34:01] #30 CEM|L1_미세: PASS reach 2.6799999999999997 max_arm 9.6 regen 0.216 T 48 -> cell 통과 (n=4)
+[2026-11-28 17:34:01] block 5: 5 cells
+[2026-11-28 17:34:46] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 17:35:03] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 17:36:54] #31 CEM|L2_준준극한~zero_deg: PASS reach 1.3300000000000003 max_arm 9.7 regen 0.3 T 48 -> cell 계속 (n=3)
+[2026-11-28 17:37:38] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 17:37:56] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 17:39:46] #32 CEM|L2_준준극한~drop: PASS reach 1.5599999999999998 max_arm 9.8 regen 0.336 T 48 -> cell 계속 (n=3)
+[2026-11-28 17:40:31] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 17:40:48] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 17:41:39] #33 CEM|L0_정상: PASS reach 2.4399999999999995 max_arm 9.8 regen 0.327 T 48 -> cell 통과 (n=5)
+[2026-11-28 17:42:23] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 17:42:42] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 17:45:03] #34 CEM|L2_준준극한~noise_deg: PASS reach 2.3899999999999997 max_arm 9.5 regen 0.35 T 48 -> cell 계속 (n=3)
+[2026-11-28 17:45:48] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 17:46:06] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 17:47:56] #35 CEM|L2_준준극한~dist_nm: PASS reach 1.51 max_arm 9.7 regen 0.374 T 48 -> cell 계속 (n=3)
+[2026-11-28 17:47:56] block 6: 4 cells
+[2026-11-28 17:48:41] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 17:48:59] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 17:51:50] #36 CEM|L2_준준극한~noise_deg: PASS reach 1.4799999999999998 max_arm 9.5 regen 0.353 T 48 -> cell 통과 (n=4)
+[2026-11-28 17:52:35] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 17:52:53] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 17:54:44] #37 CEM|L2_준준극한~drop: PASS reach 1.4000000000000006 max_arm 13.1 regen 0.342 T 48 -> cell 통과 (n=4)
+[2026-11-28 17:55:28] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 17:55:46] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 18:00:06] #38 CEM|L2_준준극한~zero_deg: PASS reach 1.3 max_arm 9.7 regen 0.267 T 48 -> cell 통과 (n=4)
+[2026-11-28 18:00:51] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 18:01:09] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 18:05:29] #39 CEM|L2_준준극한~dist_nm: PASS reach 3.1500000000000004 max_arm 11.9 regen 0.276 T 48 -> cell 통과 (n=4)
+[2026-11-28 18:05:29] campaign finished

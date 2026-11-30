@@ -1,0 +1,268 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff;font-family:'Noto Sans KR',sans-serif}
+.sheet{width:1800px;height:1180px;position:relative;background:#fff}
+svg text{font-family:'Noto Sans KR',sans-serif}
+.mono{font-family:'JetBrains Mono',monospace}
+</style></head><body><div class="sheet"><svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1180" viewBox="0 0 1800 1180"><rect x="0" y="0" width="1800" height="78" fill="#263238"/>
+<text x="30" y="50" font-size="29.4" font-weight="700" text-anchor="start" fill="#ffffff" class="">Furuta 회전 역진자 — 최종 회로도 (rev4c, 핀·신호·전압 수준)</text>
+<text x="1770" y="32" font-size="14.7" font-weight="500" text-anchor="end" fill="#eceff1" class="">Pi 40핀 번호는 물리 핀 번호 · GPIO는 BCM 번호</text>
+<text x="1770" y="58" font-size="14.7" font-weight="700" text-anchor="end" fill="#ffd54f" class="">2026-11-29 · 주황 점선 = 미확인 항목</text>
+<rect x="680" y="120" width="330" height="600" rx="6" fill="#f4f9f4" stroke="#2e7d32" stroke-width="2"/>
+<text x="845.0" y="146" font-size="21.8" font-weight="700" text-anchor="middle" fill="#1d2327" class="">Raspberry Pi 5</text>
+<text x="845.0" y="166" font-size="15.4" font-weight="400" text-anchor="middle" fill="#455a64" class="">40핀 헤더 (3.3 V 로직)</text>
+<rect x="676" y="206" width="8" height="8" fill="#c2185b"/>
+<text x="689" y="215" font-size="15.4" font-weight="700" text-anchor="start" fill="#1d2327" class="mono">1  3V3</text>
+<rect x="676" y="241" width="8" height="8" fill="#1565c0"/>
+<text x="689" y="250" font-size="15.4" font-weight="700" text-anchor="start" fill="#1d2327" class="mono">3  GPIO2 SDA1</text>
+<rect x="676" y="276" width="8" height="8" fill="#2e7d32"/>
+<text x="689" y="285" font-size="15.4" font-weight="700" text-anchor="start" fill="#1d2327" class="mono">5  GPIO3 SCL1</text>
+<rect x="676" y="311" width="8" height="8" fill="#263238"/>
+<text x="689" y="320" font-size="15.4" font-weight="700" text-anchor="start" fill="#1d2327" class="mono">6  GND</text>
+<rect x="1006" y="206" width="8" height="8" fill="#00838f"/>
+<text x="1001" y="215" font-size="15.4" font-weight="700" text-anchor="end" fill="#1d2327" class="mono">MOSI GPIO10  19</text>
+<rect x="1006" y="236" width="8" height="8" fill="#00838f"/>
+<text x="1001" y="245" font-size="15.4" font-weight="700" text-anchor="end" fill="#1d2327" class="mono">MISO GPIO9  21</text>
+<rect x="1006" y="266" width="8" height="8" fill="#00838f"/>
+<text x="1001" y="275" font-size="15.4" font-weight="700" text-anchor="end" fill="#1d2327" class="mono">SCLK GPIO11  23</text>
+<rect x="1006" y="296" width="8" height="8" fill="#00838f"/>
+<text x="1001" y="305" font-size="15.4" font-weight="700" text-anchor="end" fill="#1d2327" class="mono">CE0 GPIO8  24</text>
+<rect x="1006" y="326" width="8" height="8" fill="#00838f"/>
+<text x="1001" y="335" font-size="15.4" font-weight="700" text-anchor="end" fill="#1d2327" class="mono">CE1 GPIO7  26</text>
+<rect x="1006" y="356" width="8" height="8" fill="#00838f"/>
+<text x="1001" y="365" font-size="15.4" font-weight="700" text-anchor="end" fill="#1d2327" class="mono">INT0 / INT1</text>
+<rect x="1006" y="416" width="8" height="8" fill="#ef6c00"/>
+<text x="1001" y="425" font-size="15.4" font-weight="700" text-anchor="end" fill="#1d2327" class="mono">3V3 · 5V · GND</text>
+<text x="845.0" y="450" font-size="15.4" font-weight="500" text-anchor="middle" fill="#00838f" class="">SPI0 → MCP2515 (HAT 적층)</text>
+<text x="845.0" y="470" font-size="14.1" font-weight="400" text-anchor="middle" fill="#6d4c41" class="">INT 핀 번호는 HAT 설정 따름</text>
+<rect x="750" y="476" width="200.32" height="23" rx="11" fill="#f9a825"/>
+<text x="850.16" y="494" font-size="14.1" font-weight="700" text-anchor="middle" fill="#3e2723" class="">INT GPIO 미확인</text>
+<text x="845.0" y="540" font-size="16.6" font-weight="700" text-anchor="middle" fill="#1565c0" class="">I²C-1 (/dev/i2c-1)</text>
+<text x="845.0" y="560" font-size="14.1" font-weight="400" text-anchor="middle" fill="#455a64" class="">GPIO2/3 보드 내장 1.8 kΩ 풀업(3.3 V)</text>
+<text x="845.0" y="578" font-size="14.1" font-weight="400" text-anchor="middle" fill="#6d4c41" class="">버스 속도 설정값 미확인</text>
+<text x="845.0" y="625" font-size="16.6" font-weight="700" text-anchor="middle" fill="#ef6c00" class="">USB-C 5 V 입력</text>
+<rect x="841.0" y="716" width="8" height="8" fill="#ef6c00"/>
+<text x="845.0" y="711" font-size="15.4" font-weight="500" text-anchor="middle" fill="#1d2327" class="mono">USB-C 5V</text>
+<text x="845.0" y="645" font-size="14.1" font-weight="400" text-anchor="middle" fill="#455a64" class="">64비트 OS · can0 · smbus2/python-can</text>
+<rect x="40" y="150" width="210" height="230" rx="6" fill="#f3f8fc" stroke="#37474f" stroke-width="1.6"/>
+<text x="145" y="174" font-size="19.2" font-weight="700" text-anchor="middle" fill="#1d2327" class="">AS5600 (Grove)</text>
+<text x="145" y="192" font-size="14.1" font-weight="700" text-anchor="middle" fill="#b71c1c" class="">회전부 · 진자 축 · I²C 0x36</text>
+<text x="145" y="208" font-size="14.1" font-weight="400" text-anchor="middle" fill="#455a64" class="">12 bit (0.088°) · 자석 Ø8</text>
+<rect x="246" y="236" width="8" height="8" fill="#c2185b"/>
+<text x="241" y="245" font-size="15.4" font-weight="700" text-anchor="end" fill="#1d2327" class="mono">VCC</text>
+<rect x="246" y="271" width="8" height="8" fill="#1565c0"/>
+<text x="241" y="280" font-size="15.4" font-weight="700" text-anchor="end" fill="#1d2327" class="mono">SDA</text>
+<rect x="246" y="306" width="8" height="8" fill="#2e7d32"/>
+<text x="241" y="315" font-size="15.4" font-weight="700" text-anchor="end" fill="#1d2327" class="mono">SCL</text>
+<rect x="246" y="341" width="8" height="8" fill="#263238"/>
+<text x="241" y="350" font-size="15.4" font-weight="700" text-anchor="end" fill="#1d2327" class="mono">GND</text>
+<text x="145" y="372" font-size="13.4" font-weight="400" text-anchor="middle" fill="#6d4c41" class="">OUT·DIR·GPO 미사용(미확인)</text>
+<rect x="340" y="150" width="200" height="230" rx="6" fill="#eef4f8" stroke="#37474f" stroke-width="1.6"/>
+<text x="440" y="174" font-size="19.2" font-weight="700" text-anchor="middle" fill="#1d2327" class="">슬립링</text>
+<text x="440" y="192" font-size="14.1" font-weight="400" text-anchor="middle" fill="#455a64" class="">모터 중공축 통과</text>
+<line x1="440" y1="210" x2="440" y2="365" stroke="#90a4ae" stroke-dasharray="4 3"/>
+<text x="390" y="220" font-size="13.4" font-weight="400" text-anchor="middle" fill="#607d8b" class="">회전자</text>
+<text x="490" y="220" font-size="13.4" font-weight="400" text-anchor="middle" fill="#607d8b" class="">고정자</text>
+<rect x="336" y="236" width="8" height="8" fill="#c2185b"/>
+<text x="349" y="245" font-size="15.4" font-weight="700" text-anchor="start" fill="#1d2327" class="mono"></text>
+<rect x="536" y="236" width="8" height="8" fill="#c2185b"/>
+<text x="531" y="245" font-size="15.4" font-weight="700" text-anchor="end" fill="#1d2327" class="mono"></text>
+<ellipse cx="440" cy="240" rx="12" ry="5" fill="none" stroke="#37474f"/>
+<text x="400" y="244" font-size="14.1" font-weight="500" text-anchor="middle" fill="#1d2327" class="mono">CH1</text>
+<rect x="336" y="271" width="8" height="8" fill="#1565c0"/>
+<text x="349" y="280" font-size="15.4" font-weight="700" text-anchor="start" fill="#1d2327" class="mono"></text>
+<rect x="536" y="271" width="8" height="8" fill="#1565c0"/>
+<text x="531" y="280" font-size="15.4" font-weight="700" text-anchor="end" fill="#1d2327" class="mono"></text>
+<ellipse cx="440" cy="275" rx="12" ry="5" fill="none" stroke="#37474f"/>
+<text x="400" y="279" font-size="14.1" font-weight="500" text-anchor="middle" fill="#1d2327" class="mono">CH2</text>
+<rect x="336" y="306" width="8" height="8" fill="#2e7d32"/>
+<text x="349" y="315" font-size="15.4" font-weight="700" text-anchor="start" fill="#1d2327" class="mono"></text>
+<rect x="536" y="306" width="8" height="8" fill="#2e7d32"/>
+<text x="531" y="315" font-size="15.4" font-weight="700" text-anchor="end" fill="#1d2327" class="mono"></text>
+<ellipse cx="440" cy="310" rx="12" ry="5" fill="none" stroke="#37474f"/>
+<text x="400" y="314" font-size="14.1" font-weight="500" text-anchor="middle" fill="#1d2327" class="mono">CH3</text>
+<rect x="336" y="341" width="8" height="8" fill="#263238"/>
+<text x="349" y="350" font-size="15.4" font-weight="700" text-anchor="start" fill="#1d2327" class="mono"></text>
+<rect x="536" y="341" width="8" height="8" fill="#263238"/>
+<text x="531" y="350" font-size="15.4" font-weight="700" text-anchor="end" fill="#1d2327" class="mono"></text>
+<ellipse cx="440" cy="345" rx="12" ry="5" fill="none" stroke="#37474f"/>
+<text x="400" y="349" font-size="14.1" font-weight="500" text-anchor="middle" fill="#1d2327" class="mono">CH4</text>
+<rect x="370" y="386" width="261.76" height="23" rx="11" fill="#f9a825"/>
+<text x="500.88" y="404" font-size="14.1" font-weight="700" text-anchor="middle" fill="#3e2723" class="">채널 순서·총 채널 수 미확인</text>
+<polyline points="254,240 336,240" fill="none" stroke="#c2185b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="254,275 336,275" fill="none" stroke="#1565c0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="254,310 336,310" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="254,345 336,345" fill="none" stroke="#263238" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="544,240 600,240 600,210 676,210" fill="none" stroke="#c2185b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="544,275 620,275 620,245 676,245" fill="none" stroke="#1565c0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="544,310 640,310 640,280 676,280" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="544,345 660,345 660,315 676,315" fill="none" stroke="#263238" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="241.176" y="217.92" width="57.648" height="22.08" rx="3" fill="#fff" opacity="0.92"/>
+<text x="270" y="232" font-size="14.1" font-weight="700" text-anchor="middle" fill="#c2185b" class="">3.3 V</text>
+<rect x="249.9056" y="252.92" width="40.1888" height="22.08" rx="3" fill="#fff" opacity="0.92"/>
+<text x="270" y="267" font-size="14.1" font-weight="700" text-anchor="middle" fill="#1565c0" class="">SDA</text>
+<rect x="249.9056" y="287.92" width="40.1888" height="22.08" rx="3" fill="#fff" opacity="0.92"/>
+<text x="270" y="302" font-size="14.1" font-weight="700" text-anchor="middle" fill="#2e7d32" class="">SCL</text>
+<rect x="249.9056" y="322.92" width="40.1888" height="22.08" rx="3" fill="#fff" opacity="0.92"/>
+<text x="270" y="337" font-size="14.1" font-weight="700" text-anchor="middle" fill="#263238" class="">GND</text>
+<text x="40" y="450" font-size="15.4" font-weight="700" text-anchor="start" fill="#2e7d32" class="">AS5600 VCC = 3.3 V (Pi 핀 1)</text>
+<rect x="40" y="520" width="210" height="220" rx="6" fill="#fbf8f3" stroke="#37474f" stroke-width="1.6"/>
+<text x="145" y="544" font-size="19.2" font-weight="700" text-anchor="middle" fill="#1d2327" class="">기울기 센서 MPU6500</text>
+<text x="145" y="562" font-size="14.1" font-weight="700" text-anchor="middle" fill="#b71c1c" class="">받침(고정부) 설치 · I²C 0x68</text>
+<rect x="246" y="596" width="8" height="8" fill="#c2185b"/>
+<text x="241" y="605" font-size="15.4" font-weight="700" text-anchor="end" fill="#1d2327" class="mono">VCC</text>
+<rect x="246" y="626" width="8" height="8" fill="#1565c0"/>
+<text x="241" y="635" font-size="15.4" font-weight="700" text-anchor="end" fill="#1d2327" class="mono">SDA</text>
+<rect x="246" y="656" width="8" height="8" fill="#2e7d32"/>
+<text x="241" y="665" font-size="15.4" font-weight="700" text-anchor="end" fill="#1d2327" class="mono">SCL</text>
+<rect x="246" y="686" width="8" height="8" fill="#263238"/>
+<text x="241" y="695" font-size="15.4" font-weight="700" text-anchor="end" fill="#1d2327" class="mono">GND</text>
+<text x="145" y="720" font-size="13.4" font-weight="400" text-anchor="middle" fill="#6d4c41" class="">AD0=Low → 0x68 · INT 미사용</text>
+<text x="40" y="770" font-size="15.4" font-weight="700" text-anchor="start" fill="#2e7d32" class="">MPU6500 VCC = 3.3 V (Pi 핀 1)</text>
+<polyline points="254,600 600,600 600,210" fill="none" stroke="#c2185b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="600" cy="210" r="4.5" fill="#c2185b"/>
+<polyline points="254,630 620,630 620,245" fill="none" stroke="#1565c0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="620" cy="245" r="4.5" fill="#1565c0"/>
+<polyline points="254,660 640,660 640,280" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="640" cy="280" r="4.5" fill="#2e7d32"/>
+<polyline points="254,690 660,690 660,315" fill="none" stroke="#263238" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="660" cy="315" r="4.5" fill="#263238"/>
+<text x="300" y="580" font-size="15.4" font-weight="700" text-anchor="start" fill="#1565c0" class="">같은 I²C-1 버스 (슬립링 미경유)</text>
+<rect x="1050" y="120" width="330" height="420" rx="6" fill="#f3f1f8" stroke="#6a1b9a" stroke-width="2"/>
+<text x="1215.0" y="146" font-size="17.9" font-weight="700" text-anchor="middle" fill="#1d2327" class="">SEENGREAT RS485 Dual CAN HAT</text>
+<text x="1215.0" y="164" font-size="14.1" font-weight="400" text-anchor="middle" fill="#455a64" class="">Pi 40핀 헤더에 적층</text>
+<rect x="1075" y="185" width="140" height="120" rx="6" fill="#fff" stroke="#37474f" stroke-width="1.4"/>
+<text x="1145" y="208" font-size="16.6" font-weight="700" text-anchor="middle" fill="#1d2327" class="">MCP2515 #0</text>
+<text x="1145" y="226" font-size="14.1" font-weight="400" text-anchor="middle" fill="#455a64" class="">8 MHz 클럭</text>
+<text x="1145" y="242" font-size="14.1" font-weight="400" text-anchor="middle" fill="#455a64" class="">SPI0 · can0</text>
+<text x="1145" y="258" font-size="14.1" font-weight="400" text-anchor="middle" fill="#455a64" class="">1 Mbps Classical</text>
+<rect x="1075" y="320" width="140" height="60" rx="6" fill="#fff" stroke="#37474f" stroke-width="1.4"/>
+<text x="1145" y="344" font-size="16.6" font-weight="700" text-anchor="middle" fill="#1d2327" class="">SN65HVD230DR</text>
+<text x="1145" y="364" font-size="14.1" font-weight="400" text-anchor="middle" fill="#455a64" class="">CAN 트랜시버 · 3.3 V</text>
+<polyline points="1145,305 1145,320" fill="none" stroke="#6a1b9a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1160" y="505" font-size="14.1" font-weight="400" text-anchor="middle" fill="#607d8b" class="">can1·RS485(SP3485EN) 미사용</text>
+<polyline points="1014,210 1046,210" fill="none" stroke="#00838f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1046" y="206" width="8" height="8" fill="#00838f"/>
+<text x="1059" y="215" font-size="15.4" font-weight="700" text-anchor="start" fill="#1d2327" class="mono"></text>
+<polyline points="1014,240 1046,240" fill="none" stroke="#00838f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1046" y="236" width="8" height="8" fill="#00838f"/>
+<text x="1059" y="245" font-size="15.4" font-weight="700" text-anchor="start" fill="#1d2327" class="mono"></text>
+<polyline points="1014,270 1046,270" fill="none" stroke="#00838f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1046" y="266" width="8" height="8" fill="#00838f"/>
+<text x="1059" y="275" font-size="15.4" font-weight="700" text-anchor="start" fill="#1d2327" class="mono"></text>
+<polyline points="1014,300 1046,300" fill="none" stroke="#00838f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1046" y="296" width="8" height="8" fill="#00838f"/>
+<text x="1059" y="305" font-size="15.4" font-weight="700" text-anchor="start" fill="#1d2327" class="mono"></text>
+<polyline points="1014,330 1046,330" fill="none" stroke="#00838f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1046" y="326" width="8" height="8" fill="#00838f"/>
+<text x="1059" y="335" font-size="15.4" font-weight="700" text-anchor="start" fill="#1d2327" class="mono"></text>
+<polyline points="1014,360 1046,360" fill="none" stroke="#00838f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1046" y="356" width="8" height="8" fill="#00838f"/>
+<text x="1059" y="365" font-size="15.4" font-weight="700" text-anchor="start" fill="#1d2327" class="mono"></text>
+<rect x="919.4336" y="180.92" width="171.1328" height="22.08" rx="3" fill="#fff" opacity="0.92"/>
+<text x="1005" y="195" font-size="14.1" font-weight="700" text-anchor="middle" fill="#00838f" class="">SPI0 + INT (헤더 적층)</text>
+<polyline points="1014,420 1046,420" fill="none" stroke="#ef6c00" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1046" y="416" width="8" height="8" fill="#ef6c00"/>
+<text x="1059" y="425" font-size="15.4" font-weight="700" text-anchor="start" fill="#1d2327" class="mono"></text>
+<text x="1062" y="424" font-size="13.4" font-weight="400" text-anchor="start" fill="#455a64" class="">HAT 전원(헤더)</text>
+<rect x="1376" y="446" width="8" height="8" fill="#6a1b9a"/>
+<text x="1371" y="455" font-size="15.4" font-weight="700" text-anchor="end" fill="#1d2327" class="mono"></text>
+<rect x="1376" y="476" width="8" height="8" fill="#ab47bc"/>
+<text x="1371" y="485" font-size="15.4" font-weight="700" text-anchor="end" fill="#1d2327" class="mono"></text>
+<rect x="1376" y="506" width="8" height="8" fill="#263238"/>
+<text x="1371" y="515" font-size="15.4" font-weight="700" text-anchor="end" fill="#1d2327" class="mono"></text>
+<text x="1320" y="432" font-size="14.1" font-weight="700" text-anchor="middle" fill="#6a1b9a" class="">CAN0 단자</text>
+<polyline points="1215,345 1280,345 1280,450 1376,450" fill="none" stroke="#6a1b9a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1215,365 1265,365 1265,480 1376,480" fill="none" stroke="#ab47bc" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1210" y="530" font-size="14.1" font-weight="700" text-anchor="middle" fill="#6d4c41" class="">120 Ω 종단 점퍼 상태 미확인</text>
+<rect x="1490" y="120" width="280" height="420" rx="6" fill="#fdf3f3" stroke="#b71c1c" stroke-width="2"/>
+<text x="1630.0" y="146" font-size="20.5" font-weight="700" text-anchor="middle" fill="#1d2327" class="">RMD-X6-P20-60-E</text>
+<text x="1630.0" y="166" font-size="14.1" font-weight="700" text-anchor="middle" fill="#b71c1c" class="">48 V · CAN 1 Mbps · 기둥 고정</text>
+<text x="1630.0" y="190" font-size="14.1" font-weight="400" text-anchor="middle" fill="#455a64" class="">드라이버·FOC·17 bit 출력축 엔코더 내장</text>
+<text x="1630.0" y="208" font-size="14.1" font-weight="400" text-anchor="middle" fill="#455a64" class="">감속비 19.612 · Kt ≈ 2.1 N·m/A</text>
+<text x="1630.0" y="226" font-size="14.1" font-weight="400" text-anchor="middle" fill="#455a64" class="">요청 0x141 / 응답 0x241</text>
+<text x="1630.0" y="244" font-size="14.1" font-weight="400" text-anchor="middle" fill="#455a64" class="">0x92 각도 · 0xA1 전류(0.01 A/LSB)</text>
+<text x="1630.0" y="262" font-size="14.1" font-weight="400" text-anchor="middle" fill="#455a64" class="">0x80 Motor Off · 0xA2 속도</text>
+<text x="1630.0" y="280" font-size="14.1" font-weight="400" text-anchor="middle" fill="#455a64" class="">SW 전류 상한 ±1.5 A (≈3.15 N·m)</text>
+<rect x="1486" y="446" width="8" height="8" fill="#6a1b9a"/>
+<text x="1499" y="455" font-size="15.4" font-weight="700" text-anchor="start" fill="#1d2327" class="mono">CAN_H</text>
+<rect x="1486" y="476" width="8" height="8" fill="#ab47bc"/>
+<text x="1499" y="485" font-size="15.4" font-weight="700" text-anchor="start" fill="#1d2327" class="mono">CAN_L</text>
+<polyline points="1384,450 1486,450" fill="none" stroke="#6a1b9a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1384,480 1486,480" fill="none" stroke="#ab47bc" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1384,510 1440,510 1440,980" fill="none" stroke="#263238" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1440" cy="980" r="4.5" fill="#263238"/>
+<rect x="1245.408" y="705.92" width="188.592" height="22.08" rx="3" fill="#fff" opacity="0.92"/>
+<text x="1432" y="720" font-size="14.1" font-weight="700" text-anchor="end" fill="#263238" class="">CAN HAT GND → PSU −V</text>
+<rect x="1391.176" y="427.92" width="57.648" height="22.08" rx="3" fill="#fff" opacity="0.92"/>
+<text x="1420" y="442" font-size="14.1" font-weight="700" text-anchor="middle" fill="#6a1b9a" class="">CAN_H</text>
+<rect x="1391.176" y="457.92" width="57.648" height="22.08" rx="3" fill="#fff" opacity="0.92"/>
+<text x="1420" y="472" font-size="14.1" font-weight="700" text-anchor="middle" fill="#ab47bc" class="">CAN_L</text>
+<rect x="1566" y="536" width="8" height="8" fill="#d32f2f"/>
+<text x="1570" y="531" font-size="15.4" font-weight="500" text-anchor="middle" fill="#1d2327" class="mono">V+ 48V</text>
+<rect x="1686" y="536" width="8" height="8" fill="#263238"/>
+<text x="1690" y="531" font-size="15.4" font-weight="500" text-anchor="middle" fill="#1d2327" class="mono">GND</text>
+<rect x="1550" y="314" width="184.96" height="23" rx="11" fill="#f9a825"/>
+<text x="1642.48" y="332" font-size="14.1" font-weight="700" text-anchor="middle" fill="#3e2723" class="">브레이크 유무 미확인</text>
+<rect x="1550" y="340" width="169.6" height="23" rx="11" fill="#f9a825"/>
+<text x="1634.8" y="358" font-size="14.1" font-weight="700" text-anchor="middle" fill="#3e2723" class="">커넥터 형번 미확인</text>
+<rect x="30" y="790" width="1740" height="340" rx="10" fill="#fffaf5" stroke="#e0c9b0" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="45" y="812" font-size="17.9" font-weight="700" text-anchor="start" fill="#6d4c41" class="">전원부 (48 V 모터 전원 · AC 입력)</text>
+<rect x="60" y="860" width="170" height="120" rx="6" fill="#fff" stroke="#37474f" stroke-width="1.6"/>
+<text x="145" y="884" font-size="17.9" font-weight="700" text-anchor="middle" fill="#1d2327" class="">벽 콘센트</text>
+<text x="145" y="902" font-size="14.1" font-weight="400" text-anchor="middle" fill="#455a64" class="">AC 220 V 60 Hz</text>
+<rect x="226" y="921" width="8" height="8" fill="#8d6e63"/>
+<text x="221" y="930" font-size="15.4" font-weight="700" text-anchor="end" fill="#1d2327" class="mono">L</text>
+<rect x="226" y="941" width="8" height="8" fill="#8d6e63"/>
+<text x="221" y="950" font-size="15.4" font-weight="700" text-anchor="end" fill="#1d2327" class="mono">N</text>
+<rect x="226" y="961" width="8" height="8" fill="#8d6e63"/>
+<text x="221" y="970" font-size="15.4" font-weight="700" text-anchor="end" fill="#1d2327" class="mono">FG</text>
+<rect x="330" y="850" width="260" height="170" rx="6" fill="#fff" stroke="#37474f" stroke-width="1.6"/>
+<text x="460" y="874" font-size="17.9" font-weight="700" text-anchor="middle" fill="#1d2327" class="">MEAN WELL LRS-350-48</text>
+<text x="460" y="892" font-size="14.1" font-weight="700" text-anchor="middle" fill="#b71c1c" class="">48 V · 7.3 A · 350 W</text>
+<text x="460" y="908" font-size="13.4" font-weight="400" text-anchor="middle" fill="#b71c1c" class="">입력 전압 선택 스위치 → 230 V 위치 확인</text>
+<rect x="326" y="921" width="8" height="8" fill="#8d6e63"/>
+<text x="339" y="930" font-size="15.4" font-weight="700" text-anchor="start" fill="#1d2327" class="mono">L</text>
+<polyline points="234,925 326,925" fill="none" stroke="#8d6e63" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="326" y="941" width="8" height="8" fill="#8d6e63"/>
+<text x="339" y="950" font-size="15.4" font-weight="700" text-anchor="start" fill="#1d2327" class="mono">N</text>
+<polyline points="234,945 326,945" fill="none" stroke="#8d6e63" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="326" y="961" width="8" height="8" fill="#8d6e63"/>
+<text x="339" y="970" font-size="15.4" font-weight="700" text-anchor="start" fill="#1d2327" class="mono">FG</text>
+<polyline points="234,965 326,965" fill="none" stroke="#8d6e63" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="586" y="926" width="8" height="8" fill="#d32f2f"/>
+<text x="581" y="935" font-size="15.4" font-weight="700" text-anchor="end" fill="#1d2327" class="mono">+V</text>
+<rect x="586" y="976" width="8" height="8" fill="#263238"/>
+<text x="581" y="985" font-size="15.4" font-weight="700" text-anchor="end" fill="#1d2327" class="mono">−V</text>
+<polyline points="594,930 1570,930 1570,544" fill="none" stroke="#d32f2f" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1162.0528" y="906.64" width="175.8944" height="23.36" rx="3" fill="#fff" opacity="0.92"/>
+<text x="1250" y="922" font-size="15.4" font-weight="700" text-anchor="middle" fill="#d32f2f" class="">+48 V 직결 → RMD V+</text>
+<rect x="700" y="842" width="380" height="62" rx="6" fill="#fdecea" stroke="#c62828" stroke-width="2.2"/>
+<text x="890" y="868" font-size="17.9" font-weight="700" text-anchor="middle" fill="#b71c1c" class="">⚠ 퓨즈·비상정지 없음 (48 V 직결)</text>
+<text x="890" y="892" font-size="14.1" font-weight="400" text-anchor="middle" fill="#5d4037" class="">정지 수단: SW 인터록 · 0x80 Motor Off · AC 차단</text>
+<polyline points="594,980 1690,980 1690,544" fill="none" stroke="#263238" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1440,780 1440,980" fill="none" stroke="#263238" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1440" cy="980" r="4.5" fill="#263238"/>
+<rect x="1435.8608" y="986.64" width="128.27839999999998" height="23.36" rx="3" fill="#fff" opacity="0.92"/>
+<text x="1500" y="1002" font-size="15.4" font-weight="700" text-anchor="middle" fill="#263238" class="">−V → RMD GND</text>
+<rect x="1300" y="1016" width="292.48" height="23" rx="11" fill="#f9a825"/>
+<text x="1446.24" y="1034" font-size="14.1" font-weight="700" text-anchor="middle" fill="#3e2723" class="">전선 굵기(AWG)·커넥터 미확인</text>
+<rect x="700" y="800" width="0" height="0" rx="6" fill="#fff" stroke="#37474f" stroke-width="1.6"/>
+<rect x="670" y="742" width="350" height="44" rx="6" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+<text x="845.0" y="769" font-size="15.4" font-weight="700" text-anchor="middle" fill="#e65100" class="">학생용 노트북 USB → USB-C (5 V 전원 + 데이터)</text>
+<polyline points="845.0,724 845.0,742" fill="none" stroke="#ef6c00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="300" y="1066" font-size="16.6" font-weight="700" text-anchor="start" fill="#455a64" class="">전압·신호 수준</text>
+<text x="420" y="1066" font-size="15.4" font-weight="700" text-anchor="start" fill="#263238" class="">DC 48 V</text>
+<text x="420" y="1084" font-size="14.1" font-weight="400" text-anchor="start" fill="#455a64" class="">PSU → RMD (직결)</text>
+<text x="420" y="1100" font-size="14.1" font-weight="400" text-anchor="start" fill="#455a64" class="">모터 전원 · 퓨즈/비상정지 없음</text>
+<text x="750" y="1066" font-size="15.4" font-weight="700" text-anchor="start" fill="#263238" class="">5 V</text>
+<text x="750" y="1084" font-size="14.1" font-weight="400" text-anchor="start" fill="#455a64" class="">노트북 USB → Pi USB-C</text>
+<text x="750" y="1100" font-size="14.1" font-weight="400" text-anchor="start" fill="#455a64" class="">Pi·HAT 전원 + 데이터</text>
+<text x="1080" y="1066" font-size="15.4" font-weight="700" text-anchor="start" fill="#263238" class="">3.3 V</text>
+<text x="1080" y="1084" font-size="14.1" font-weight="400" text-anchor="start" fill="#455a64" class="">Pi 핀 1 → AS5600, MPU6500</text>
+<text x="1080" y="1100" font-size="14.1" font-weight="400" text-anchor="start" fill="#455a64" class="">센서 전원·I²C 로직</text>
+<text x="1410" y="1066" font-size="15.4" font-weight="700" text-anchor="start" fill="#263238" class="">CAN 차동</text>
+<text x="1410" y="1084" font-size="14.1" font-weight="400" text-anchor="start" fill="#455a64" class="">HAT CAN0 ↔ RMD</text>
+<text x="1410" y="1100" font-size="14.1" font-weight="400" text-anchor="start" fill="#455a64" class="">1 Mbps, 열성 ≈2.5 V/우성 차 ≈2 V</text>
+<text x="30" y="1165" font-size="14.1" font-weight="400" text-anchor="start" fill="#607d8b" class="">출처: 최종 하드웨어 구성표(11-29), handoff_pi_motor_20261119.md, rev22 hw_campaign/backend_hw.py(I²C 1·0x36·0x68, can0).  Pi 헤더 핀 번호·SPI0 핀은 Raspberry Pi 표준 배치. 주황 표시는 실물 확인 필요.</text></svg></div></body></html>

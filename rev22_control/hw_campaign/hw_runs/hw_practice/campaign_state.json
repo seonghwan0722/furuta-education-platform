@@ -1,0 +1,276 @@
+{
+ "created": "2026-11-28 11:11:43",
+ "plan": {
+  "name": "rev22 SAC/PPO/CEM hardware campaign - severity ladder (5 rungs) + decomposition of the first failed rung",
+  "seed": 22,
+  "policies": {
+   "SAC_Py": {
+    "kind": "mlp",
+    "file": "rev22_sac_python_ck0100.npz"
+   },
+   "PPO_ML": {
+    "kind": "mlp",
+    "file": "rev22_ppo_matlab_sacinitg_ck0080.npz"
+   },
+   "CEM": {
+    "kind": "cem",
+    "file": "cem_rev22c_design.npz"
+   }
+  },
+  "anchor": "L0_정상",
+  "conditions": {
+   "L0_정상": {},
+   "L1_미세": {
+    "zero_deg": 0.5,
+    "noise_deg": 0.05,
+    "drop": 0.02,
+    "dist_nm": 0.03
+   },
+   "L2_준준극한": {
+    "zero_deg": 1.0,
+    "noise_deg": 0.1,
+    "drop": 0.05,
+    "dist_nm": 0.05
+   },
+   "L3_준극한": {
+    "zero_deg": 2.0,
+    "noise_deg": 0.2,
+    "delay_steps": 1,
+    "drop": 0.05,
+    "dist_nm": 0.1
+   },
+   "L4_극한": {
+    "zero_deg": -3.0,
+    "noise_deg": 0.3,
+    "delay_steps": 2,
+    "drop": 0.1,
+    "dist_nm": -0.1,
+    "counts": 1024
+   },
+   "push": {
+    "push": true
+   },
+   "hold60": {
+    "fixed_T": 60,
+    "n_fixed": 3
+   }
+  },
+  "skip": {},
+  "decision": {
+   "p0": 0.5,
+   "p1": 0.9,
+   "alpha": 0.1,
+   "beta": 0.1,
+   "n_min": 1,
+   "anchor_n_min": 10,
+   "n_max": 10,
+   "push_n": 5
+  },
+  "sentinel": {
+   "cell": "SAC_Py|L0_정상",
+   "every": 12,
+   "max_fail_streak": 2
+  },
+  "max_invalid_streak": 3,
+  "reset": {
+   "settler": true,
+   "settler_gains": {
+    "k": 0.15,
+    "ka": 0.15,
+    "kp": 1.5,
+    "umax": 0.45
+   },
+   "settle_max_s": 40,
+   "settle_spread_counts": 6,
+   "home_tol_deg": 10,
+   "min_rest_s": 20,
+   "temp_max_c": 60,
+   "temp_rise_max_c": 15,
+   "zero_guard_deg": 5.0,
+   "knock": {
+    "cur_A": 0.6,
+    "pulse_s": 0.2,
+    "max_tries": 3,
+    "wait_s": 3.0
+   },
+   "hang_tol_counts": 60,
+   "still_max_s": 300
+  },
+  "trial": {
+   "T": 30,
+   "T_push": 60,
+   "hold_s": 5,
+   "reach_max_s": 10,
+   "post_s": 5,
+   "arm_lim": 15,
+   "pend_lim": 25,
+   "T_team": 15
+  },
+  "push": {
+   "levels_nm": [
+    0.5,
+    -0.5,
+    1.0,
+    -1.0,
+    1.5,
+    -1.5,
+    2.0,
+    -2.0
+   ],
+   "pulse_s": 0.1,
+   "recover_s": 6
+  },
+  "calibration": {
+   "reps": 3,
+   "pulse_A": 0.6,
+   "pulse_steps": 15,
+   "watch_steps": 50,
+   "early_steps": 15,
+   "min_arm_deg": 1.0,
+   "min_pend_counts": 3
+  },
+  "compute_budget_ms": 6.0,
+  "hardware": {
+   "pi_host_dir": "/home/pi/rev11_s2r/pi_host",
+   "motor_id": 1,
+   "can_channel": "can0",
+   "i2c_bus": 1,
+   "miss_tolerance": 2,
+   "imu_stop_deg": 2.0
+  },
+  "sim": {
+   "stiction": 0.0,
+   "pend_coulomb": 0.001,
+   "zero_error_counts": 0,
+   "seed": 3
+  },
+  "ladder": [
+   "L0_정상",
+   "L1_미세",
+   "L2_준준극한",
+   "L3_준극한",
+   "L4_극한"
+  ],
+  "decompose": true,
+  "criterion": "team",
+  "team": {
+   "upright_deg": 10.0,
+   "stand_hold_s": 0.5,
+   "stand_max_s": 5.0,
+   "tail_s": 2.0,
+   "tail_frac": 0.9,
+   "accept": {
+    "n": 10,
+    "E15_min": 9,
+    "E16_min": 9,
+    "strict_min": 9,
+    "hold60_n": 3
+   },
+   "rung_criterion": "E15",
+   "with_strict": true
+  }
+ },
+ "calib": {
+  "arm_sign": 1,
+  "pend_sign": -1,
+  "cur_sign": 1,
+  "pulses": [
+   {
+    "sign": 1,
+    "d_arm_deg": 23.94000000000233,
+    "d_pend_counts": -87
+   },
+   {
+    "sign": -1,
+    "d_arm_deg": -24.94000000000233,
+    "d_pend_counts": 95
+   },
+   {
+    "sign": 1,
+    "d_arm_deg": 24.43000000000029,
+    "d_pend_counts": -93
+   },
+   {
+    "sign": -1,
+    "d_arm_deg": -24.459999999999127,
+    "d_pend_counts": 94
+   },
+   {
+    "sign": 1,
+    "d_arm_deg": 24.610000000000582,
+    "d_pend_counts": -94
+   },
+   {
+    "sign": -1,
+    "d_arm_deg": -24.330000000001746,
+    "d_pend_counts": 94
+   }
+  ],
+  "time": "2026-11-28 11:12:43",
+  "home_a92": -35655.98,
+  "hang_raw": 3218.4285714285716,
+  "rests": [
+   3217.0,
+   3218.0,
+   3220.0,
+   3217.0,
+   3220.0,
+   3217.0,
+   3220.0
+  ]
+ },
+ "trials": [
+  {
+   "cell": "SAC_Py|L0_정상",
+   "sentinel": true,
+   "valid": true,
+   "passed": true,
+   "rung_pass": true,
+   "strict_pass": true,
+   "team": {
+    "stand_s": 1.21,
+    "E15": true,
+    "E16": true,
+    "falls": 0,
+    "sway_rms_deg": 1.315026423041104,
+    "arm_rev_per_min": 1.9077986437141479,
+    "iq_mean": 0.18840500390930362,
+    "iq_mean_turns": null,
+    "temp_last": 40,
+    "imu_max": 2.486,
+    "E17": null
+   },
+   "reach_s": 3.369999999999999,
+   "interlock": null,
+   "upright_end": true,
+   "wjit": 0.38208894609268246,
+   "max_arm": 9.1106186954104,
+   "regen_J": 0.527,
+   "sat_pct": 0.0,
+   "Irms": 0.368052804182587,
+   "t_ctrl_ms_p99": 0.05466839760629227,
+   "late_ms_p99": 0.0,
+   "no_start": false,
+   "pushes": [],
+   "pre": {
+    "hang": 3218.479647637709,
+    "rest_dev_deg": 0.13,
+    "temp": 40,
+    "settle_s": 29.4,
+    "cool_s": 0
+   },
+   "end": "2026-11-28 11:13:30",
+   "file": "trials/SAC_Py__L0_정상__sentinel/run_0001.csv",
+   "id": 1
+  }
+ ],
+ "block": 0,
+ "pending": [],
+ "counted_since_sentinel": 0,
+ "sentinel_fail_streak": 0,
+ "invalid_streak": 0,
+ "skipped": {},
+ "T0": 40,
+ "status": "practice done",
+ "last_end_wall": 1795864410.5027966
+}

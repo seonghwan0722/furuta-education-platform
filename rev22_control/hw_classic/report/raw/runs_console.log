@@ -1,0 +1,43 @@
+variant PID_v0: {"brakeMax": 0.2, "v1": 8, "v2": 12, "mode": "pid"}  cond L0_정상  trials 1
+=== 세션 시작 점검 rev22 campaign
+ 1. can0: can0 UP, ERROR-ACTIVE, 1000000 bps
+ 2. 1 s 듣기: 0x141/0x241 없음
+    응답 확인: 0x9A/0x92/0x9C 각각 맞는 응답 (0x9A 9a 2d 2f 00 dc 01 00 00, 브레이크 0)
+ 3. 0x92 시작 -4522.51°, 이전 세션 마지막 -4522.46° (2026-11-28 15:31:33) -> -0.00 바퀴 (한 바퀴 안 차이 -0.1°)
+ 4. 진자 RAW 3222, 이 팔 각도(157.5°)의 영점 식 3223.7 대비 -1.7, 0.5 s 변동 1
+[2026-11-28 16:00:30] calib rep0 pulse +0.60 A: arm +24.25 deg, pendulum early -91 counts
+[2026-11-28 16:00:39] calib rep0 pulse -0.60 A: arm -25.20 deg, pendulum early +98 counts
+[2026-11-28 16:00:49] calib rep1 pulse +0.60 A: arm +24.82 deg, pendulum early -95 counts
+[2026-11-28 16:00:58] calib rep1 pulse -0.60 A: arm -25.44 deg, pendulum early +100 counts
+[2026-11-28 16:01:08] calib rep2 pulse +0.60 A: arm +24.99 deg, pendulum early -96 counts
+[2026-11-28 16:01:17] calib rep2 pulse -0.60 A: arm -25.57 deg, pendulum early +99 counts
+[2026-11-28 16:01:23] campaign pendulum zero 3223.3 counts, rests spread 2 counts
+[2026-11-28 16:01:23] calibration: {'arm_sign': 1, 'pend_sign': -1, 'cur_sign': 1, 'pulses': [{'sign': 1, 'd_arm_deg': 24.25, 'd_pend_counts': -91}, {'sign': -1, 'd_arm_deg': -25.199999999999818, 'd_pend_counts': 98}, {'sign': 1, 'd_arm_deg': 24.81999999999971, 'd_pend_counts': -95}, {'sign': -1, 'd_arm_deg': -25.4399999999996, 'd_pend_counts': 100}, {'sign': 1, 'd_arm_deg': 24.98999999999978, 'd_pend_counts': -96}, {'sign': -1, 'd_arm_deg': -25.56999999999971, 'd_pend_counts': 99}], 'time': '2026-11-28 16:01:23', 'home_a92': -4522.51, 'hang_raw': 3223.285714285714, 'rests': [3222.0, 3224.0, 3223.0, 3223.0, 3224.0, 3224.0, 3223.0]}
+[2026-11-28 16:01:23] block 1: 1 cells
+[2026-11-28 16:02:11] #1 PID_v0|L0_정상: PASS reach 1.2000000000000004 max_arm 12.2 regen 0.426 T 45 -> cell 완료 (n=1)
+[2026-11-28 16:02:11] campaign finished
+RESULT #1 PID_v0|L0_정상: PASS  reach 1.2000000000000004  interlock None  E15 True E16 True stand 0.94  max_arm 12.2  sat 3%  Irms 0.40  regen 0.426  ctrl p99 0.11 ms  file trials/PID_v0__L0_정상/run_0001.csv
+variant LQR_v0: {"brakeMax": 0.2, "v1": 8, "v2": 12, "mode": "lqr"}  cond L0_정상  trials 1
+=== 세션 시작 점검 rev22 campaign
+ 1. can0: can0 UP, ERROR-ACTIVE, 1000000 bps
+ 2. 1 s 듣기: 0x141/0x241 없음
+    응답 확인: 0x9A/0x92/0x9C 각각 맞는 응답 (0x9A 9a 2d 2f 00 dc 01 00 00, 브레이크 0)
+ 3. 0x92 시작 -4682.94°, 이전 세션 마지막 -4682.96° (2026-11-28 16:02:11) -> +0.00 바퀴 (한 바퀴 안 차이 +0.0°)
+ 4. 진자 RAW 3220, 이 팔 각도(357.1°)의 영점 식 3218.1 대비 +1.9, 0.5 s 변동 0
+[2026-11-28 16:03:36] block 2: 1 cells
+[2026-11-28 16:04:21] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 16:04:59] #2 LQR_v0|L0_정상: PASS reach 1.0800000000000003 max_arm 12.3 regen 0.522 T 45 -> cell 완료 (n=1)
+[2026-11-28 16:04:59] campaign finished
+RESULT #2 LQR_v0|L0_정상: PASS  reach 1.0800000000000003  interlock None  E15 True E16 True stand 0.89  max_arm 12.3  sat 19%  Irms 0.88  regen 0.522  ctrl p99 0.11 ms  file trials/LQR_v0__L0_정상/run_0002.csv
+variant LMPC_v0: {"brakeMax": 0.2, "v1": 8, "v2": 12, "mode": "lmpc", "slewBal": 0.3, "predExtra": 5}  cond L0_정상  trials 1
+=== 세션 시작 점검 rev22 campaign
+ 1. can0: can0 UP, ERROR-ACTIVE, 1000000 bps
+ 2. 1 s 듣기: 0x141/0x241 없음
+    응답 확인: 0x9A/0x92/0x9C 각각 맞는 응답 (0x9A 9a 2d 32 00 dc 01 00 00, 브레이크 0)
+ 3. 0x92 시작 -4315.44°, 이전 세션 마지막 -4315.42° (2026-11-28 16:04:59) -> -0.00 바퀴 (한 바퀴 안 차이 -0.0°)
+ 4. 진자 RAW 3271, 이 팔 각도(4.6°)의 영점 식 3217.9 대비 +53.1, 0.5 s 변동 466  <- 진자가 흔들리는 중
+[2026-11-28 16:05:13] block 3: 1 cells
+[2026-11-28 16:05:58] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 16:06:36] #3 LMPC_v0|L0_정상: PASS reach 1.18 max_arm 12.1 regen 0.593 T 46 -> cell 완료 (n=1)
+[2026-11-28 16:06:36] campaign finished
+RESULT #3 LMPC_v0|L0_정상: PASS  reach 1.18  interlock None  E15 True E16 True stand 0.92  max_arm 12.1  sat 3%  Irms 0.35  regen 0.593  ctrl p99 0.37 ms  file trials/LMPC_v0__L0_정상/run_0003.csv

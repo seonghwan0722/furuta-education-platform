@@ -1,0 +1,508 @@
+{
+ "cells": {
+  "SAC_Py|L0_정상": {
+   "n": 10,
+   "k": 10,
+   "ci": [
+    0.7224598312333834,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 2.24,
+   "regen_med": 0.199,
+   "irms_med": 0.5773063600220633,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.04100777997791737,
+   "late_p99": null
+  },
+  "SAC_Py|L1_미세": {
+   "n": 4,
+   "k": 4,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 2.2199999999999998,
+   "regen_med": 0.197,
+   "irms_med": 0.5637218069312978,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.04116420999139336,
+   "late_p99": null
+  },
+  "SAC_Py|L2_준준극한": {
+   "n": 4,
+   "k": 4,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 2.34,
+   "regen_med": 0.191,
+   "irms_med": 0.5465614587574952,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.027478900000232866,
+   "late_p99": null
+  },
+  "SAC_Py|L3_준극한": {
+   "n": 2,
+   "k": 0,
+   "ci": [
+    0.0,
+    0.6576280471103807
+   ],
+   "decision": "실패",
+   "skip": false,
+   "reach_med": null,
+   "regen_med": 0.187,
+   "irms_med": 0.4032720858389268,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.02546475993995045,
+   "late_p99": null
+  },
+  "SAC_Py|L4_극한": {
+   "n": 2,
+   "k": 0,
+   "ci": [
+    0.0,
+    0.6576280471103807
+   ],
+   "decision": "생략",
+   "skip": false,
+   "reach_med": null,
+   "regen_med": 0.2105,
+   "irms_med": 0.8661419086529523,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.056186889920581955,
+   "late_p99": null
+  },
+  "SAC_Py|push": {
+   "n": 5,
+   "k": 5,
+   "ci": [
+    0.5655085052479191,
+    1.0
+   ],
+   "decision": "완료",
+   "skip": false,
+   "reach_med": 2.24,
+   "regen_med": 0.202,
+   "irms_med": 0.5577467842014564,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.03774294998038384,
+   "late_p99": null
+  },
+  "SAC_Py|hold60": {
+   "n": 3,
+   "k": 3,
+   "ci": [
+    0.43849391955098227,
+    1.0
+   ],
+   "decision": "완료",
+   "skip": false,
+   "reach_med": 2.25,
+   "regen_med": 0.199,
+   "irms_med": 0.5290787906036932,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.027265870083965655,
+   "late_p99": null
+  },
+  "PPO_ML|L0_정상": {
+   "n": 10,
+   "k": 10,
+   "ci": [
+    0.7224598312333834,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 3.6450000000000005,
+   "regen_med": 0.212,
+   "irms_med": 0.6143595933761647,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.04628568009593436,
+   "late_p99": null
+  },
+  "PPO_ML|L1_미세": {
+   "n": 4,
+   "k": 4,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 3.7300000000000004,
+   "regen_med": 0.239,
+   "irms_med": 0.5753824221817481,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.02432979004765911,
+   "late_p99": null
+  },
+  "PPO_ML|L2_준준극한": {
+   "n": 2,
+   "k": 0,
+   "ci": [
+    0.0,
+    0.6576280471103807
+   ],
+   "decision": "실패",
+   "skip": false,
+   "reach_med": null,
+   "regen_med": 0.0,
+   "irms_med": 0.253950529337945,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.016735980051407747,
+   "late_p99": null
+  },
+  "PPO_ML|L3_준극한": {
+   "n": 1,
+   "k": 0,
+   "ci": [
+    0.0,
+    0.7934567085261071
+   ],
+   "decision": "생략",
+   "skip": false,
+   "reach_med": null,
+   "regen_med": 0.004,
+   "irms_med": 0.2841301105618536,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.02629658996852412,
+   "late_p99": null
+  },
+  "PPO_ML|L4_극한": {
+   "n": 1,
+   "k": 0,
+   "ci": [
+    0.0,
+    0.7934567085261071
+   ],
+   "decision": "생략",
+   "skip": false,
+   "reach_med": null,
+   "regen_med": 0.232,
+   "irms_med": 0.8047346614154549,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.01680331999637018,
+   "late_p99": null
+  },
+  "PPO_ML|push": {
+   "n": 5,
+   "k": 5,
+   "ci": [
+    0.5655085052479191,
+    1.0
+   ],
+   "decision": "완료",
+   "skip": false,
+   "reach_med": 3.6400000000000006,
+   "regen_med": 0.214,
+   "irms_med": 0.572912423873401,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.035053910038414134,
+   "late_p99": null
+  },
+  "PPO_ML|hold60": {
+   "n": 3,
+   "k": 3,
+   "ci": [
+    0.43849391955098227,
+    1.0
+   ],
+   "decision": "완료",
+   "skip": false,
+   "reach_med": 3.6500000000000004,
+   "regen_med": 0.214,
+   "irms_med": 0.5607416814660146,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.025020059953249074,
+   "late_p99": null
+  },
+  "CEM|L0_정상": {
+   "n": 10,
+   "k": 6,
+   "ci": [
+    0.3126695474501864,
+    0.8318224187964902
+   ],
+   "decision": "실패",
+   "skip": false,
+   "reach_med": 4.85,
+   "regen_med": 0.212,
+   "irms_med": 0.6229656238414769,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 8.30619226998351,
+   "late_p99": null
+  },
+  "CEM|L1_미세": {
+   "n": 4,
+   "k": 4,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 4.140000000000001,
+   "regen_med": 0.20350000000000001,
+   "irms_med": 0.6427219318555938,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 7.376151579908309,
+   "late_p99": null
+  },
+  "CEM|L2_준준극한": {
+   "n": 3,
+   "k": 1,
+   "ci": [
+    0.0614903152761605,
+    0.7923450448735121
+   ],
+   "decision": "실패",
+   "skip": false,
+   "reach_med": 8.31,
+   "regen_med": 0.231,
+   "irms_med": 0.7764968603604652,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 6.855445770044071,
+   "late_p99": null
+  },
+  "CEM|L3_준극한": {
+   "n": 2,
+   "k": 0,
+   "ci": [
+    0.0,
+    0.6576280471103807
+   ],
+   "decision": "생략",
+   "skip": false,
+   "reach_med": null,
+   "regen_med": 0.199,
+   "irms_med": 0.7192362940645827,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 6.929701730028908,
+   "late_p99": null
+  },
+  "CEM|L4_극한": {
+   "n": 2,
+   "k": 0,
+   "ci": [
+    0.0,
+    0.6576280471103807
+   ],
+   "decision": "생략",
+   "skip": false,
+   "reach_med": null,
+   "regen_med": 0.20450000000000002,
+   "irms_med": 0.718685533199183,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 5.901950129903071,
+   "late_p99": null
+  },
+  "CEM|push": {
+   "n": 5,
+   "k": 1,
+   "ci": [
+    0.03622316096978745,
+    0.6244717358814613
+   ],
+   "decision": "완료",
+   "skip": false,
+   "reach_med": 4.35,
+   "regen_med": 0.214,
+   "irms_med": 0.5889554061218766,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 14.456355490038959,
+   "late_p99": null
+  },
+  "CEM|hold60": {
+   "n": 3,
+   "k": 1,
+   "ci": [
+    0.0614903152761605,
+    0.7923450448735121
+   ],
+   "decision": "완료",
+   "skip": false,
+   "reach_med": 6.68,
+   "regen_med": 0.22,
+   "irms_med": 0.5439370214770579,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 6.043701660065609,
+   "late_p99": null
+  }
+ },
+ "push": {
+  "SAC_Py|0.5": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": 0.0
+  },
+  "SAC_Py|-0.5": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": 0.0
+  },
+  "SAC_Py|1.0": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": 0.12
+  },
+  "SAC_Py|-1.0": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": 0.35000000000000003
+  },
+  "SAC_Py|1.5": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": 0.0
+  },
+  "SAC_Py|-1.5": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": 0.37
+  },
+  "SAC_Py|2.0": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": 0.24
+  },
+  "SAC_Py|-2.0": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": 0.28
+  },
+  "PPO_ML|0.5": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": 0.0
+  },
+  "PPO_ML|-0.5": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": 0.2
+  },
+  "PPO_ML|1.0": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": 0.13
+  },
+  "PPO_ML|-1.0": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": 0.32
+  },
+  "PPO_ML|1.5": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": 0.2
+  },
+  "PPO_ML|-1.5": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 2,
+   "rec_med": 1.37
+  },
+  "PPO_ML|2.0": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": 0.23
+  },
+  "PPO_ML|-2.0": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 3,
+   "rec_med": 0.5
+  },
+  "CEM|0.5": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": 0.0
+  },
+  "CEM|-0.5": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": 0.0
+  },
+  "CEM|1.0": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": 0.0
+  },
+  "CEM|-1.0": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": 0.26
+  },
+  "CEM|1.5": {
+   "n": 5,
+   "rec": 4,
+   "in_place": 4,
+   "rec_med": 0.38
+  },
+  "CEM|-1.5": {
+   "n": 4,
+   "rec": 4,
+   "in_place": 4,
+   "rec_med": 0.435
+  },
+  "CEM|2.0": {
+   "n": 4,
+   "rec": 1,
+   "in_place": 0,
+   "rec_med": 2.79
+  },
+  "CEM|-2.0": {
+   "n": 1,
+   "rec": 1,
+   "in_place": 1,
+   "rec_med": 0.0
+  }
+ },
+ "status": "done"
+}

@@ -1,0 +1,146 @@
+{
+ "name": "rev22 SAC/PPO/CEM hardware campaign",
+ "seed": 22,
+ "policies": {
+  "SAC_Py": {
+   "kind": "mlp",
+   "file": "rev22_sac_python_ck0100.npz"
+  },
+  "PPO_ML": {
+   "kind": "mlp",
+   "file": "rev22_ppo_matlab_sacinitg_ck0080.npz"
+  },
+  "CEM": {
+   "kind": "cem",
+   "file": "cem_rev22c_design.npz"
+  }
+ },
+ "anchor": "base",
+ "conditions": {
+  "base": {},
+  "zero_p2": {
+   "zero_deg": 2.0
+  },
+  "zero_m3": {
+   "zero_deg": -3.0
+  },
+  "noise_01": {
+   "noise_deg": 0.1
+  },
+  "noise_02": {
+   "noise_deg": 0.2
+  },
+  "noise_03": {
+   "noise_deg": 0.3
+  },
+  "delay_p10": {
+   "delay_steps": 1
+  },
+  "delay_p20": {
+   "delay_steps": 2
+  },
+  "filter_60ms": {
+   "filter_tau": 0.06
+  },
+  "enc_1024": {
+   "counts": 1024
+  },
+  "drop_10pct": {
+   "drop": 0.1
+  },
+  "imax_1p2": {
+   "imax": 1.2
+  },
+  "imax_1p0": {
+   "imax": 1.0
+  },
+  "dist_p01": {
+   "dist_nm": 0.1
+  },
+  "dist_m01": {
+   "dist_nm": -0.1
+  },
+  "push": {
+   "push": true
+  }
+ },
+ "skip": {},
+ "decision": {
+  "p0": 0.5,
+  "p1": 0.9,
+  "alpha": 0.1,
+  "beta": 0.1,
+  "n_min": 1,
+  "anchor_n_min": 10,
+  "n_max": 10,
+  "push_n": 5
+ },
+ "sentinel": {
+  "cell": "SAC_Py|base",
+  "every": 15,
+  "max_fail_streak": 2
+ },
+ "max_invalid_streak": 3,
+ "reset": {
+  "settler": true,
+  "settler_gains": {
+   "k": 0.15,
+   "ka": 0.15,
+   "kp": 1.5,
+   "umax": 0.45
+  },
+  "settle_max_s": 40,
+  "settle_spread_counts": 6,
+  "home_tol_deg": 10,
+  "min_rest_s": 20,
+  "temp_max_c": 60,
+  "temp_rise_max_c": 15,
+  "zero_guard_deg": 5.0
+ },
+ "trial": {
+  "T": 30,
+  "T_push": 60,
+  "hold_s": 5,
+  "reach_max_s": 20,
+  "post_s": 5,
+  "arm_lim": 15,
+  "pend_lim": 25
+ },
+ "push": {
+  "levels_nm": [
+   0.5,
+   -0.5,
+   1.0,
+   -1.0,
+   1.5,
+   -1.5,
+   2.0,
+   -2.0
+  ],
+  "pulse_s": 0.1,
+  "recover_s": 6
+ },
+ "calibration": {
+  "reps": 3,
+  "pulse_A": 0.6,
+  "pulse_steps": 15,
+  "watch_steps": 50,
+  "early_steps": 15,
+  "min_arm_deg": 1.0,
+  "min_pend_counts": 3
+ },
+ "compute_budget_ms": 6.0,
+ "hardware": {
+  "pi_host_dir": "../pi_host",
+  "motor_id": 1,
+  "can_channel": "can0",
+  "i2c_bus": 1,
+  "miss_tolerance": 2
+ },
+ "sim": {
+  "stiction": 0.0,
+  "pend_coulomb": 0.001,
+  "zero_error_counts": 0,
+  "seed": 3
+ }
+}

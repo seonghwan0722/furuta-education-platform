@@ -1,0 +1,162 @@
+{
+ "name": "rev22 SAC/PPO/CEM hardware campaign - severity ladder (5 rungs) + decomposition of the first failed rung",
+ "seed": 22,
+ "policies": {
+  "CEM": {
+   "kind": "cem",
+   "file": "cem_k48hw_it4.npz"
+  }
+ },
+ "anchor": "L0_정상",
+ "conditions": {
+  "L0_정상": {},
+  "L1_미세": {
+   "zero_deg": 0.5,
+   "noise_deg": 0.05,
+   "drop": 0.02,
+   "dist_nm": 0.03
+  },
+  "L2_준준극한": {
+   "zero_deg": 1.0,
+   "noise_deg": 0.1,
+   "drop": 0.05,
+   "dist_nm": 0.05
+  },
+  "L3_준극한": {
+   "zero_deg": 2.0,
+   "noise_deg": 0.2,
+   "delay_steps": 1,
+   "drop": 0.05,
+   "dist_nm": 0.1
+  },
+  "L4_극한": {
+   "zero_deg": -3.0,
+   "noise_deg": 0.3,
+   "delay_steps": 2,
+   "drop": 0.1,
+   "dist_nm": -0.1,
+   "counts": 1024
+  },
+  "push": {
+   "push": true
+  },
+  "hold60": {
+   "fixed_T": 60,
+   "n_fixed": 3
+  }
+ },
+ "skip": {},
+ "decision": {
+  "p0": 0.5,
+  "p1": 0.9,
+  "alpha": 0.1,
+  "beta": 0.1,
+  "n_min": 1,
+  "anchor_n_min": 5,
+  "n_max": 10,
+  "push_n": 3
+ },
+ "sentinel": {
+  "cell": "CEM|L0_정상",
+  "every": 12,
+  "max_fail_streak": 2
+ },
+ "max_invalid_streak": 3,
+ "reset": {
+  "settler": true,
+  "settler_gains": {
+   "k": 0.15,
+   "ka": 0.15,
+   "kp": 1.5,
+   "umax": 0.45
+  },
+  "settle_max_s": 40,
+  "settle_spread_counts": 6,
+  "home_tol_deg": 10,
+  "min_rest_s": 20,
+  "temp_max_c": 60,
+  "temp_rise_max_c": 4,
+  "zero_guard_deg": 5.0,
+  "knock": {
+   "cur_A": 0.6,
+   "pulse_s": 0.2,
+   "max_tries": 3,
+   "wait_s": 3.0
+  },
+  "hang_tol_counts": 60,
+  "still_max_s": 300
+ },
+ "trial": {
+  "T": 30,
+  "T_push": 60,
+  "hold_s": 5,
+  "reach_max_s": 10,
+  "post_s": 5,
+  "arm_lim": 15,
+  "pend_lim": 25,
+  "T_team": 15
+ },
+ "push": {
+  "levels_nm": [
+   0.5,
+   -0.5,
+   1.0,
+   -1.0,
+   1.5,
+   -1.5,
+   2.0,
+   -2.0
+  ],
+  "pulse_s": 0.1,
+  "recover_s": 6
+ },
+ "calibration": {
+  "reps": 3,
+  "pulse_A": 0.6,
+  "pulse_steps": 15,
+  "watch_steps": 50,
+  "early_steps": 15,
+  "min_arm_deg": 1.0,
+  "min_pend_counts": 3
+ },
+ "compute_budget_ms": 6.0,
+ "hardware": {
+  "pi_host_dir": "/home/pi/rev11_s2r/pi_host",
+  "motor_id": 1,
+  "can_channel": "can0",
+  "i2c_bus": 1,
+  "miss_tolerance": 2,
+  "imu_stop_deg": 2.0
+ },
+ "sim": {
+  "stiction": 0.0,
+  "pend_coulomb": 0.001,
+  "zero_error_counts": 0,
+  "seed": 3
+ },
+ "ladder": [
+  "L0_정상",
+  "L1_미세",
+  "L2_준준극한",
+  "L3_준극한",
+  "L4_극한"
+ ],
+ "decompose": true,
+ "criterion": "team",
+ "team": {
+  "upright_deg": 10.0,
+  "stand_hold_s": 0.5,
+  "stand_max_s": 5.0,
+  "tail_s": 2.0,
+  "tail_frac": 0.9,
+  "accept": {
+   "n": 5,
+   "E15_min": 5,
+   "E16_min": 5,
+   "strict_min": 5,
+   "hold60_n": 3
+  },
+  "rung_criterion": "E15",
+  "with_strict": true
+ }
+}
