@@ -1,0 +1,319 @@
+=== 세션 시작 점검 rev22 campaign
+ 1. can0: can0 UP, ERROR-ACTIVE, 1000000 bps
+ 2. 1 s 듣기: 0x141/0x241 없음
+    응답 확인: 0x9A/0x92/0x9C 각각 맞는 응답 (0x9A 9a 28 2a 00 dc 01 00 00, 브레이크 0)
+ 3. 0x92 시작 -35541.93°, 이전 세션 마지막 -35541.92° (2026-11-28 11:13:30) -> -0.00 바퀴 (한 바퀴 안 차이 -0.0°)
+ 4. 진자 RAW 1178, 이 팔 각도(98.1°)의 영점 식 3220.5 대비 -2042.5, 0.5 s 변동 0  <- 영점과 많이 다름: 진자 재장착 여부 확인
+[2026-11-28 11:24:17] block 1: 14 cells
+[2026-11-28 11:24:19] pendulum stopped standing (-2042 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 11:24:58] #2 PPO_ML|L3_준극한: PASS reach 2.84 max_arm 8.7 regen 0.305 T 40 -> cell 계속 (n=1)
+[2026-11-28 11:25:43] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 11:26:20] #3 PPO_ML|L2_준준극한: PASS reach 1.5400000000000003 max_arm 9.0 regen 0.301 T 41 -> cell 계속 (n=1)
+[2026-11-28 11:27:05] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 11:27:42] #4 SAC_Py|L4_극한: FAIL reach None max_arm 10.0 regen 0.626 T 41 -> cell 계속 (n=1)
+[2026-11-28 11:28:27] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 11:29:04] #5 SAC_Py|L2_준준극한: PASS reach 1.6200000000000003 max_arm 9.5 regen 0.322 T 41 -> cell 계속 (n=1)
+[2026-11-28 11:29:49] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 11:30:25] #6 PPO_ML|L4_극한: FAIL reach None max_arm 10.0 regen 0.487 T 42 -> cell 계속 (n=1)
+[2026-11-28 11:31:10] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 11:32:31] #7 PPO_ML|hold60: PASS reach 1.59 max_arm 9.3 regen 0.342 T 43 -> cell 계속 (n=1)
+[2026-11-28 11:32:33] pendulum stopped standing (+2045 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 11:33:24] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 11:34:00] #8 PPO_ML|L0_정상: PASS reach 1.5999999999999999 max_arm 9.3 regen 0.344 T 43 -> cell 계속 (n=1)
+[2026-11-28 11:34:02] pendulum stopped standing (+2047 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 11:34:53] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 11:35:30] #9 SAC_Py|L0_정상: PASS reach 1.4399999999999997 max_arm 9.6 regen 0.329 T 43 -> cell 계속 (n=1)
+[2026-11-28 11:35:32] pendulum stopped standing (+2047 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 11:36:11] #10 PPO_ML|L1_미세: PASS reach 1.5999999999999999 max_arm 9.2 regen 0.346 T 43 -> cell 계속 (n=1)
+[2026-11-28 11:36:13] pendulum stopped standing (-2047 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 11:37:04] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 11:37:58] #11 SAC_Py|push: PASS reach 2.74 max_arm 9.4 regen 0.427 T 44 -> cell 계속 (n=1)
+[2026-11-28 11:38:43] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 11:39:18] #12 SAC_Py|L3_준극한: FAIL reach None max_arm 9.3 regen 0.489 T 44 -> cell 계속 (n=1)
+[2026-11-28 11:40:03] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 11:40:57] #13 PPO_ML|push: PASS reach 1.6100000000000005 max_arm 9.2 regen 0.329 T 45 -> cell 계속 (n=1)
+[2026-11-28 11:41:42] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 11:42:18] #14 SAC_Py|L0_정상 (sentinel): PASS reach 2.3499999999999996 max_arm 9.5 regen 0.373 T 45 -> cell 계속 (n=0)
+[2026-11-28 11:42:20] pendulum stopped standing (+2048 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 11:44:15] #15 SAC_Py|hold60: PASS reach 2.6100000000000003 max_arm 9.5 regen 0.526 T 45 -> cell 계속 (n=1)
+[2026-11-28 11:44:17] pendulum stopped standing (-2045 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 11:45:08] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 11:45:44] #16 SAC_Py|L1_미세: PASS reach 1.43 max_arm 9.4 regen 0.391 T 45 -> cell 계속 (n=1)
+[2026-11-28 11:45:44] block 2: 14 cells
+[2026-11-28 11:46:29] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 11:47:50] #17 PPO_ML|hold60: PASS reach 1.5999999999999999 max_arm 9.3 regen 0.348 T 45 -> cell 계속 (n=2)
+[2026-11-28 11:47:52] pendulum stopped standing (+2039 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 11:48:43] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 11:49:44] #18 PPO_ML|push: PASS reach 1.5800000000000003 max_arm 9.3 regen 0.38 T 46 -> cell 계속 (n=2)
+[2026-11-28 11:50:29] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 11:51:52] #19 SAC_Py|hold60: PASS reach 1.4600000000000002 max_arm 9.5 regen 0.344 T 46 -> cell 계속 (n=2)
+[2026-11-28 11:51:54] pendulum stopped standing (+2041 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 11:52:33] #20 PPO_ML|L0_정상: PASS reach 1.4200000000000002 max_arm 9.4 regen 0.37 T 46 -> cell 계속 (n=2)
+[2026-11-28 11:52:35] pendulum stopped standing (+2032 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 11:53:26] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 11:54:03] #21 PPO_ML|L3_준극한: PASS reach 7.1899999999999995 max_arm 9.6 regen 0.728 T 46 -> cell 계속 (n=2)
+[2026-11-28 11:54:48] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 11:55:25] #22 SAC_Py|L3_준극한: FAIL reach None max_arm 10.8 regen 0.753 T 47 -> cell 실패 (n=2)
+[2026-11-28 11:56:10] settler: pendulum not still within settle_max_s, waiting passively
+=== 세션 시작 점검 rev22 campaign
+ 1. can0: can0 UP, ERROR-ACTIVE, 1000000 bps
+ 2. 1 s 듣기: 0x141/0x241 없음
+    응답 확인: 0x9A/0x92/0x9C 각각 맞는 응답 (0x9A 9a 2f 34 00 db 01 00 00, 브레이크 0)
+ 3. 0x92 시작 -29955.50°, 이전 세션 마지막 -35541.92° (2026-11-28 11:13:30) -> +15.52 바퀴 (한 바퀴 안 차이 -173.6°)  <- 케이블 확인
+ 4. 진자 RAW 3221, 이 팔 각도(284.5°)의 영점 식 3221.5 대비 -0.5, 0.5 s 변동 0
+[2026-11-28 11:57:13] #23 SAC_Py|L0_정상: PASS reach 2.59 max_arm 9.7 regen 0.397 T 48 -> cell 계속 (n=2)
+[2026-11-28 11:57:58] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 11:58:57] #24 SAC_Py|push: PASS reach 5.57 max_arm 9.6 regen 0.423 T 48 -> cell 계속 (n=2)
+[2026-11-28 11:58:59] pendulum stopped standing (-2046 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 11:59:38] #25 PPO_ML|L2_준준극한: PASS reach 1.8499999999999999 max_arm 9.5 regen 0.416 T 47 -> cell 계속 (n=2)
+Traceback (most recent call last):
+  File "/home/pi/rev22_campaign/campaign.py", line 526, in <module>
+    camp = Campaign(a.plan, be, out); camp.max_trials = a.max_trials; camp.practice = a.practice; camp.run()
+                                                                                                  ^^^^^^^^^^
+  File "/home/pi/rev22_campaign/campaign.py", line 418, in run
+    ok = self.do_trial(cell)
+         ^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/rev22_campaign/campaign.py", line 433, in do_trial
+    r = self.run_trial(cell, sentinel)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/rev22_campaign/campaign.py", line 255, in run_trial
+    pre = self.settle_and_zero()
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/rev22_campaign/campaign.py", line 164, in settle_and_zero
+    th, ph = self.frame(st, a0, hang0); o = obs.update(th, ph)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/pi/rev22_campaign/campaign.py", line 119, in frame
+    th = c["arm_sign"] * math.radians(raw["a92"] - a0)
+                                      ~~~~~~~~~~~^~~~
+TypeError: unsupported operand type(s) for -: 'NoneType' and 'float'
+=== 세션 시작 점검 rev22 campaign
+ 1. can0: can0 UP, ERROR-ACTIVE, 1000000 bps
+ 2. 1 s 듣기: 0x141/0x241 없음
+    응답 확인: 0x9A/0x92/0x9C 각각 맞는 응답 (0x9A 9a 2f 32 00 dc 01 00 00, 브레이크 0)
+ 3. 0x92 시작 -29921.73°, 이전 세션 마지막 -29922.24° (2026-11-28 11:59:46) -> +0.00 바퀴 (한 바퀴 안 차이 +0.5°)
+ 4. 진자 RAW 3220, 이 팔 각도(318.3°)의 영점 식 3219.6 대비 +0.4, 0.5 s 변동 1
+[2026-11-28 12:01:49] #26 PPO_ML|L4_극한: FAIL reach None max_arm 10.4 regen 0.633 T 47 -> cell 실패 (n=2)
+[2026-11-28 12:02:34] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 12:03:12] #27 SAC_Py|L0_정상 (sentinel): PASS reach 1.72 max_arm 9.7 regen 0.463 T 48 -> cell 계속 (n=0)
+[2026-11-28 12:03:14] pendulum stopped standing (+2045 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 12:04:05] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 12:04:44] #28 PPO_ML|L1_미세: PASS reach 8.84 max_arm 9.5 regen 0.379 T 48 -> cell 계속 (n=2)
+[2026-11-28 12:05:29] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 12:06:08] #29 SAC_Py|L2_준준극한: PASS reach 2.67 max_arm 9.9 regen 0.523 T 48 -> cell 계속 (n=2)
+[2026-11-28 12:06:53] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 12:07:30] #30 SAC_Py|L1_미세: FAIL reach None max_arm 10.4 regen 0.589 T 49 -> cell 계속 (n=2)
+[2026-11-28 12:07:30] block 3: 22 cells
+[2026-11-28 12:08:15] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 12:08:54] #31 SAC_Py|L3_준극한~dist_nm: PASS reach 9.49 max_arm 10.0 regen 0.717 T 49 -> cell 계속 (n=1)
+[2026-11-28 12:08:56] pendulum stopped standing (-2047 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 12:09:48] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 12:11:11] #32 PPO_ML|hold60: PASS reach 1.7500000000000002 max_arm 9.7 regen 0.432 T 50 -> cell 완료 (n=3)
+[2026-11-28 12:11:13] pendulum stopped standing (+2045 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 12:12:04] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 12:12:42] #33 PPO_ML|L3_준극한: FAIL reach None max_arm 9.8 regen 0.765 T 50 -> cell 계속 (n=3)
+[2026-11-28 12:13:27] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 12:14:04] #34 PPO_ML|L4_극한~delay_steps: FAIL reach None max_arm 11.1 regen 0.991 T 50 -> cell 계속 (n=1)
+[2026-11-28 12:14:49] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 12:15:29] #35 PPO_ML|L4_극한~dist_nm: PASS reach 3.880000000000001 max_arm 10.3 regen 0.825 T 50 -> cell 계속 (n=1)
+[2026-11-28 12:16:13] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 12:17:24] #36 SAC_Py|push: FAIL reach 9.63 max_arm 12.6 regen 1.016 T 51 -> cell 완료 (n=3)
+[2026-11-28 12:18:08] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 12:18:48] #37 SAC_Py|L3_준극한~delay_steps: FAIL reach None max_arm 10.4 regen 0.75 T 51 -> cell 계속 (n=1)
+[2026-11-28 12:19:33] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 12:20:13] #38 SAC_Py|L3_준극한~zero_deg: FAIL reach None max_arm 0.0 regen 0.0 T 51 -> cell 계속 (n=1)
+[2026-11-28 12:20:53] #39 PPO_ML|L4_극한~zero_deg: PASS reach 2.8 max_arm 10.8 regen 0.798 T 51 -> cell 계속 (n=1)
+[2026-11-28 12:21:38] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 12:22:18] #40 SAC_Py|L0_정상 (sentinel): FAIL reach None max_arm 10.0 regen 0.634 T 51 -> cell 계속 (n=0)
+[2026-11-28 12:23:03] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 12:23:41] #41 SAC_Py|L0_정상 (sentinel): PASS reach 2.99 max_arm 10.1 regen 0.759 T 52 -> cell 계속 (n=0)
+[2026-11-28 12:23:43] pendulum stopped standing (+2046 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 12:24:24] #42 PPO_ML|L4_극한~noise_deg: PASS reach 9.06 max_arm 9.8 regen 0.748 T 51 -> cell 계속 (n=1)
+[2026-11-28 12:25:09] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 12:25:49] #43 SAC_Py|L3_준극한~noise_deg: PASS reach 4.51 max_arm 10.3 regen 0.794 T 52 -> cell 계속 (n=1)
+[2026-11-28 12:26:34] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 12:27:11] #44 SAC_Py|L3_준극한~drop: FAIL reach None max_arm 10.6 regen 0.773 T 52 -> cell 계속 (n=1)
+[2026-11-28 12:27:57] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 12:28:37] #45 SAC_Py|L1_미세: FAIL reach None max_arm 10.8 regen 0.779 T 52 -> cell 실패 (n=3)
+[2026-11-28 12:29:22] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 12:30:01] #46 SAC_Py|L0_정상: FAIL reach None max_arm 10.1 regen 0.774 T 52 -> cell 계속 (n=3)
+[2026-11-28 12:30:46] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 12:32:11] #47 SAC_Py|hold60: FAIL reach 33.339999999999996 max_arm 11.2 regen 0.888 T 53 -> cell 완료 (n=3)
+[2026-11-28 12:32:13] pendulum stopped standing (+2042 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 12:33:04] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 12:34:06] #48 PPO_ML|push: PASS reach 3.76 max_arm 10.0 regen 0.757 T 53 -> cell 완료 (n=3)
+[2026-11-28 12:34:51] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 12:35:30] #49 PPO_ML|L1_미세: PASS reach 8.56 max_arm 10.0 regen 0.687 T 53 -> cell 계속 (n=3)
+[2026-11-28 12:35:32] pendulum stopped standing (+2041 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 12:36:23] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 12:37:04] #50 PPO_ML|L4_극한~counts: PASS reach 5.720000000000001 max_arm 9.9 regen 0.656 T 53 -> cell 계속 (n=1)
+[2026-11-28 12:37:50] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 12:38:31] #51 PPO_ML|L2_준준극한: PASS reach 7.359999999999999 max_arm 9.9 regen 0.871 T 53 -> cell 계속 (n=3)
+[2026-11-28 12:39:16] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 12:39:54] #52 PPO_ML|L4_극한~drop: PASS reach 4.300000000000001 max_arm 10.2 regen 0.887 T 54 -> cell 계속 (n=1)
+[2026-11-28 12:39:56] pendulum stopped standing (+2043 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 12:40:47] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 12:41:27] #53 PPO_ML|L0_정상: PASS reach 3.459999999999999 max_arm 10.0 regen 0.655 T 54 -> cell 계속 (n=3)
+[2026-11-28 12:41:27] block 4: 15 cells
+[2026-11-28 12:41:29] pendulum stopped standing (+2042 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 12:42:20] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 12:43:00] #54 SAC_Py|L0_정상 (sentinel): FAIL reach None max_arm 10.1 regen 0.498 T 54 -> cell 계속 (n=0)
+[2026-11-28 12:43:45] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 12:44:25] #55 SAC_Py|L0_정상 (sentinel): FAIL reach None max_arm 10.8 regen 0.782 T 54 -> cell 계속 (n=0)
+[2026-11-28 12:44:25] ABORT: sentinel failed repeatedly: the rig changed (zero, friction, temperature?)
+=== 세션 시작 점검 rev22 campaign
+ 1. can0: can0 UP, ERROR-ACTIVE, 1000000 bps
+ 2. 1 s 듣기: 0x141/0x241 없음
+    응답 확인: 0x9A/0x92/0x9C 각각 맞는 응답 (0x9A 9a 2c 2f 00 dc 01 00 00, 브레이크 0)
+ 3. 0x92 시작 -15065.31°, 이전 세션 마지막 -15065.28° (2026-11-28 12:44:25) -> -0.00 바퀴 (한 바퀴 안 차이 -0.0°)
+ 4. 진자 RAW 3219, 이 팔 각도(54.7°)의 영점 식 3218.4 대비 +0.6, 0.5 s 변동 1
+[2026-11-28 13:43:35] #56 SAC_Py|L0_정상 (sentinel): PASS reach 1.5800000000000003 max_arm 9.4 regen 0.358 T 44 -> cell 계속 (n=0)
+[2026-11-28 13:43:37] pendulum stopped standing (+2046 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 13:44:28] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 13:45:06] #57 PPO_ML|L4_극한~drop: PASS reach 5.25 max_arm 9.4 regen 0.347 T 45 -> cell 계속 (n=2)
+[2026-11-28 13:45:51] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 13:46:29] #58 SAC_Py|L1_미세~drop: PASS reach 1.5199999999999998 max_arm 9.7 regen 0.341 T 45 -> cell 계속 (n=1)
+[2026-11-28 13:46:31] pendulum stopped standing (-2047 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 13:47:10] #59 SAC_Py|L1_미세~noise_deg: PASS reach 1.47 max_arm 9.5 regen 0.329 T 45 -> cell 계속 (n=1)
+[2026-11-28 13:47:55] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 13:48:32] #60 PPO_ML|L4_극한~delay_steps: FAIL reach None max_arm 10.7 regen 0.88 T 46 -> cell 실패 (n=2)
+[2026-11-28 13:49:17] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 13:49:55] #61 SAC_Py|L1_미세~dist_nm: PASS reach 1.6500000000000006 max_arm 9.5 regen 0.453 T 46 -> cell 계속 (n=1)
+[2026-11-28 13:49:57] pendulum stopped standing (+2047 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 13:50:48] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 13:51:26] #62 PPO_ML|L4_극한~noise_deg: PASS reach 2.8200000000000003 max_arm 9.4 regen 0.382 T 46 -> cell 계속 (n=2)
+[2026-11-28 13:52:11] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 13:52:48] #63 SAC_Py|L0_정상: PASS reach 1.55 max_arm 9.8 regen 0.411 T 47 -> cell 계속 (n=4)
+[2026-11-28 13:52:51] pendulum stopped standing (-2046 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 13:53:29] #64 PPO_ML|L3_준극한: PASS reach 5.1899999999999995 max_arm 10.6 regen 0.803 T 47 -> cell 계속 (n=4)
+[2026-11-28 13:54:14] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 13:54:52] #65 PPO_ML|L4_극한~counts: PASS reach 1.7500000000000002 max_arm 9.7 regen 0.409 T 47 -> cell 계속 (n=2)
+[2026-11-28 13:55:37] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 13:56:16] #66 PPO_ML|L2_준준극한: PASS reach 1.7800000000000005 max_arm 9.7 regen 0.383 T 48 -> cell 통과 (n=4)
+[2026-11-28 13:57:01] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 13:57:40] #67 PPO_ML|L0_정상: PASS reach 1.6600000000000004 max_arm 9.7 regen 0.4 T 48 -> cell 계속 (n=4)
+[2026-11-28 13:57:42] pendulum stopped standing (+2045 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 13:58:20] #68 SAC_Py|L1_미세~zero_deg: PASS reach 1.6100000000000005 max_arm 9.6 regen 0.485 T 48 -> cell 계속 (n=1)
+[2026-11-28 13:58:22] pendulum stopped standing (-2045 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 13:59:13] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 13:59:51] #69 SAC_Py|L0_정상 (sentinel): PASS reach 2.2199999999999998 max_arm 9.7 regen 0.485 T 48 -> cell 계속 (n=0)
+[2026-11-28 14:00:36] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 14:01:15] #70 PPO_ML|L4_극한~zero_deg: PASS reach 3.25 max_arm 9.6 regen 0.423 T 48 -> cell 계속 (n=2)
+[2026-11-28 14:02:00] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 14:02:20] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 14:03:10] #71 PPO_ML|L1_미세: PASS reach 7.16 max_arm 9.7 regen 0.398 T 48 -> cell 통과 (n=4)
+[2026-11-28 14:03:55] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 14:04:15] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 14:06:05] #72 PPO_ML|L4_극한~dist_nm: PASS reach 1.6100000000000005 max_arm 9.9 regen 0.413 T 48 -> cell 계속 (n=2)
+[2026-11-28 14:06:05] block 5: 12 cells
+[2026-11-28 14:06:07] pendulum stopped standing (+2039 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 14:06:58] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 14:07:18] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 14:08:09] #73 SAC_Py|L0_정상: PASS reach 1.51 max_arm 9.8 regen 0.395 T 48 -> cell 계속 (n=5)
+[2026-11-28 14:08:11] pendulum stopped standing (-2042 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 14:08:52] #74 PPO_ML|L4_극한~counts: PASS reach 6.8100000000000005 max_arm 9.5 regen 0.397 T 48 -> cell 계속 (n=3)
+[2026-11-28 14:09:37] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 14:09:56] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 14:11:17] #75 SAC_Py|L1_미세~dist_nm: PASS reach 1.5599999999999998 max_arm 9.7 regen 0.452 T 48 -> cell 계속 (n=2)
+[2026-11-28 14:11:19] pendulum stopped standing (-2045 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 14:11:57] #76 SAC_Py|L1_미세~noise_deg: PASS reach 1.5800000000000003 max_arm 9.7 regen 0.491 T 48 -> cell 계속 (n=2)
+[2026-11-28 14:11:59] pendulum stopped standing (+2047 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 14:12:16] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 14:13:37] #77 PPO_ML|L4_극한~noise_deg: PASS reach 1.6700000000000002 max_arm 9.6 regen 0.375 T 48 -> cell 계속 (n=3)
+[2026-11-28 14:14:22] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 14:14:43] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 14:16:33] #78 PPO_ML|L4_극한~dist_nm: PASS reach 1.7500000000000002 max_arm 10.0 regen 0.415 T 48 -> cell 계속 (n=3)
+[2026-11-28 14:17:18] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 14:17:36] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 14:18:27] #79 PPO_ML|L4_극한~zero_deg: PASS reach 2.3200000000000003 max_arm 9.8 regen 0.433 T 48 -> cell 계속 (n=3)
+[2026-11-28 14:19:12] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 14:19:31] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 14:21:51] #80 PPO_ML|L0_정상: PASS reach 1.7400000000000004 max_arm 9.7 regen 0.389 T 48 -> cell 통과 (n=5)
+[2026-11-28 14:22:36] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 14:22:55] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 14:25:15] #81 PPO_ML|L3_준극한: PASS reach 7.029999999999999 max_arm 9.4 regen 0.666 T 48 -> cell 계속 (n=5)
+[2026-11-28 14:26:00] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 14:26:19] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 14:28:39] #82 SAC_Py|L0_정상 (sentinel): PASS reach 1.6200000000000003 max_arm 9.8 regen 0.511 T 48 -> cell 계속 (n=0)
+[2026-11-28 14:28:41] pendulum stopped standing (+2047 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 14:28:58] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 14:29:48] #83 SAC_Py|L1_미세~zero_deg: PASS reach 1.4399999999999997 max_arm 9.7 regen 0.506 T 48 -> cell 계속 (n=2)
+[2026-11-28 14:29:50] pendulum stopped standing (-2048 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 14:30:30] #84 SAC_Py|L1_미세~drop: PASS reach 1.5700000000000005 max_arm 9.7 regen 0.443 T 48 -> cell 계속 (n=2)
+[2026-11-28 14:30:32] pendulum stopped standing (+2046 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 14:31:12] #85 PPO_ML|L4_극한~drop: PASS reach 1.84 max_arm 9.7 regen 0.377 T 48 -> cell 계속 (n=3)
+[2026-11-28 14:31:12] block 6: 11 cells
+[2026-11-28 14:31:14] pendulum stopped standing (-2048 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 14:31:53] #86 SAC_Py|L1_미세~noise_deg: PASS reach 1.5999999999999999 max_arm 9.7 regen 0.549 T 48 -> cell 계속 (n=3)
+[2026-11-28 14:31:55] pendulum stopped standing (-2048 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 14:32:33] #87 SAC_Py|L1_미세~dist_nm: PASS reach 1.6200000000000003 max_arm 9.7 regen 0.48 T 48 -> cell 계속 (n=3)
+[2026-11-28 14:32:35] pendulum stopped standing (-2044 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 14:33:13] #88 SAC_Py|L1_미세~zero_deg: PASS reach 1.59 max_arm 9.8 regen 0.482 T 48 -> cell 계속 (n=3)
+[2026-11-28 14:33:15] pendulum stopped standing (-2048 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 14:34:07] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 14:34:26] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 14:35:16] #89 PPO_ML|L4_극한~drop: PASS reach 1.7699999999999998 max_arm 9.5 regen 0.416 T 48 -> cell 통과 (n=4)
+[2026-11-28 14:35:18] pendulum stopped standing (+2048 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 14:36:09] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 14:36:27] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 14:38:47] #90 SAC_Py|L0_정상: PASS reach 1.6100000000000005 max_arm 9.9 regen 0.48 T 48 -> cell 계속 (n=6)
+[2026-11-28 14:38:49] pendulum stopped standing (-2046 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 14:39:28] #91 PPO_ML|L4_극한~noise_deg: PASS reach 7.109999999999999 max_arm 9.5 regen 0.383 T 48 -> cell 통과 (n=4)
+[2026-11-28 14:40:13] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 14:40:31] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 14:42:21] #92 SAC_Py|L1_미세~drop: PASS reach 1.6899999999999997 max_arm 9.6 regen 0.503 T 48 -> cell 계속 (n=3)
+[2026-11-28 14:42:23] pendulum stopped standing (-2048 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 14:43:15] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 14:43:34] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 14:45:55] #93 PPO_ML|L4_극한~counts: PASS reach 1.7500000000000002 max_arm 9.6 regen 0.401 T 48 -> cell 통과 (n=4)
+[2026-11-28 14:45:57] pendulum stopped standing (-2047 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 14:46:48] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 14:47:28] #94 PPO_ML|L4_극한~dist_nm: PASS reach 1.6100000000000005 max_arm 10.0 regen 0.398 T 48 -> cell 통과 (n=4)
+[2026-11-28 14:47:30] pendulum stopped standing (+2041 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 14:48:21] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 14:48:41] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 14:52:01] #95 SAC_Py|L0_정상 (sentinel): PASS reach 2.7299999999999995 max_arm 9.5 regen 0.431 T 48 -> cell 계속 (n=0)
+[2026-11-28 14:52:04] pendulum stopped standing (+2045 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 14:52:55] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 14:53:14] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 14:54:04] #96 PPO_ML|L3_준극한: PASS reach 5.869999999999999 max_arm 9.5 regen 0.688 T 48 -> cell 계속 (n=6)
+[2026-11-28 14:54:49] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 14:55:10] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 14:58:01] #97 PPO_ML|L4_극한~zero_deg: PASS reach 2.1799999999999997 max_arm 9.4 regen 0.42 T 48 -> cell 통과 (n=4)
+[2026-11-28 14:58:01] block 7: 6 cells
+[2026-11-28 14:58:46] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 14:59:05] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 15:00:56] #98 SAC_Py|L1_미세~noise_deg: PASS reach 1.6899999999999997 max_arm 9.7 regen 0.506 T 48 -> cell 통과 (n=4)
+[2026-11-28 15:00:58] pendulum stopped standing (-2048 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 15:01:49] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 15:02:10] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 15:05:01] #99 SAC_Py|L1_미세~zero_deg: PASS reach 4.67 max_arm 9.7 regen 0.42 T 48 -> cell 통과 (n=4)
+[2026-11-28 15:05:46] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 15:06:07] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 15:08:57] #100 SAC_Py|L1_미세~drop: PASS reach 1.64 max_arm 9.5 regen 0.546 T 48 -> cell 통과 (n=4)
+[2026-11-28 15:08:59] pendulum stopped standing (+2045 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 15:09:50] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 15:10:12] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 15:13:02] #101 SAC_Py|L1_미세~dist_nm: PASS reach 3.459999999999999 max_arm 9.6 regen 0.484 T 48 -> cell 통과 (n=4)
+[2026-11-28 15:13:04] pendulum stopped standing (-2046 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 15:13:55] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 15:14:15] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 15:16:06] #102 PPO_ML|L3_준극한: FAIL reach None max_arm 9.5 regen 0.684 T 48 -> cell 계속 (n=7)
+[2026-11-28 15:16:51] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 15:17:10] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 15:20:31] #103 SAC_Py|L0_정상: PASS reach 2.5700000000000003 max_arm 9.7 regen 0.565 T 48 -> cell 계속 (n=7)
+[2026-11-28 15:20:31] block 8: 2 cells
+[2026-11-28 15:21:15] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 15:21:33] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 15:22:54] #104 PPO_ML|L3_준극한: PASS reach 5.720000000000001 max_arm 9.5 regen 0.638 T 48 -> cell 계속 (n=8)
+[2026-11-28 15:23:39] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 15:23:57] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 15:26:48] #105 SAC_Py|L0_정상: PASS reach 2.51 max_arm 9.7 regen 0.588 T 48 -> cell 통과 (n=8)
+[2026-11-28 15:26:48] block 9: 1 cells
+[2026-11-28 15:26:50] pendulum stopped standing (+2039 counts) -> arm pulse +0.60 A 0.2 s (#1)
+[2026-11-28 15:27:41] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 15:28:08] #106 PPO_ML|L3_준극한: PASS reach 5.82 max_arm 9.7 regen 0.667 T 48 -> cell 계속 (n=9)
+[2026-11-28 15:28:08] block 10: 1 cells
+[2026-11-28 15:28:53] settler: pendulum not still within settle_max_s, waiting passively
+[2026-11-28 15:29:13] thermal gate: motor 49 C > 48 C, cooling
+[2026-11-28 15:31:33] #107 PPO_ML|L3_준극한: PASS reach 4.77 max_arm 10.3 regen 0.714 T 48 -> cell 불확정 (n=10)
+[2026-11-28 15:31:33] campaign finished

@@ -1,0 +1,10 @@
+[2026-11-28 11:11:49] calib rep0 pulse +0.60 A: arm +23.94 deg, pendulum early -87 counts
+[2026-11-28 11:11:59] calib rep0 pulse -0.60 A: arm -24.94 deg, pendulum early +95 counts
+[2026-11-28 11:12:08] calib rep1 pulse +0.60 A: arm +24.43 deg, pendulum early -93 counts
+[2026-11-28 11:12:18] calib rep1 pulse -0.60 A: arm -24.46 deg, pendulum early +94 counts
+[2026-11-28 11:12:27] calib rep2 pulse +0.60 A: arm +24.61 deg, pendulum early -94 counts
+[2026-11-28 11:12:37] calib rep2 pulse -0.60 A: arm -24.33 deg, pendulum early +94 counts
+[2026-11-28 11:12:43] campaign pendulum zero 3218.4 counts, rests spread 3 counts
+[2026-11-28 11:12:43] calibration: {'arm_sign': 1, 'pend_sign': -1, 'cur_sign': 1, 'pulses': [{'sign': 1, 'd_arm_deg': 23.94000000000233, 'd_pend_counts': -87}, {'sign': -1, 'd_arm_deg': -24.94000000000233, 'd_pend_counts': 95}, {'sign': 1, 'd_arm_deg': 24.43000000000029, 'd_pend_counts': -93}, {'sign': -1, 'd_arm_deg': -24.459999999999127, 'd_pend_counts': 94}, {'sign': 1, 'd_arm_deg': 24.610000000000582, 'd_pend_counts': -94}, {'sign': -1, 'd_arm_deg': -24.330000000001746, 'd_pend_counts': 94}], 'time': '2026-11-28 11:12:43', 'home_a92': -35655.98, 'hang_raw': 3218.4285714285716, 'rests': [3217.0, 3218.0, 3220.0, 3217.0, 3220.0, 3217.0, 3220.0]}
+[2026-11-28 11:13:30] #1 SAC_Py|L0_정상 (sentinel): PASS reach 3.369999999999999 max_arm 9.1 regen 0.527 T 40 -> cell 계속 (n=0)
+[2026-11-28 11:13:30] practice finished (trials are marked sentinel, not counted)

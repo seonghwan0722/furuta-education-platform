@@ -1,0 +1,17 @@
+[2026-11-29 16:30:27] calib rep0 pulse +0.60 A: arm +14.51 deg, pendulum early -50 counts
+[2026-11-29 16:30:34] calib rep0 pulse -0.60 A: arm -19.44 deg, pendulum early +75 counts
+[2026-11-29 16:30:41] calib rep1 pulse +0.60 A: arm +20.20 deg, pendulum early -76 counts
+[2026-11-29 16:30:48] calib rep1 pulse -0.60 A: arm -20.21 deg, pendulum early +76 counts
+[2026-11-29 16:30:55] calib rep2 pulse +0.60 A: arm +20.26 deg, pendulum early -76 counts
+[2026-11-29 16:31:02] calib rep2 pulse -0.60 A: arm -20.45 deg, pendulum early +77 counts
+[2026-11-29 16:31:06] campaign pendulum zero 1039.9 counts, rests spread 1 counts
+[2026-11-29 16:31:06] calibration: {'arm_sign': 1, 'pend_sign': -1, 'cur_sign': 1, 'pulses': [{'sign': 1, 'd_arm_deg': 14.509999999999991, 'd_pend_counts': -50}, {'sign': -1, 'd_arm_deg': -19.440000000000055, 'd_pend_counts': 75}, {'sign': 1, 'd_arm_deg': 20.199999999999932, 'd_pend_counts': -76}, {'sign': -1, 'd_arm_deg': -20.210000000000036, 'd_pend_counts': 76}, {'sign': 1, 'd_arm_deg': 20.25999999999999, 'd_pend_counts': -76}, {'sign': -1, 'd_arm_deg': -20.449999999999932, 'd_pend_counts': 77}], 'time': '2026-11-29 16:31:06', 'home_a92': 534.33, 'hang_raw': 1039.857142857143, 'rests': [1040.0, 1039.0, 1040.0, 1040.0, 1040.0, 1040.0, 1040.0]}
+[2026-11-29 16:31:06] block 1: 1 cells
+[2026-11-29 16:31:53] #1 PID_v0|L0_정상: PASS reach 1.2699999999999998 max_arm 11.7 regen 0.504 T 30 -> cell 완료 (n=1)
+[2026-11-29 16:31:53] campaign finished
+[2026-11-29 16:32:05] block 2: 1 cells
+[2026-11-29 16:32:37] #2 LQR_v0|L0_정상: PASS reach 1.4500000000000004 max_arm 11.8 regen 0.535 T 29 -> cell 완료 (n=1)
+[2026-11-29 16:32:37] campaign finished
+[2026-11-29 16:32:49] block 3: 1 cells
+[2026-11-29 16:33:21] #3 LMPC_v0|L0_정상: PASS reach 1.2500000000000002 max_arm 11.3 regen 0.434 T 30 -> cell 완료 (n=1)
+[2026-11-29 16:33:21] campaign finished

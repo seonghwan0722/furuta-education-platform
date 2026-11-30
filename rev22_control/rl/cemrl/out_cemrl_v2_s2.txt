@@ -1,0 +1,101 @@
+cemrl 0 16 2 0.0 0 0 0 nan nan nan 0.155 1.085
+cemrl gen 1 fit best 603.4 mean 571.2 steps 24000 t 6.4
+cemrl gen 2 fit best 425.4 mean 297.5 steps 48000 t 28.0
+cemrl gen 3 fit best 551.1 mean 271.0 steps 72000 t 49.9
+cemrl gen 4 fit best 680.4 mean 420.1 steps 96000 t 71.6
+cemrl 5 16 16 94.0 122400 4000 4000 555.6 317.8 461.5 0.384 1.149
+cemrl gen 6 fit best 504.2 mean 299.7 steps 146400 t 115.7
+cemrl gen 7 fit best 508.7 mean 290.6 steps 170400 t 137.6
+cemrl gen 8 fit best 520.9 mean 360.6 steps 194400 t 159.6
+cemrl gen 9 fit best 480.0 mean 314.0 steps 218400 t 181.2
+cemrl 10 10 1 203.4 244800 9000 9000 320.4 224.0 599.7 0.706 1.329
+cemrl gen 11 fit best 889.8 mean 676.0 steps 268800 t 225.1
+cemrl gen 12 fit best 689.7 mean 392.1 steps 292800 t 247.1
+cemrl gen 13 fit best 594.6 mean 329.4 steps 316800 t 269.0
+cemrl gen 14 fit best 610.7 mean 411.5 steps 340800 t 291.0
+cemrl 15 14 8 313.4 367200 14000 14000 307.0 211.9 503.1 0.17 0.952
+cemrl gen 16 fit best 538.1 mean 344.3 steps 391200 t 334.8
+cemrl gen 17 fit best 535.1 mean 377.5 steps 415200 t 356.7
+cemrl gen 18 fit best 465.0 mean 200.0 steps 439200 t 378.6
+cemrl gen 19 fit best 564.3 mean 293.9 steps 463200 t 400.4
+cemrl 20 4 4 423.1 489600 19000 19000 584.8 322.1 803.0 0.831 1.276
+cemrl gen 21 fit best 365.3 mean 247.9 steps 513600 t 444.8
+cemrl gen 22 fit best 506.2 mean 375.9 steps 537600 t 466.9
+cemrl gen 23 fit best 393.9 mean 244.3 steps 561600 t 488.4
+cemrl gen 24 fit best 565.2 mean 317.6 steps 585600 t 510.2
+cemrl 25 10 1 532.8 612000 24000 24000 582.9 267.1 606.4 0.324 1.361
+cemrl gen 26 fit best 531.1 mean 407.1 steps 636000 t 555.1
+cemrl gen 27 fit best 812.9 mean 572.7 steps 660000 t 576.9
+cemrl gen 28 fit best 504.5 mean 192.5 steps 684000 t 598.7
+cemrl gen 29 fit best 893.1 mean 594.1 steps 708000 t 620.6
+cemrl 30 16 3 643.0 734400 29000 29000 489.2 203.4 531.1 0.339 1.325
+cemrl gen 31 fit best 380.2 mean 231.2 steps 758400 t 664.9
+cemrl gen 32 fit best 713.6 mean 469.4 steps 782400 t 687.0
+cemrl gen 33 fit best 799.3 mean 610.9 steps 806400 t 708.5
+cemrl gen 34 fit best 592.5 mean 341.8 steps 830400 t 730.4
+cemrl 35 16 16 752.7 856800 34000 34000 848.0 567.3 450.4 0.154 0.496
+cemrl gen 36 fit best 965.1 mean 674.4 steps 880800 t 774.5
+cemrl gen 37 fit best 729.2 mean 551.4 steps 904800 t 796.0
+cemrl gen 38 fit best 686.2 mean 366.3 steps 928800 t 818.1
+cemrl gen 39 fit best 687.1 mean 453.0 steps 952800 t 840.1
+cemrl 40 15 15 862.4 979200 39000 39000 557.8 410.6 837.3 0.178 0.741
+cemrl gen 41 fit best 672.9 mean 391.6 steps 1003200 t 884.3
+cemrl gen 42 fit best 512.9 mean 300.9 steps 1027200 t 906.3
+cemrl gen 43 fit best 804.4 mean 526.2 steps 1051200 t 927.9
+cemrl gen 44 fit best 704.1 mean 493.5 steps 1075200 t 949.5
+cemrl 45 16 14 972.0 1101600 44000 44000 792.4 504.5 844.1 0.475 0.639
+cemrl gen 46 fit best 719.2 mean 408.9 steps 1125600 t 993.9
+cemrl gen 47 fit best 948.5 mean 621.7 steps 1149600 t 1015.7
+cemrl gen 48 fit best 702.8 mean 428.2 steps 1173600 t 1037.4
+cemrl gen 49 fit best 635.5 mean 437.2 steps 1197600 t 1059.2
+cemrl 50 15 14 1081.6 1224000 49000 49000 910.0 614.9 517.2 0.135 0.233
+cemrl gen 51 fit best 510.9 mean 300.7 steps 1248000 t 1103.6
+cemrl gen 52 fit best 771.2 mean 664.0 steps 1272000 t 1125.2
+cemrl gen 53 fit best 660.5 mean 337.6 steps 1296000 t 1147.1
+cemrl gen 54 fit best 728.1 mean 398.2 steps 1320000 t 1168.7
+cemrl 55 16 16 1191.2 1346400 54000 54000 435.7 227.8 653.3 0.108 1.105
+cemrl gen 56 fit best 740.8 mean 512.5 steps 1370400 t 1213.1
+cemrl gen 57 fit best 498.4 mean 255.5 steps 1394400 t 1234.7
+cemrl gen 58 fit best 679.9 mean 372.6 steps 1418400 t 1256.5
+cemrl gen 59 fit best 838.7 mean 735.8 steps 1442400 t 1278.0
+cemrl 60 16 16 1300.5 1468800 59000 59000 672.8 361.8 702.6 0.273 1.058
+cemrl gen 61 fit best 616.5 mean 328.1 steps 1492800 t 1322.2
+cemrl gen 62 fit best 786.0 mean 400.9 steps 1516800 t 1343.7
+cemrl gen 63 fit best 735.7 mean 475.4 steps 1540800 t 1365.2
+cemrl gen 64 fit best 921.8 mean 629.1 steps 1564800 t 1386.8
+cemrl 65 16 16 1409.2 1591200 64000 64000 764.2 475.5 761.6 0.332 0.505
+cemrl gen 66 fit best 866.9 mean 769.9 steps 1615200 t 1430.9
+cemrl gen 67 fit best 756.7 mean 496.7 steps 1639200 t 1452.5
+cemrl gen 68 fit best 665.2 mean 428.9 steps 1663200 t 1474.1
+cemrl gen 69 fit best 710.3 mean 385.0 steps 1687200 t 1495.6
+cemrl 70 16 16 1518.0 1713600 69000 69000 729.3 368.0 633.5 0.344 0.531
+cemrl gen 71 fit best 912.3 mean 572.7 steps 1737600 t 1539.7
+cemrl gen 72 fit best 855.0 mean 575.9 steps 1761600 t 1561.4
+cemrl gen 73 fit best 652.6 mean 390.2 steps 1785600 t 1583.4
+cemrl gen 74 fit best 697.1 mean 332.1 steps 1809600 t 1604.9
+cemrl 75 16 16 1627.4 1836000 74000 74000 1031.3 748.3 472.1 0.333 0.593
+cemrl gen 76 fit best 791.2 mean 534.9 steps 1860000 t 1649.1
+cemrl gen 77 fit best 638.1 mean 450.5 steps 1884000 t 1670.8
+cemrl gen 78 fit best 935.3 mean 739.2 steps 1908000 t 1692.7
+cemrl gen 79 fit best 547.5 mean 362.3 steps 1932000 t 1714.2
+cemrl 80 16 15 1736.6 1958400 79000 79000 640.7 359.0 721.6 0.291 0.442
+cemrl gen 81 fit best 822.0 mean 451.5 steps 1982400 t 1758.5
+cemrl gen 82 fit best 492.6 mean 232.5 steps 2006400 t 1780.3
+cemrl gen 83 fit best 671.5 mean 431.4 steps 2030400 t 1801.8
+cemrl gen 84 fit best 671.3 mean 479.4 steps 2054400 t 1823.9
+cemrl 85 16 15 1846.5 2080800 84000 84000 680.5 604.0 761.5 0.323 0.605
+cemrl gen 86 fit best 917.9 mean 663.2 steps 2104800 t 1868.3
+cemrl gen 87 fit best 735.1 mean 435.3 steps 2128800 t 1890.3
+cemrl gen 88 fit best 802.5 mean 560.4 steps 2152800 t 1912.0
+cemrl gen 89 fit best 737.7 mean 466.5 steps 2176800 t 1933.8
+cemrl 90 16 16 1956.1 2203200 89000 89000 682.4 523.4 428.9 0.349 0.618
+cemrl gen 91 fit best 809.7 mean 483.5 steps 2227200 t 1978.0
+cemrl gen 92 fit best 775.7 mean 589.4 steps 2251200 t 1999.8
+cemrl gen 93 fit best 728.1 mean 452.0 steps 2275200 t 2021.5
+cemrl gen 94 fit best 816.8 mean 514.9 steps 2299200 t 2043.2
+cemrl 95 16 16 2065.9 2325600 94000 94000 465.4 305.9 435.1 0.334 0.661
+cemrl gen 96 fit best 488.2 mean 274.2 steps 2349600 t 2087.6
+cemrl gen 97 fit best 402.1 mean 203.1 steps 2373600 t 2109.5
+cemrl gen 98 fit best 686.1 mean 419.3 steps 2397600 t 2131.3
+cemrl gen 99 fit best 750.7 mean 534.5 steps 2421600 t 2153.0
+cemrl 100 16 16 2175.2 2448000 99000 99000 976.2 822.3 518.1 0.323 0.622

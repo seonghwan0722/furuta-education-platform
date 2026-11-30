@@ -1,0 +1,967 @@
+{
+ "cells": {
+  "SAC_Py|base": {
+   "n": 10,
+   "k": 10,
+   "ci": [
+    0.7224598312333834,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 2.25,
+   "regen_med": 0.1975,
+   "irms_med": 0.5888185267669016,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.06080532009946182,
+   "late_p99": null
+  },
+  "SAC_Py|zero_p2": {
+   "n": 2,
+   "k": 0,
+   "ci": [
+    0.0,
+    0.6576280471103807
+   ],
+   "decision": "실패",
+   "skip": false,
+   "reach_med": null,
+   "regen_med": 0.0,
+   "irms_med": 0.14998549929044414,
+   "no_start": 2,
+   "interlocks": 0,
+   "tctl_p99": 0.034643060018879436,
+   "late_p99": null
+  },
+  "SAC_Py|zero_m3": {
+   "n": 2,
+   "k": 0,
+   "ci": [
+    0.0,
+    0.6576280471103807
+   ],
+   "decision": "실패",
+   "skip": false,
+   "reach_med": null,
+   "regen_med": 0.0,
+   "irms_med": 0.3063093187246859,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.025425059918688833,
+   "late_p99": null
+  },
+  "SAC_Py|noise_01": {
+   "n": 4,
+   "k": 4,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 2.245,
+   "regen_med": 0.198,
+   "irms_med": 0.5811401878816886,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.04617123999651087,
+   "late_p99": null
+  },
+  "SAC_Py|noise_02": {
+   "n": 4,
+   "k": 4,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 2.25,
+   "regen_med": 0.2,
+   "irms_med": 0.5591802837050874,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.037822500075890275,
+   "late_p99": null
+  },
+  "SAC_Py|noise_03": {
+   "n": 4,
+   "k": 4,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 2.25,
+   "regen_med": 0.2005,
+   "irms_med": 0.5735322153995339,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.05416739993506782,
+   "late_p99": null
+  },
+  "SAC_Py|delay_p10": {
+   "n": 4,
+   "k": 4,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 2.385,
+   "regen_med": 0.201,
+   "irms_med": 0.6004163305871761,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.037851419924663704,
+   "late_p99": null
+  },
+  "SAC_Py|delay_p20": {
+   "n": 4,
+   "k": 4,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 3.205,
+   "regen_med": 0.2005,
+   "irms_med": 0.588988830447446,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.030821119980828253,
+   "late_p99": null
+  },
+  "SAC_Py|filter_60ms": {
+   "n": 4,
+   "k": 4,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 3.955,
+   "regen_med": 0.4095,
+   "irms_med": 0.6407369332972657,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.027957320044151825,
+   "late_p99": null
+  },
+  "SAC_Py|enc_1024": {
+   "n": 4,
+   "k": 4,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 2.25,
+   "regen_med": 0.201,
+   "irms_med": 0.5682625194354138,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.03394150007807184,
+   "late_p99": null
+  },
+  "SAC_Py|drop_10pct": {
+   "n": 4,
+   "k": 4,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 2.2649999999999997,
+   "regen_med": 0.187,
+   "irms_med": 0.5882574058837186,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.04197125996597607,
+   "late_p99": null
+  },
+  "SAC_Py|imax_1p2": {
+   "n": 4,
+   "k": 4,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 3.34,
+   "regen_med": 0.1795,
+   "irms_med": 0.6118084866594471,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.05342495994227649,
+   "late_p99": null
+  },
+  "SAC_Py|imax_1p0": {
+   "n": 4,
+   "k": 4,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 5.09,
+   "regen_med": 0.13,
+   "irms_med": 0.5986742829198879,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.027085479955530907,
+   "late_p99": null
+  },
+  "SAC_Py|dist_p01": {
+   "n": 4,
+   "k": 4,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 2.2699999999999996,
+   "regen_med": 0.1975,
+   "irms_med": 0.6015535565153436,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.025456040009430584,
+   "late_p99": null
+  },
+  "SAC_Py|dist_m01": {
+   "n": 4,
+   "k": 4,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 2.3099999999999996,
+   "regen_med": 0.2,
+   "irms_med": 0.5905400657183423,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.03283889002432271,
+   "late_p99": null
+  },
+  "SAC_Py|push": {
+   "n": 5,
+   "k": 5,
+   "ci": [
+    0.5655085052479191,
+    1.0
+   ],
+   "decision": "완료",
+   "skip": false,
+   "reach_med": 2.24,
+   "regen_med": 0.199,
+   "irms_med": 0.5580935592498841,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.04193067995402087,
+   "late_p99": null
+  },
+  "PPO_ML|base": {
+   "n": 10,
+   "k": 10,
+   "ci": [
+    0.7224598312333834,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 3.619999999999999,
+   "regen_med": 0.221,
+   "irms_med": 0.6182690168175946,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.030108399957952784,
+   "late_p99": null
+  },
+  "PPO_ML|zero_p2": {
+   "n": 2,
+   "k": 0,
+   "ci": [
+    0.0,
+    0.6576280471103807
+   ],
+   "decision": "실패",
+   "skip": false,
+   "reach_med": null,
+   "regen_med": 0.0,
+   "irms_med": 0.249991833194604,
+   "no_start": 2,
+   "interlocks": 0,
+   "tctl_p99": 0.02789785988170477,
+   "late_p99": null
+  },
+  "PPO_ML|zero_m3": {
+   "n": 2,
+   "k": 0,
+   "ci": [
+    0.0,
+    0.6576280471103807
+   ],
+   "decision": "실패",
+   "skip": false,
+   "reach_med": null,
+   "regen_med": 0.249,
+   "irms_med": 0.45014347267708904,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.038150389909787905,
+   "late_p99": null
+  },
+  "PPO_ML|noise_01": {
+   "n": 4,
+   "k": 4,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 3.63,
+   "regen_med": 0.2165,
+   "irms_med": 0.6150587815079209,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.026014749994374153,
+   "late_p99": null
+  },
+  "PPO_ML|noise_02": {
+   "n": 4,
+   "k": 4,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 3.6500000000000004,
+   "regen_med": 0.211,
+   "irms_med": 0.5963354102401537,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.02477754990195535,
+   "late_p99": null
+  },
+  "PPO_ML|noise_03": {
+   "n": 4,
+   "k": 4,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 3.575,
+   "regen_med": 0.213,
+   "irms_med": 0.5967201948589785,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.04122682999422983,
+   "late_p99": null
+  },
+  "PPO_ML|delay_p10": {
+   "n": 4,
+   "k": 4,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 2.37,
+   "regen_med": 0.217,
+   "irms_med": 0.602382004494628,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.03620188006607355,
+   "late_p99": null
+  },
+  "PPO_ML|delay_p20": {
+   "n": 4,
+   "k": 4,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 2.605,
+   "regen_med": 0.228,
+   "irms_med": 0.5960348112066367,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.026282599992555406,
+   "late_p99": null
+  },
+  "PPO_ML|filter_60ms": {
+   "n": 4,
+   "k": 4,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 4.28,
+   "regen_med": 0.176,
+   "irms_med": 0.6696907242513779,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.03380869982265727,
+   "late_p99": null
+  },
+  "PPO_ML|enc_1024": {
+   "n": 4,
+   "k": 4,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 3.619999999999999,
+   "regen_med": 0.2185,
+   "irms_med": 0.5841776876719154,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.04280267991816739,
+   "late_p99": null
+  },
+  "PPO_ML|drop_10pct": {
+   "n": 4,
+   "k": 4,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 3.67,
+   "regen_med": 0.22,
+   "irms_med": 0.6224687008700491,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.04272320995823971,
+   "late_p99": null
+  },
+  "PPO_ML|imax_1p2": {
+   "n": 4,
+   "k": 4,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 4.845,
+   "regen_med": 0.203,
+   "irms_med": 0.5864525716665105,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.03711960004011422,
+   "late_p99": null
+  },
+  "PPO_ML|imax_1p0": {
+   "n": 4,
+   "k": 4,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 6.35,
+   "regen_med": 0.153,
+   "irms_med": 0.6333825345144996,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.02628011000524566,
+   "late_p99": null
+  },
+  "PPO_ML|dist_p01": {
+   "n": 4,
+   "k": 4,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 3.380000000000001,
+   "regen_med": 0.237,
+   "irms_med": 0.6158541176838954,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.026897299867414372,
+   "late_p99": null
+  },
+  "PPO_ML|dist_m01": {
+   "n": 4,
+   "k": 4,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 3.63,
+   "regen_med": 0.215,
+   "irms_med": 0.562811376322037,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.051729919905483236,
+   "late_p99": null
+  },
+  "PPO_ML|push": {
+   "n": 5,
+   "k": 5,
+   "ci": [
+    0.5655085052479191,
+    1.0
+   ],
+   "decision": "완료",
+   "skip": false,
+   "reach_med": 3.6099999999999994,
+   "regen_med": 0.364,
+   "irms_med": 0.5777246535662734,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 0.028309079989412494,
+   "late_p99": null
+  },
+  "CEM|base": {
+   "n": 10,
+   "k": 10,
+   "ci": [
+    0.7224598312333834,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 5.745,
+   "regen_med": 0.2165,
+   "irms_med": 0.632682958892299,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 20.713192229957254,
+   "late_p99": null
+  },
+  "CEM|zero_p2": {
+   "n": 4,
+   "k": 4,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 3.4050000000000002,
+   "regen_med": 0.203,
+   "irms_med": 0.7401968921781484,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 35.36555879986736,
+   "late_p99": null
+  },
+  "CEM|zero_m3": {
+   "n": 5,
+   "k": 2,
+   "ci": [
+    0.1176182311592533,
+    0.769280067791163
+   ],
+   "decision": "실패",
+   "skip": false,
+   "reach_med": 17.080000000000002,
+   "regen_med": 0.192,
+   "irms_med": 0.7892949596528116,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 23.441278159980353,
+   "late_p99": null
+  },
+  "CEM|noise_01": {
+   "n": 6,
+   "k": 3,
+   "ci": [
+    0.18761280689940868,
+    0.8123871931005913
+   ],
+   "decision": "실패",
+   "skip": false,
+   "reach_med": 9.34,
+   "regen_med": 0.198,
+   "irms_med": 0.75112503258765,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 22.653345519952442,
+   "late_p99": null
+  },
+  "CEM|noise_02": {
+   "n": 2,
+   "k": 0,
+   "ci": [
+    0.0,
+    0.6576280471103807
+   ],
+   "decision": "실패",
+   "skip": false,
+   "reach_med": null,
+   "regen_med": 0.22549999999999998,
+   "irms_med": 0.6960909956916568,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 35.18799763994593,
+   "late_p99": null
+  },
+  "CEM|noise_03": {
+   "n": 2,
+   "k": 0,
+   "ci": [
+    0.0,
+    0.6576280471103807
+   ],
+   "decision": "실패",
+   "skip": false,
+   "reach_med": null,
+   "regen_med": 0.20400000000000001,
+   "irms_med": 0.6950688426018349,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 9.056856700015029,
+   "late_p99": null
+  },
+  "CEM|delay_p10": {
+   "n": 4,
+   "k": 4,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 11.685,
+   "regen_med": 0.2215,
+   "irms_med": 0.7148117614279101,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 33.186322039855476,
+   "late_p99": null
+  },
+  "CEM|delay_p20": {
+   "n": 3,
+   "k": 1,
+   "ci": [
+    0.0614903152761605,
+    0.7923450448735121
+   ],
+   "decision": "실패",
+   "skip": false,
+   "reach_med": 12.930000000000001,
+   "regen_med": 0.25,
+   "irms_med": 0.8548540811156019,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 24.241061630127664,
+   "late_p99": null
+  },
+  "CEM|filter_60ms": {
+   "n": 4,
+   "k": 4,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 7.460000000000001,
+   "regen_med": 0.2065,
+   "irms_med": 0.6576569903089966,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 32.33515852008168,
+   "late_p99": null
+  },
+  "CEM|enc_1024": {
+   "n": 4,
+   "k": 4,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 8.325,
+   "regen_med": 0.2185,
+   "irms_med": 0.6632055983063485,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 9.56029288000533,
+   "late_p99": null
+  },
+  "CEM|drop_10pct": {
+   "n": 4,
+   "k": 4,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 4.545,
+   "regen_med": 0.2175,
+   "irms_med": 0.6191172553374794,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 24.599921649964926,
+   "late_p99": null
+  },
+  "CEM|imax_1p2": {
+   "n": 7,
+   "k": 4,
+   "ci": [
+    0.2504542304090258,
+    0.8417830777373732
+   ],
+   "decision": "실패",
+   "skip": false,
+   "reach_med": 14.580000000000002,
+   "regen_med": 0.213,
+   "irms_med": 0.7043909737702909,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 23.116099319904592,
+   "late_p99": null
+  },
+  "CEM|imax_1p0": {
+   "n": 2,
+   "k": 0,
+   "ci": [
+    0.0,
+    0.6576280471103807
+   ],
+   "decision": "실패",
+   "skip": false,
+   "reach_med": null,
+   "regen_med": 0.1595,
+   "irms_med": 0.6705345338903955,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 8.572332800033559,
+   "late_p99": null
+  },
+  "CEM|dist_p01": {
+   "n": 4,
+   "k": 4,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 5.0,
+   "regen_med": 0.20950000000000002,
+   "irms_med": 0.6322646233256386,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 28.02315041983093,
+   "late_p99": null
+  },
+  "CEM|dist_m01": {
+   "n": 4,
+   "k": 4,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ],
+   "decision": "통과",
+   "skip": false,
+   "reach_med": 5.24,
+   "regen_med": 0.1935,
+   "irms_med": 0.6276952367821325,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 32.24307067986044,
+   "late_p99": null
+  },
+  "CEM|push": {
+   "n": 5,
+   "k": 3,
+   "ci": [
+    0.23071993220883708,
+    0.8823817688407467
+   ],
+   "decision": "완료",
+   "skip": false,
+   "reach_med": 6.49,
+   "regen_med": 0.211,
+   "irms_med": 0.5836028745788397,
+   "no_start": 0,
+   "interlocks": 0,
+   "tctl_p99": 17.497278440141642,
+   "late_p99": null
+  }
+ },
+ "push": {
+  "SAC_Py|0.5": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": -0.01
+  },
+  "SAC_Py|-0.5": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": -0.01
+  },
+  "SAC_Py|1.0": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": 0.12
+  },
+  "SAC_Py|-1.0": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": 0.35000000000000003
+  },
+  "SAC_Py|1.5": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": -0.01
+  },
+  "SAC_Py|-1.5": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": 0.24
+  },
+  "SAC_Py|2.0": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": 0.24
+  },
+  "SAC_Py|-2.0": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": 0.28
+  },
+  "PPO_ML|0.5": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": -0.01
+  },
+  "PPO_ML|-0.5": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": 0.12
+  },
+  "PPO_ML|1.0": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": -0.01
+  },
+  "PPO_ML|-1.0": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": 0.14
+  },
+  "PPO_ML|1.5": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": 0.23
+  },
+  "PPO_ML|-1.5": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": 0.29
+  },
+  "PPO_ML|2.0": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": 0.25
+  },
+  "PPO_ML|-2.0": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 1,
+   "rec_med": 1.31
+  },
+  "CEM|0.5": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": -0.01
+  },
+  "CEM|-0.5": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": -0.01
+  },
+  "CEM|1.0": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": -0.01
+  },
+  "CEM|-1.0": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": -0.01
+  },
+  "CEM|1.5": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 5,
+   "rec_med": -0.01
+  },
+  "CEM|-1.5": {
+   "n": 5,
+   "rec": 5,
+   "in_place": 4,
+   "rec_med": -0.01
+  },
+  "CEM|2.0": {
+   "n": 5,
+   "rec": 3,
+   "in_place": 1,
+   "rec_med": 2.09
+  },
+  "CEM|-2.0": {
+   "n": 3,
+   "rec": 3,
+   "in_place": 2,
+   "rec_med": 0.4
+  }
+ },
+ "status": "done"
+}
