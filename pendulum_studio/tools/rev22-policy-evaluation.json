@@ -1,0 +1,66 @@
+{
+  "model": "rev22",
+  "contract": "6 observations, 50 Hz, 1.2 A; not the 5-observation 100 Hz research policy contract",
+  "results": {
+    "sac_s0e0": {
+      "pass": 29,
+      "dead": 0,
+      "total": 40,
+      "tier": "warn"
+    },
+    "sac_s0e1": {
+      "pass": 40,
+      "dead": 0,
+      "total": 40,
+      "tier": "ok"
+    },
+    "sac_s0e2": {
+      "pass": 34,
+      "dead": 0,
+      "total": 40,
+      "tier": "warn"
+    },
+    "sac_s1e0": {
+      "pass": 24,
+      "dead": 0,
+      "total": 40,
+      "tier": "warn"
+    },
+    "sac_s1e1": {
+      "pass": 39,
+      "dead": 0,
+      "total": 40,
+      "tier": "ok"
+    },
+    "sac_s1e2": {
+      "pass": 37,
+      "dead": 0,
+      "total": 40,
+      "tier": "ok"
+    },
+    "sac_s2e0": {
+      "pass": 39,
+      "dead": 0,
+      "total": 40,
+      "tier": "ok"
+    },
+    "sac_s2e1": {
+      "pass": 12,
+      "dead": 0,
+      "total": 40,
+      "tier": "warn"
+    },
+    "sac_s2e2": {
+      "pass": 40,
+      "dead": 0,
+      "total": 40,
+      "tier": "ok"
+    },
+    "base_sac_s0": {
+      "pass": 40,
+      "dead": 0,
+      "total": 40,
+      "tier": "ok"
+    }
+  }
+}

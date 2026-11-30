@@ -59,7 +59,7 @@ P END
 ## 키트 → 앱
 
 ```
-I <name> <fw> <hz> <tau_mNm> v2 [fake] [control1] [imu1]  인사 답. 기능 토큰은 순서에 의존하지 않음
+I <name> <fw> <hz> <tau_mNm> v2 [fake] [control1] [imu1]  인사 답. 기능 토큰은 순서에 의존하지 않음. control1 은 수신기를 --classical 로 시작했을 때만 (키트 2.3.0부터)
 K <state> <policy_crc|-> <last_end|->         state: idle | running
 P OK <crc>
 C OK temp=<°C> raw=<진자 RAW> zero=<영점 RAW> spread=<0.5초 변동> a92=<팔 각도°> brake=<0|1>
@@ -123,6 +123,8 @@ U {"status":"ok","roll_deg":0.4,"pitch_deg":-0.3,"tilt_deg":0.5,"accel_g":1.001,
 | `pend_speed` | 진자 25 rad/s 초과 | 예 |
 | `arm_speed` | 팔 1100 dps 초과 | 예 |
 | `spin` | 진자가 1.5초에 두 바퀴 넘게 한쪽으로 돎 (계속 회전) | 예 |
+| `base` | 받침 IMU 가 시작 때보다 2° 넘게 0.1초 이상 달라짐 (받침이 기울거나 밀리거나 들림). 키트 2.2.0부터, IMU 가 없으면 감시하지 않음 | 예 |
+| `broken` | 모터(팔)는 움직이는데 진자 엔코더 RAW 가 3 카운트 안에서 안 바뀜 (0.5초 동안 팔 속도 변화 200 dps 이상, 1초 동안 팔 120° 이상, 3초 동안 팔 30° 이상 중 하나). 진자가 일부러 약하게 둔 목에서 부러졌거나 엔코더 값이 멈춤. 키트 2.4.0부터, `R`·`B` 모두 (`kit/broken_watch.py`) | 예 |
 | `watchdog` | 모터가 0.1초 넘게 응답하지 않음 | 예 |
 | `link` | 앱의 `A` 가 2초 끊김, 또는 연결이 닫힘 | 받은 시점에 따라 |
 | `not_still` | 진자가 60초 안에 아래로 멈추지 않음 | 아니오 |
@@ -141,7 +143,7 @@ U {"status":"ok","roll_deg":0.4,"pitch_deg":-0.3,"tilt_deg":0.5,"accel_g":1.001,
 1. **실행 전**: `session.preflight`(can0 UP·ERROR-ACTIVE·1 Mbps, 다른 CAN 송신 프로세스 없음, 1초 듣기, 모터 응답 확인)
    → 진자가 아래로 매달려 멈출 때까지 대기(0.5초 변동 ≤ 6카운트, 영점 ±60카운트) → 브레이크 해제 → 모터 온도 확인
    → 수평 측정(팔 0.6 A·0.25초 펄스로 120°씩 두 번, 자리마다 진자 0.5초 변동 ≤ 3카운트까지 대기, 최대 12초, 팔 600 dps 넘으면 정지).
-2. **실행 중**: 위 표의 `pend_speed`, `arm_speed`, `spin`, `watchdog`, `link`. 토크는 `run_policy.py --tau 2.52 --iq-max 120`
+2. **실행 중**: 위 표의 `pend_speed`, `arm_speed`, `spin`, `base`, `broken`, `watchdog`, `link`. 토크는 `run_policy.py --tau 2.52 --iq-max 120`
    과 같은 경로(속도-토크 제한 16 rad/s → 1.2 A 상한 → 제동 전력 5 W / 20° → 0.01 A).
 3. **끝날 때**: 까닭이 무엇이든 `graceful_stop` — iq 0 → 0x81 → 0x78 → (속도 확인 뒤) 0x80.
 4. **CAN 은 한 프로세스만**: 대기 중에는 can0 을 열지 않습니다. 실행 `R`·`B`, 점검 `C`, 보정 `G` 동안에만 엽니다. 0xB3 은 쓰지 않습니다.
@@ -155,6 +157,8 @@ U {"status":"ok","roll_deg":0.4,"pitch_deg":-0.3,"tilt_deg":0.5,"accel_g":1.001,
 
 기존 신경망 `P/R`과 별개다. 인사 응답은 `I <name> <fw> 50 2520 v2 [fake] control1`이며, 앱은 기능 표시가 없으면 고전 제어 시작을 막는다.
 
+**키트 2.3.0부터 기본은 꺼짐.** `kit_server.py --classical` 로 시작해야 `control1` 을 알리고 `D`·`B` 를 받는다. 꺼져 있으면 `E control disabled` 로 답한다. 통합판의 게인은 rev22 CAD 모델에서 재계산하지만 이 경로의 새 실물 검증이 없기 때문이다. 켜면 `B` 실행에도 받침 IMU 감시(`base` 정지)가 들어간다.
+
 | 명령 | 응답·의미 |
 |---|---|
 | `D BEGIN <bytes> <crc>` | 1~32768 바이트 JSON 업로드 시작. CRC는 UTF-8 JSON 전체의 CRC-32 |
@@ -167,7 +171,7 @@ U {"status":"ok","roll_deg":0.4,"pitch_deg":-0.3,"tilt_deg":0.5,"accel_g":1.001,
 
 `T`는 기존 형식·50 Hz를 유지한다. `M swingup`, `M balance home_deg=... capture_s=... reference_changed=1`로 단계를 알린다. 균형 유지 전환 시 `T`의 팔 상대각 기준이 포착 위치로 바뀐다. 신경망 `R` 실행의 팔 기준은 기존과 같다.
 
-설정 schema 1은 `kind`, `model`, `method`, `dt`, `tau_max`, `limit`, `state`, `parameters`, `controller`, `swingup`을 포함한다. `kind=furuta-classical`, `model=rev11-control-lab-upright-v1`이며, `state=[theta,upright_error,theta_dot,alpha_dot]`다. 중복 JSON 키·비유한 값·규격 밖 행렬/크기를 거절한다. LMPC 행렬은 업로드 시 구성한다. 연결이 바뀌면 제어기 업로드를 다시 해야 한다.
+설정 schema 1은 `kind`, `model`, `method`, `dt`, `tau_max`, `limit`, `state`, `parameters`, `controller`, `swingup`을 포함한다. `kind=furuta-classical`, `model=rev22-control-lab-upright-v1`이며, `state=[theta,upright_error,theta_dot,alpha_dot]`다. 중복 JSON 키·비유한 값·규격 밖 행렬/크기를 거절한다. LMPC 행렬은 업로드 시 구성한다. 연결이 바뀌면 제어기 업로드를 다시 해야 한다.
 
 `A/X`와 기존 준비·정지 경로를 재사용한다. 새 종료 사유는 `nocontrol`(설정/연결 불일치), `nocapture`(전환 미도달), `balance_range`(포착 후 60° 이탈), `controller`, `qp`, `deadline`, `sensor`다. `done`은 시간 만료를 뜻하며 안정적인 유지 성공 판정과 같지 않다. 설정과 실물 미검증 범위는 [kit/CLASSICAL_CONTROL.md](kit/CLASSICAL_CONTROL.md)를 참고한다.
 
