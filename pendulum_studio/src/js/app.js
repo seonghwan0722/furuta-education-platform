@@ -1288,6 +1288,7 @@
   function openDevices() {
     if (st.busy || st.fileBusy || kitChecking) return;
     id("devModal").classList.add("on");
+    id("devModal").querySelector(".device-body").scrollTop = 0;
     refreshPorts();
     id("devClose").focus();
   }
@@ -1359,7 +1360,14 @@
       b.querySelector("b").textContent = p.path;
       var bluetooth = /bluetooth|bthenum|bthmodem/i.test([p.manufacturer, p.friendlyName, p.pnpId].join(" "));
       b.querySelector("span:last-child").textContent = (bluetooth ? "Bluetooth 포트 · USB 키트와 구분하세요" : p.friendlyName || p.manufacturer || "직렬 포트 · 장치 확인 필요") + (p.vendorId ? "  " + p.vendorId + ":" + p.productId : "");
-      b.addEventListener("click", function () { if (devConnecting) return; devSel = p.path; paintDevices(); });
+      b.addEventListener("click", function () {
+        if (devConnecting) return;
+        var previous = grid.querySelector('[aria-pressed="true"]');
+        if (previous) previous.setAttribute("aria-pressed", "false");
+        devSel = p.path;
+        b.setAttribute("aria-pressed", "true");
+        paintDeviceControls();
+      });
       grid.appendChild(b);
     });
     if (!devPorts.length) { var empty = document.createElement("p"); empty.className = "device-empty"; empty.textContent = "인식된 직렬 포트가 여기에 표시됩니다. 연결 준비 후 ‘다시 찾기’를 눌러 주세요."; grid.appendChild(empty); }

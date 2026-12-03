@@ -1,8 +1,5 @@
 /* Shared passive setup guide in the RL connection dialog and control laboratory. */
 .imu-level{--imu-accent:#3b6de4;--imu-muted:#51606e;border:1px solid #d7dee3;border-radius:12px;padding:18px;background:#fff;color:#14212b;font-size:13px;line-height:1.6}
-#devLevelPanel{margin:12px 22px}
-.device-modal>header{position:sticky;top:0;z-index:3}
-.device-modal>footer{position:sticky;bottom:0;z-index:2;background:#fff;box-shadow:0 -4px 12px #14212b08}
 .imu-level-heading{display:flex;justify-content:space-between;gap:12px;align-items:center}
 .imu-eyebrow{font-size:11px;color:#2c56c0;font-weight:700;letter-spacing:.03em}
 .imu-level h3{font-size:17px;line-height:1.45;margin:3px 0 0;font-weight:750;color:#14212b}
@@ -64,5 +61,6 @@
 .imu-control-disclosure[data-state=adjust]>summary b,.imu-control-disclosure[data-state=moving]>summary b{color:#8a4b00}
 .imu-control-disclosure .imu-level-compact{border:0;border-top:1px solid #d7dee3;margin-top:0;border-radius:0 0 8px 8px}
 .executionDock .runActions{position:sticky;bottom:0;z-index:2;background:#fff;padding-top:6px;padding-bottom:6px}
-@media(max-width:600px){.imu-level{padding:13px}.imu-level-heading{flex-wrap:wrap;gap:7px}.imu-level-body{grid-template-columns:135px minmax(0,1fr);gap:12px;padding:0 0 12px}.imu-gauge svg{width:135px;height:135px}.imu-gauge>span{white-space:normal;line-height:1.5}.imu-total{flex-wrap:wrap;gap:0}.imu-total strong{font-size:29px}.imu-axis-values>div{padding:7px}.imu-axis-values b{font-size:17px}.imu-axis-values span{font-size:10px}#devLevelPanel{margin:10px 14px}}
+@media(max-width:600px){.imu-level{padding:13px}.imu-level-heading{flex-wrap:wrap;gap:7px}.imu-level-body{grid-template-columns:135px minmax(0,1fr);gap:12px;padding:0 0 12px}.imu-gauge svg{width:135px;height:135px}.imu-gauge>span{white-space:normal;line-height:1.5}.imu-total{flex-wrap:wrap;gap:0}.imu-total strong{font-size:29px}.imu-axis-values>div{padding:7px}.imu-axis-values b{font-size:17px}.imu-axis-values span{font-size:10px}}
+@media(max-width:420px){.device-body .imu-level-body{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.imu-bubble,.imu-hold-fill{transition:none}}
