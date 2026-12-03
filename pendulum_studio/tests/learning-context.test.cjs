@@ -2,6 +2,26 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const {LearningContext:C} = require('../src/js/learning-context.js');
+const {PolicyPreview:P} = require('../src/js/policy-preview.js');
+
+test('policy preview maps upright-relative state to the deployed six-input observation', () => {
+  let seen;
+  const policy={forward:o=>{seen=Array.from(o);return o[4]-o[5];}};
+  const result=P.evaluate(policy,{obs_scale:{arm:20,pend:40}},
+    {phi:0,arm:Math.PI/2,armVelocity:4,pendVelocity:-8});
+  const expected=[0,1,-1,0,.2,-.2];
+  expected.forEach((n,i)=>assert.ok(Math.abs(seen[i]-n)<1e-12));
+  assert.equal(result.action,.4);
+  P.evaluate(policy,{obs_scale:{arm:20,pend:40}},{phi:-Math.PI,arm:0,armVelocity:0,pendVelocity:0});
+  assert.deepEqual(seen,[1,0,1,0,0,0]);
+});
+
+test('policy preview rejects missing actors, invalid states and invalid outputs instead of inventing zero', () => {
+  const model={obs_scale:{arm:20,pend:40}},s={phi:0,arm:0,armVelocity:0,pendVelocity:0};
+  assert.throws(()=>P.evaluate(null,model,s));
+  assert.throws(()=>P.evaluate({forward:()=>0},model,{...s,phi:NaN}));
+  for (const action of [NaN,Infinity,1.1,-1.1]) assert.throws(()=>P.evaluate({forward:()=>action},model,s));
+});
 
 test('finite preview includes only remaining rewards, including negative and empty trajectories', () => {
   assert.deepEqual(Array.from(C.returnPreview([2,4],0.5).returns),[4,4]);

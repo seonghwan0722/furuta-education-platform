@@ -432,6 +432,7 @@
     if (st.busy || st.projectLoading) return;
     var currentRule = rule(), currentOptions = runOpts();
     if (st.policy && currentRule.ok && st.policyKey === keyOf(currentRule, currentOptions)) { refresh(); return; }
+    rememberInquiryPolicy();
     st.policy = null;
     st.policyKey = null; st.learningSource = "정책 준비 전";
     st.learningPhase = ''; st.replaying = false; st.observing = false; st.restoredPolicy = false;
@@ -1077,6 +1078,11 @@
     id("projectNotice").hidden = !text;
   }
   function clearProjectResults() {
+    inquiryPolicyCache = null;
+    st.policy = null; st.policyKey = null; st.policyNeedsCheck = false;
+    st.learnedSec = null; st.simOK = false; st.gate = null; st.fallback = null;
+    id('learnState').textContent = '정책 없음'; id('trainBar').style.width = '0';
+    id('trainMsg').textContent = '시뮬레이션의 ‘학습하기’로 정책을 준비하세요';
     st.rows = []; st.runNo = 0; st.curRow = null; st.pin = null;
     st.runData = newRun(); st.lastResult = null; st.savedResults = false;
     id("log").innerHTML = "";
@@ -1699,7 +1705,29 @@
   try{compact=localStorage.getItem('pendulum-compact')==='true';}catch(_){}
   function paintDensity(){document.body.classList.toggle('compact-view',compact);density.setAttribute('aria-pressed',String(compact));density.textContent=compact?'상세히 보기':'간단히 보기';}
   density.onclick=()=>{compact=!compact;paintDensity();try{localStorage.setItem('pendulum-compact',String(compact));}catch(_){}};paintDensity();
-  inquiry=new PS.ClassroomUI(id('inquiry'),{state:()=>st.classroom,rule:rule,model:()=>blocks.exportModel(),rows:()=>st.rows,busy:()=>st.busy||st.fileBusy,source:()=>st.learningSource,
+  var inquiryPolicyCache = null, inquiryPolicySerial = 0;
+  function rememberInquiryPolicy() {
+    if (st.policy && st.policyKey && inquiryPolicyCache?.original !== st.policy) {
+      inquiryPolicyCache = {original:st.policy, mlp:st.policy.clone(), key:st.policyKey,
+        source:st.learningSource, id:++inquiryPolicySerial};
+    }
+  }
+  function inquiryPolicy() {
+    rememberInquiryPolicy();
+    if (!inquiryPolicyCache) {
+      const runtime = PS.Project.runtime(C, PS.OBS_N);
+      const row = st.rows.filter(r => r.checkpoint && PS.Project.sameRuntime(r.checkpoint.runtime, runtime))
+        .sort((a,b) => b.no-a.no)[0];
+      if (row) inquiryPolicyCache = {mlp:new PS.MLP(row.checkpoint.policy), key:row.checkpoint.key,
+        source:row.snapshot?.learningSource || '보관한 정책', record:row.no, id:++inquiryPolicySerial};
+    }
+    if (!inquiryPolicyCache) return null;
+    const p = inquiryPolicyCache, current = !!st.policy && p.original === st.policy;
+    return {id:p.id, mlp:p.mlp, model:C, source:p.source,
+      label:current ? '현재 정책' : p.record ? p.record+'회 보관 정책' : '최근 준비한 정책',
+      matches:p.key === keyOf(rule(), runOpts())};
+  }
+  inquiry=new PS.ClassroomUI(id('inquiry'),{state:()=>st.classroom,rule:rule,model:()=>blocks.exportModel(),rows:()=>st.rows,busy:()=>st.busy||st.fileBusy,source:()=>st.learningSource,previewPolicy:inquiryPolicy,
     canRepeat:canRepeat,repeat:repeatCurrent,bookmark:bookmarkRecord,restore:restoreRecord,flush:()=>lessonSession.flush(),
     change:scheduleAutosave,focus:blockId=>{setTab('blocks');blocks.focusIssue({id:blockId});},
     loadExample:name=>{if(st.busy||st.fileBusy)return;var ex=PS.EXAMPLES.find(x=>x.name===name);if(!ex)return;st.mode='free';blocks.setMode('free');blocks.loadReward(ex.nodes,ex.variables);setStep(2);}
