@@ -1,4 +1,5 @@
 /* Classroom project files: declarative data only. Validation never changes the running app.
+ * v5 (.pendulum): optional per-experiment policy checkpoints and full replay state.
  * v4 (.pendulum): rules, policy, immutable experiments, missions and all lesson views.
  * v3 files are migrated with no invented classroom history.
  * v2 (.json): the earlier rule-only format, migrated without a policy or device state.
@@ -247,7 +248,7 @@
       secs: number(value.secs, 3, 20, "실험 시간")
     };
     if (result.height.length !== result.t.length || result.force.length !== result.t.length || result.arm.length !== result.t.length) fail("그래프의 시간과 측정값 개수가 다릅니다.");
-    ['error', 'velocity', 'action'].forEach(function (key) {
+    ['error', 'velocity', 'action', 'armAngle', 'armVelocity'].forEach(function (key) {
       if (value[key] !== undefined) { result[key] = series(value[key], key, false); if (result[key].length !== result.t.length) fail('상세 실험 기록의 길이가 다릅니다.'); }
     });
     result.t.forEach(function (t, i) {
@@ -280,9 +281,11 @@
         gate: extraCount(row.gate, "안전 시험 통과 수"), dead: extraCount(row.dead, "안전 정지 수"),
         kitN: extraCount(row.kitN, "키트 재생 횟수") || 0, kitOk: extraCount(row.kitOk, "키트 성공 횟수") || 0,
         snapshot: row.snapshot ? experimentSnapshot(row.snapshot) : null,
-        analysis: row.analysis ? analysis(row.analysis) : null
+        analysis: row.analysis ? analysis(row.analysis) : null,
+        checkpoint: row.checkpoint ? checkpoint(row.checkpoint,row.snapshot) : null
       };
     });
+    if(rows.filter(function(r){return r.checkpoint;}).length>12)fail('보관 정책은 12개 이하여야 합니다.');
     function selected(no) {
       if (no === null) return null;
       integer(no, 1, runNo, "선택한 실험 번호");
@@ -292,8 +295,21 @@
     return { runNo: runNo, rows: rows, currentNo: selected(value.currentNo), pinnedNo: selected(value.pinnedNo), runData: runData(value.runData) };
   }
 
+  function checkpoint(value,snapshot) {
+    object(value,'보관 정책');object(snapshot,'보관 실험 조건');
+    choice(snapshot.mode,['guide','free'],'보관 수업 방식');integer(snapshot.smooth,0,2,'빠르기 감점');integer(snapshot.effort,0,2,'힘 감점');
+    var rt=runtimeData(value.runtime);if(!rt)fail('보관 정책의 모델이 없습니다.');
+    var p=policy(value.policy,rt.observationSize),m=blockModel(snapshot.blocks,false);
+    if(JSON.stringify(rt)!==snapshot.modelSignature||PS.Classroom.digest(p)!==snapshot.policyDigest)fail('보관 정책과 시험 기록이 일치하지 않습니다.');
+    var r=snapshot.mode==='guide'?PS.reward.basic(snapshot.smooth,snapshot.effort):PS.reward.blocks(m),o=PS.reward.runOpts(m);
+    var key=snapshot.mode==='guide'?r.key:r.key+'|'+o.gens+'|'+o.pop+'|'+o.sigma;
+    if(r.key!==snapshot.rewardKey||key!==value.key)fail('보관 정책과 보상 규칙이 일치하지 않습니다.');
+    return {policy:p,runtime:rt,key:text(value.key,50000,'보관 정책 규칙'),seconds:optionalNumber(value.seconds,'학습 시간')};
+  }
   function experimentSnapshot(value) {
     var s=PS.Classroom.data(value);
+    if(s.mode!==undefined){choice(s.mode,['guide','free'],'실험 수업 방식');integer(s.smooth,0,2,'실험 빠르기 감점');integer(s.effort,0,2,'실험 힘 감점');}
+    if(s.seed!==null&&s.seed!==undefined)integer(s.seed,0,4294967295,'학습 시드');
     text(s.rewardKey,50000,'보상 규칙');text(s.modelSignature,65536,'모델');text(s.source,20,'실행 위치');text(s.learningSource,200,'정책 준비 방식');text(s.policyDigest,100,'정책 식별');text(s.createdAt,40,'실험 시각');number(s.seconds,3,20,'시험 시간');object(s.options,'실험 조건');object(s.start,'시작 조건');
     if(s.blocks)s.blocks=blockModel(s.blocks,false);return s;
   }
@@ -303,10 +319,10 @@
   function normalize(value) {
     object(value, "프로젝트");
     if (value.app !== "pendulum-studio") fail("Pendulum Studio에서 저장한 수업 프로젝트가 아닙니다.");
-    if ([2,3,4].indexOf(value.v) < 0) fail("지원하지 않는 프로젝트 버전입니다. 최신 앱인지 확인해 주세요.");
+    if ([2,3,4,5].indexOf(value.v) < 0) fail("지원하지 않는 프로젝트 버전입니다. 최신 앱인지 확인해 주세요.");
     var legacy = value.v === 2;
     var out = {
-      app: "pendulum-studio", v: 4, name: text(value.name, 200, "작품 이름"),
+      app: "pendulum-studio", v: 5, name: text(value.name, 200, "작품 이름"),
       savedAt: legacy ? new Date().toISOString() : text(value.savedAt, 40, "저장 시각"),
       mode: choice(value.mode, ["guide", "free"], "수업 방식"),
       smooth: integer(legacy && value.smooth === undefined ? 1 : value.smooth, 0, 2, "빠르기 감점"),
@@ -314,7 +330,7 @@
       blocks: blockModel(value.blocks, legacy), view: { step: 2, tab: "blocks" },
       progress: { done1: false, wrote: false }, runtime: null, learning: null,
       results: { runNo: 0, rows: [], currentNo: null, pinnedNo: null, runData: blankRun() },
-      classroom: PS.Classroom.normalize(value.v === 4 ? value.classroom : null)
+      classroom: PS.Classroom.normalize(value.v >= 4 ? value.classroom : null)
     };
     if (legacy) return { project: out, legacy: true };
     if (!/^\d{4}-\d{2}-\d{2}T/.test(out.savedAt) || !Number.isFinite(Date.parse(out.savedAt))) fail("저장 시각이 올바르지 않습니다.");

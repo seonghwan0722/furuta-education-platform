@@ -62,7 +62,7 @@ const server = http.createServer((req, res) => {
     await lab.locator('#notesTab').click();await lab.locator('#predict').fill('이 수업의 LQR 예상');
     await lab.locator('#resultsTab').click();await lab.locator('#compare').click();await lab.locator('#compare').waitFor({state:'visible'});await page.waitForFunction(()=>document.getElementById('controlFrame').contentDocument.querySelectorAll('#records tr').length===3);
     await lab.locator('#back').click();await page.locator('#controlDialog').waitFor({state:'hidden'});
-    const before=await save();assert.equal(before.v,4);assert.equal(before.classroom.primer.history.length,100);assert.equal(before.classroom.primer.bandit.n[0],1);assert.equal(before.classroom.control.records.length,3);assert.equal(before.classroom.control.fields.qAngle,'50');
+    const before=await save();assert.equal(before.v,5);assert.equal(before.classroom.primer.history.length,100);assert.equal(before.classroom.primer.bandit.n[0],1);assert.equal(before.classroom.control.records.length,3);assert.equal(before.classroom.control.fields.qAngle,'50');
     // Speed only the simulation clock; the controller and physics still execute.
     await page.evaluate(()=>{const run=PS.runEpisode;PS.runEpisode=(dev,ctrl,opt)=>run(dev,ctrl,{...opt,speed:dev.kind==='sim'?20:1});});
     await page.locator('#wrote').check();await page.locator('#btnStart').click();await page.waitForFunction(()=>!document.getElementById('btnStart').disabled);const first=await save();assert.equal(first.results.rows.length,1);
@@ -82,7 +82,7 @@ const server = http.createServer((req, res) => {
     const restored=await save();assert.deepEqual(restored.classroom.primer.grid,second.classroom.primer.grid);assert.deepEqual(restored.classroom.control.records,second.classroom.control.records);
     await page.waitForFunction(()=>{try{return JSON.parse(localStorage.getItem('pendulum-classroom-autosave-v4')).results.rows.length===2;}catch(_){return false;}});
     await page.reload();await page.getByRole('button',{name:'수업 복구',exact:true}).click();await page.locator('.recovery-bar').waitFor({state:'detached'});const recovered=await save();assert.equal(recovered.results.rows.length,2);assert.equal(recovered.classroom.primer.history.length,100);
-    await page.setViewportSize({width:1280,height:850});await page.locator('[data-tab="inquiry"]').click();await page.locator('[data-inquiry="preview"]').click();assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    await page.setViewportSize({width:1280,height:850});await page.locator('[data-step="2"]').click();await page.locator('[data-tab="inquiry"]').click();await page.locator('[data-inquiry="preview"]').click();assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
     // Escape is handled by the parent dialog, so exercise it while the child is running.
     await page.locator('#mControl').click();await lab.locator('body[data-lesson-ready="true"]').waitFor();await lab.locator('#resultsTab').click();await lab.locator('#run').click();
     await page.waitForFunction(()=>parseFloat(document.getElementById('controlFrame').contentDocument.getElementById('clock').textContent)>.05);
@@ -94,6 +94,6 @@ const server = http.createServer((req, res) => {
     await page.locator('#mControl').click();await lab.locator('body[data-lesson-ready="true"]').waitFor();await lab.locator('[data-method="lqr"]').click();await lab.locator('#notesTab').click();
     assert.equal(await lab.locator('#predict').inputValue(),'','new projects must not inherit another project\'s local notes');
     assert.equal(await lab.locator('#records tr').count(),0);await lab.locator('#back').click();await page.locator('#controlDialog').waitFor({state:'hidden'});
-    assert.deepEqual(errors,[]);console.log(JSON.stringify({passed:true,flows:['continuous-edit autosave','reward preview/step','mission notes','100 grid episodes + RNG restore','control records persisted after close/reopen','repeat tests immutable with every control sample','distinct comparison selection','v4 file + autosave recovery','1280px layout','Escape during control simulation','new-project note isolation']}));
+    assert.deepEqual(errors,[]);console.log(JSON.stringify({passed:true,flows:['continuous-edit autosave','reward preview/step','mission notes','100 grid episodes + RNG restore','control records persisted after close/reopen','repeat tests immutable with every control sample','distinct comparison selection','v5 file + autosave recovery','1280px layout','Escape during control simulation','new-project note isolation']}));
   } finally {if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
 })().catch(error=>{console.error(error);process.exitCode=1;});

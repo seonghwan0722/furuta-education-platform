@@ -17,6 +17,7 @@ Motor, Pendulum, speed_torque_limit, brake_limit, torque_to_iq, graceful_stop �
 - CAN 버스는 실행(R)·점검(C) 동안에만 엽니다. 대기 중에는 can0 에 아무것도 보내지 않습니다.
 - 실행 전: session.preflight (can0 상태, 다른 송신자, 모터 응답) -> 진자가 아래로 매달려 멈출 때까지 대기 -> 브레이크 해제
   -> 수평 측정 (팔을 120° 씩 두 번 돌려 세 자리에서 진자 영점을 잼 -> 받침 기울기 -> 이번 실행의 영점 식).
+  직접 학습한 정책은 같은 연결의 첫 실행에서 측정하고 이후 검증된 값을 재사용합니다.
 - 연결 보정(G, 앱에서 확인 단추를 눌렀을 때만): 영점 네 자리, 팔 마찰·관성 펄스, 진자 자유진동 주기.
 - 실행 중 멈춤 조건: 팔 1100 dps, 진자 25 rad/s (run_policy 와 같음), 진자가 1.5 s 에 두 바퀴 넘게 돎(계속 회전),
   모터 응답 없음 0.1 s, 앱의 살아 있음 신호(A) 2 s 끊김, 정지 명령(X), 모터 온도 65°C 이상(시작 전).
@@ -47,7 +48,7 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 NAME = "furuta-rev22"
-VERSION = "2.4.3"
+VERSION = "2.4.4"
 HZ = 50
 TAU = 2.52
 IQ_MAX = 120
@@ -399,6 +400,7 @@ class Server:
         self.alive_gap = 0.0
         self.miss = 0
         self.level_fit = None
+        self.trained_level = None
         self.cal = self.load_cal()
         self.imu_max = None
         self.imu_spikes = None
@@ -438,6 +440,7 @@ class Server:
         while True:
             connection, line = self.link.inq.get()
             if line is OPENED or line is CLOSED:
+                self.trained_level = None
                 self.up = None
                 self.control_up = None
                 self.control = None
@@ -604,6 +607,8 @@ class Server:
                 self.send("E policy values")
                 return
             self.actor = Actor(np, up["sizes"], up["act"], up["squash"], vals)
+            if self.raw != raw:
+                self.trained_level = None
             self.crc = crc
             self.raw = raw
             self.send("P OK %s" % crc)
@@ -628,6 +633,7 @@ class Server:
             if s is OPENED:
                 continue
             if s is CLOSED:
+                self.trained_level = None
                 raise Stop("link", "closed")
             if s == "A":
                 now = time.time()
@@ -767,6 +773,29 @@ class Server:
         fit["stops"] = stops
         return fit
 
+    def policy_level(self, motor, pend, C, note):
+        """Reuse only a validated fit for this trained policy and USB connection."""
+        reuse = note == "trained-level-once"
+        key = (self.raw, C, self.link.reply_session)
+        cached = self.trained_level if reuse else None
+        if cached is not None and cached[0] == key:
+            self.msg("level", "cached")
+            return dict(cached[1], reused=True)
+        self.trained_level = None
+        self.msg("level")
+        lv = self.level(motor, pend, LEVEL_RUN[0], LEVEL_RUN[1], C, "M")
+        if not all(math.isfinite(lv[k]) for k in ("A", "phi_deg", "tilt_deg", "resid")):
+            raise Stop("level", "non-finite fit")
+        if lv["resid"] > LEVEL_RESID_MAX:
+            raise Stop("level", "resid %.1f counts" % lv["resid"])
+        if lv["tilt_deg"] > TILT_MAX_DEG:
+            raise Stop("tilt", "%.2f deg dir %.0f" % (lv["tilt_deg"], lv["phi_deg"]))
+        self.msg("level", "ok tilt=%.2f dir=%.0f resid=%.1f sec=%.1f" % (
+            lv["tilt_deg"], lv["phi_deg"], lv["resid"], lv["seconds"]))
+        if reuse:
+            self.trained_level = (key, dict(lv))
+        return lv
+
     def alpha_of(self, pend, raw, t, sgn):
         """RAW 하나로 각도와 속도를 계산합니다(이전 값은 바꾸지 않음)."""
         rp = self.rp
@@ -805,6 +834,7 @@ class Server:
 
     def calibrate(self):
         """연결 보정 (앱에서 확인 단추를 눌렀을 때만): 영점 네 자리 -> 팔 마찰·관성 펄스 -> 팔을 잠그고 진자 자유진동."""
+        self.trained_level = None
         import kit_cal
         rp, session, canguard = self.rp, self.session, self.canguard
         cfg = rp.CONFIG
@@ -986,6 +1016,7 @@ class Server:
 
     def run_control(self, seconds):
         """Explicit B command: level preparation, energy swing-up, selected balance controller."""
+        self.trained_level = None
         rp, session, canguard = self.rp, self.session, self.canguard
         control = self.control
         cfg = dict(rp.CONFIG)
@@ -1278,13 +1309,7 @@ class Server:
                 raise Stop("motor", "no reply")
             if state["temp"] >= TEMP_MAX:
                 raise Stop("hot", "%d C" % state["temp"])
-            self.msg("level")
-            self.level_fit = lv = self.level(motor, pend, LEVEL_RUN[0], LEVEL_RUN[1], C, "M")
-            self.msg("level", "ok tilt=%.2f dir=%.0f resid=%.1f sec=%.1f" % (lv["tilt_deg"], lv["phi_deg"], lv["resid"], lv["seconds"]))
-            if lv["resid"] > LEVEL_RESID_MAX:
-                raise Stop("level", "resid %.1f counts" % lv["resid"])
-            if lv["tilt_deg"] > TILT_MAX_DEG:
-                raise Stop("tilt", "%.2f deg dir %.0f" % (lv["tilt_deg"], lv["phi_deg"]))
+            self.level_fit = lv = self.policy_level(motor, pend, C, note)
             import kit_cal
             zero = kit_cal.zero_fn(C, lv["A"], lv["phi_deg"])
             state = motor.send_torque(0) or state
@@ -1388,6 +1413,8 @@ class Server:
         print("실행 끝: %s, %d 스텝, 늦은 주기 %d, 보내지 못한 줄 %d, 앱 신호 최대 간격 %.2f s, 진자 튐 %d, IMU 튐 %s %s" % (
             reason, steps, late, self.link.dropped, self.alive_gap, len(getattr(self, "glitches", None) or []),
             "%s, I2C 다시 읽기 %d (서버 시작 뒤 누적)" % (getattr(self, "imu_spikes", None), I2C_RETRY["n"]), detail), flush=True)
+        if reason != "done" or detail:
+            self.trained_level = None
         self.save(rows, reason, detail, seconds, note, crc, late)
 
     def save(self, rows, reason, detail, seconds, note, crc, late):
@@ -1408,6 +1435,7 @@ class Server:
                     lv.get("C"), lv.get("A"), lv.get("phi_deg"), lv.get("tilt_deg"), lv.get("resid"), lv.get("seconds"),
                     lv.get("stops")))
                 fh.write("imu_max_dev_deg %s\n" % self.imu_max)
+                fh.write("level_reused %s\n" % bool(lv.get("reused")))
                 fh.write("imu_spikes %s\n" % getattr(self, "imu_spikes", None))
                 fh.write("i2c_retry %d %s\n" % (I2C_RETRY["n"], I2C_RETRY["last"]))
                 fh.write("pend_reread %d %s\n" % (len(getattr(self, "glitches", None) or []), getattr(self, "glitches", None) or []))

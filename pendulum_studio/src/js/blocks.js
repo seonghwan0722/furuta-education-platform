@@ -80,21 +80,25 @@
     }
     function selectionUI() {
       canvas.querySelectorAll(".is-selected").forEach(function (el) { el.classList.remove("is-selected"); });
-      var el = null, label = "블록을 누르면 설명을 볼 수 있어요.";
+      var el = null, label = "블록 선택 · Shift+클릭으로 같은 줄기의 여러 블록 선택";
       if (selected && selected.kind === "slot" && M.B[selected.parent]) {
         el = canvas.querySelector('.slot[data-parent="' + selected.parent + '"][data-index="' + selected.index + '"]');
         label = (selected.slotKind === "bool" ? "판단 칸" : "숫자 칸") + " 선택 · 꾸러미에서 맞는 블록을 추가하세요.";
       } else if (selected && selected.kind === "block" && M.B[selected.id]) {
         el = canvas.querySelector('.block[data-id="' + selected.id + '"]');
-        label = (DEFS[M.B[selected.id].type].name || PS.reward.blockText(M, selected.id)) + " 선택";
+        label = (DEFS[M.B[selected.id].type].name || PS.reward.blockText(M, selected.id)) + " 선택 · Delete로 삭제";
       } else if (selected && selected.kind === "list") {
         el = canvas.querySelector('.list[data-list="' + selected.key + '"]');
         label = (selected.key === "script:run" ? "시작 순서 끝" : selected.key === "script:reward" ? "점수 규칙 끝" : "선택한 조건의 안쪽") + "에 추가합니다.";
       }
+      if(selected && selected.kind==='range'){
+        selected.ids.forEach(function(id){var n=canvas.querySelector('.block[data-id="'+id+'"]');if(n)n.classList.add('is-selected');});
+        label=selected.ids.length+'개 묶음 선택 · 복사 / Delete 삭제 / Ctrl+Z 복구';
+      }
       if (el) el.classList.add("is-selected");
       toolbar.querySelector(".block-target").textContent = mode === "guide" ? "따라 하기 · 고르는 칸만 바꿔 보세요." : label;
       toolbar.querySelectorAll("button").forEach(function (b) {
-        b.disabled = locked || mode === "guide" || ((b.dataset.tool === "copy" || b.dataset.tool === "delete") && (!selected || selected.kind !== "block" || !M.B[selected.id])) || (b.dataset.tool === "undo" && hpos <= 0 && !Object.keys(drafts).length);
+        b.disabled = locked || mode === "guide" || ((b.dataset.tool === "copy" || b.dataset.tool === "delete") && (!selected || (selected.kind !== "range" && (selected.kind !== "block" || !M.B[selected.id])))) || (b.dataset.tool === "undo" && hpos <= 0 && !Object.keys(drafts).length);
       });
     }
     function selectBlock(el) {
@@ -809,6 +813,15 @@
       return n;
     }
     function editSelected(copy) {
+      if(!locked && mode==='free' && !drag && selected?.kind==='range'){
+        var ids=selected.ids.slice(),list=getList(selected.key),at=list.indexOf(ids[0]);
+        if(at<0 || ids.some(function(id,i){return list[at+i]!==id;}))return;
+        if(copy){
+          if(Object.keys(M.B).length+ids.reduce(function(n,id){return n+subtreeSize(id);},0)>1000){announce('복사하면 1,000개를 넘어요.');return;}
+          var copies=ids.map(cloneBlock);list.splice.apply(list,[at+ids.length,0].concat(copies));selected={kind:'range',key:selected.key,ids:copies};
+        }else{list.splice(at,ids.length);ids.forEach(drop);selected=null;}
+        pruneLoose();render();changed();selectionUI();announce(copy?'선택한 묶음을 복사했습니다.':'선택한 묶음을 삭제했습니다. 되돌리기로 복구할 수 있어요.');return;
+      }
       if (locked || mode !== "free" || drag || !selected || selected.kind !== "block" || !M.B[selected.id]) return;
       var id = selected.id, el = canvas.querySelector('.block[data-id="' + id + '"]'), o = el && originOf(el);
       if (!o) return;
@@ -841,14 +854,14 @@
       if (b && !b.disabled) { selected = { kind: "list", key: b.dataset.into }; selectionUI(); announce("이 조건 안쪽을 선택했습니다. 점수 또는 흐름 블록을 추가하세요."); }
     });
     board.addEventListener("keydown", function (e) {
-      if (e.target.closest("input,select,button") || locked || mode !== "free") return;
+      if (e.isComposing || e.target.closest("input,textarea,select,button,[contenteditable]") || locked || mode !== "free") return;
       var slot = e.target.closest(".slot"), el = e.target.closest(".block");
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
         if (e.target.classList.contains("slot")) { selected = { kind: "slot", parent: +slot.dataset.parent, index: +slot.dataset.index, slotKind: slot.dataset.kind }; selectionUI(); }
         else if (el) selectBlock(el);
-      } else if (el && !e.target.classList.contains("slot") && (e.key === "Delete" || e.key === "Backspace")) { e.preventDefault(); selectBlock(el); editSelected(false); }
-      else if (el && !e.target.classList.contains("slot") && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "d") { e.preventDefault(); selectBlock(el); editSelected(true); }
+      } else if (el && !e.target.classList.contains("slot") && (e.key === "Delete" || e.key === "Backspace")) { e.preventDefault(); if(selected?.kind!=="range"||!selected.ids.includes(+el.dataset.id))selectBlock(el); editSelected(false); }
+      else if (el && !e.target.classList.contains("slot") && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "d") { e.preventDefault(); if(selected?.kind!=="range"||!selected.ids.includes(+el.dataset.id))selectBlock(el); editSelected(true); }
     });
     paletteEl.addEventListener("click", function (e) { var b = e.target.closest("[data-add]"); if (b && !b.disabled) addBlock(b.dataset.add); });
     paletteEl.addEventListener("keydown", function (e) {
@@ -928,7 +941,13 @@
         selected = { kind: "slot", parent: +slot.dataset.parent, index: +slot.dataset.index, slotKind: slot.dataset.kind };
         selectionUI(); announce("칸을 선택했습니다. 꾸러미에서 같은 모양의 블록을 ‘추가’하세요."); return;
       }
-      if (el) selectBlock(el);
+      if(el && e.shiftKey && !locked && mode==='free' && selected){
+        var anchor=selected.kind==='range'?selected.ids[0]:selected.id;
+        var first=canvas.querySelector('.block[data-id="'+anchor+'"]'),a=first&&originOf(first),b=originOf(el);
+        if(a?.kind==='list'&&b?.kind==='list'&&a.key===b.key){selected={kind:'range',key:a.key,ids:getList(a.key).slice(Math.min(a.index,b.index),Math.max(a.index,b.index)+1)};selectionUI();el.focus({preventScroll:true});e.preventDefault();return;}
+        announce('같은 줄기에 연결된 블록끼리 Shift+클릭으로 선택하세요.');e.preventDefault();return;
+      }
+      if (el) { selectBlock(el); el.focus({ preventScroll: true }); }
       if (hat) pick(null, hat.dataset.hat);
       if (locked || mode === "guide" || (!el && !hat)) return;
       pending = { event: e, el: el, hat: hat, source: "board", x: e.clientX, y: e.clientY };

@@ -86,7 +86,7 @@ test('capture metrics include initial hold and failures remain unranked',()=>{
 test('v4 mission snapshots roundtrip and v3 migrates without invented lesson records',()=>{
  const p=P.Project.decode(JSON.stringify({app:'pendulum-studio',v:2,name:'수업',mode:'free',blocks:model([add(1)])})).project;
  p.classroom.active='design';p.classroom.missions.design={predict:'조건 하나만 바꾸기',observe:'2회 비교',explain:'이유',runs:[1,2],complete:true};
- const q=P.Project.decode(P.Project.encode(p)).project;assert.equal(q.v,4);assert.equal(q.classroom.missions.design.predict,'조건 하나만 바꾸기');
+ const q=P.Project.decode(P.Project.encode(p)).project;assert.equal(q.v,5);assert.equal(q.classroom.missions.design.predict,'조건 하나만 바꾸기');
  p.v=3;delete p.classroom;assert.equal(Object.keys(P.Project.decode(JSON.stringify(p)).project.classroom.missions).length,0);
  const bad=JSON.parse('{"__proto__":{"polluted":true}}');assert.throws(()=>P.Classroom.data(bad));
 });
