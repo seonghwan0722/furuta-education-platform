@@ -494,7 +494,7 @@
     this.running = true;
     this._pauseImu();
     this.last = ZERO;
-    this._write("R " + secs);
+    this._write("R " + secs + (this._run.reuseTrainedLevel === true ? " trained-level-once" : ""));
     this._write("A");
     this._alive = setInterval(function () { self._write("A"); }, 500);
     this._limit = setTimeout(function () {
@@ -621,6 +621,7 @@
     dev.upload(opt.policy).then(function () {
       if (stop) return;
       dev.run(secs, {
+        reuseTrainedLevel: opt.reuseTrainedLevel === true,
         onMsg: function (code, args) { if (!stop) onMsg(code, args); },
         onState: function (st) { if (!stop) { sample(st); if (!stop) onTick(st); } },
         onEnd: fin

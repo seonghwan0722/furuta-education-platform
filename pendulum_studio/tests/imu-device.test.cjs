@@ -37,6 +37,15 @@ function harness(capability = true) {
 }
 async function flush() { for (let i = 0; i < 12; i++) await Promise.resolve(); }
 
+test('only explicitly trained policy runs request one-time leveling', async () => {
+  for (const trained of [false, true]) {
+    const h = harness(); await h.device.connect(); await flush();
+    h.device.run(10, {reuseTrainedLevel:trained}); await flush();
+    assert.ok(h.writes.includes(trained ? 'R 10 trained-level-once' : 'R 10'));
+    h.closed();
+  }
+});
+
 test('connecting starts passive IMU reads only and preserves signed angles', async () => {
   const h = harness(); await h.device.connect(); await flush();
   assert.deepEqual(h.writes.map(x => x.split(' ')[0]), ['H', 'Q', 'U']);

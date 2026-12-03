@@ -23,6 +23,11 @@ let portOperation = Promise.resolve();
 let projectDialogOpen = false;
 const PROJECT_MAX_BYTES = 8 * 1024 * 1024;
 
+ipcMain.handle('app:info', (event) => {
+  if (!isProjectSender(event)) throw new Error('앱 정보 요청 위치를 확인할 수 없습니다.');
+  return {version: app.getVersion(), packaged: app.isPackaged, appPath: app.getAppPath()};
+});
+
 function isProjectSender(event) {
   if (!win || win.isDestroyed() || event.sender !== win.webContents ||
       !event.senderFrame || event.senderFrame !== win.webContents.mainFrame) return false;

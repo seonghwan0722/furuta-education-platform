@@ -9,7 +9,7 @@
     const head=el('div',undefined,'inquiry-head');head.append(el('span','직접 바꾸고 · 이유를 설명하기','eyebrow'),el('h2','탐구 실험'));
     const status=el('p');head.append(status);host.append(head);
     const nav=el('div',undefined,'inquiry-tabs'),panels={};host.append(nav);
-    for(const [key,title] of [['preview','보상 미리보기'],['mission','수업 미션'],['compare','실험 비교']]){
+    for(const [key,title] of [['preview','보상 미리보기'],['mission','수업 미션'],['compare','실험 비교'],['records','기록 분석·보고서']]){
       const b=el('button',title);b.type='button';b.dataset.inquiry=key;nav.append(b);
       const pane=el('section',undefined,'inquiry-panel');panels[key]=pane;host.append(pane);
       b.onclick=()=>{tab=key;paint();};
@@ -73,7 +73,8 @@
       for(const [label,get] of entries){const tr=el('tr');tr.append(el('th',label),el('td',get(a)),el('td',get(b)));table.append(tr);}comparison.append(table,el('p','직립 조건: |오차| ≤ 5°, |진자 각속도| ≤ 0.5 rad/s. 포착은 0.5초 연속 만족으로 정의합니다. 미포착 값은 —로 표시합니다. 지령 RMS는 소비 전력이 아닙니다.','inquiry-note'));
     }
     csv.onclick=()=>{const safe=v=>'"'+String(v??'').replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';const rows=[['시험','규칙','준비 방식','환경','시간_s','직립합계_s','포착_s','포착후_MAE_deg','지령_RMS'],...h.rows().map(r=>[r.no,r.label,r.snapshot?.learningSource,r.snapshot?.source,r.analysis?.duration,r.analysis?.uprightSeconds,r.analysis?.captureTime,r.analysis?.postCaptureMAE,r.analysis?.rmsAction])];const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(row=>row.map(safe).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=el('a');a.href=url;a.download='탐구_실험요약.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
-    function paint(){nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.inquiry===tab)));for(const k of Object.keys(panels))panels[k].hidden=k!==tab;status.textContent=h.source()+' · 시험은 정책 평가 단계입니다.';calculate(false);paintMission();drawCompare();}
+    const records=new PS.ExperimentUI(panels.records,h);
+    function paint(){if(tab!=='records')records.pause();records.refresh();nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.inquiry===tab)));for(const k of Object.keys(panels))panels[k].hidden=k!==tab;status.textContent=h.source()+' · 시험은 정책 평가 단계입니다.';calculate(false);paintMission();drawCompare();}
     this.refresh=paint;this.reset=()=>{selection=['',''];traceKey='';paint();};paint();
   };
   PS.LessonSession=function(h){

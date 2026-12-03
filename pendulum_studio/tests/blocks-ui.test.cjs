@@ -44,7 +44,8 @@ const server = http.createServer((req, res) => {
       return page.evaluate(() => JSON.parse(window.__files.saved.text));
     }
     await page.locator('[data-tab="examples"]').click();
-    assert.equal(await page.locator('.reward-formula').count(), 3);
+    assert.equal(await page.locator('.expic').count(), await page.evaluate(()=>PS.EXAMPLES.length));
+    await page.locator('.expic summary').first().click();await page.locator('.expreview .block').first().waitFor({state:'visible'});
     assert.match(await page.locator('#examples').innerText(), /종료 벌점/);
     if (out) await page.screenshot({path:path.join(out,'reward-examples-1440.png'),fullPage:true});
     await loadExample('우리 앱의 실제 보상 · 약하게 / 약하게');

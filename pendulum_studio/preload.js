@@ -2,6 +2,7 @@
 const { contextBridge, ipcRenderer } = require("electron");
 
 contextBridge.exposeInMainWorld("studio", {
+  info: () => ipcRenderer.invoke('app:info'),
   project: {
     save: ({ name, text }) => ipcRenderer.invoke("project:save", { name, text }),
     open: () => ipcRenderer.invoke("project:open")
