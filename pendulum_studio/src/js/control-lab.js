@@ -5,7 +5,7 @@
   const colors=['#3b6de4','#c2410c','#137b64','#8e44ad','#85631b','#465669'];
   const lessons={
     pid:{title:'PID · 오차를 세 가지로 보기',text:'P는 지금의 오차, I는 쌓인 오차, D는 오차가 바뀌는 빠르기를 봅니다. 팔이 멀리 떠나지 않도록 팔 피드백도 함께 사용합니다.',rule:'모터 힘 = P + I + D + 팔 피드백',mission:'P만 쓸 때와 D를 더할 때',steps:['처음 기울기를 5°로 두고 「P만 보기」를 실행하세요.','「P + D」를 누르고 같은 조건에서 다시 실행하세요.','기울기 그래프와 힘 상한 도달 비율을 비교하세요. I를 더한 결과도 예상해 보세요.'],question:'D가 주로 살펴보는 것은?',answers:['오차가 변하는 빠르기','지금까지 쌓인 오차','앞으로 20칸의 경로'],correct:0,why:'D는 오차의 변화 속도를 봅니다. 목표가 고정이면 기울어지는 속도에 반응합니다.',formula:'u = −kp·e − ki·Σ(eΔt) − kd·ωp − kθ·θ − kω·ωa. 목표는 직립 0°이며, D는 측정 속도를 사용합니다.'},
-    lqr:{title:'LQR · 무엇을 더 중요하게 볼까?',text:'진자를 세우고 팔을 제자리로 돌리면서 모터 힘도 아끼도록 기준을 정합니다. 모델과 기준으로 상태 피드백 게인을 계산합니다.',rule:'Q: 오차를 줄이기 / R: 힘을 아끼기',mission:'힘을 아끼면 어떤 일이 생길까?',steps:['기본값에서 한 번 실행해 기준 기록을 만드세요.','R만 1에서 10으로 바꾸고 결과를 예상하세요.','평균 오차와 모터 힘 RMS를 함께 비교하세요. 어떤 절충이 생겼나요?'],question:'R을 크게 두는 의미는?',answers:['모터 힘 사용에 더 큰 비용을 준다','진자 질량을 늘린다','신경망 학습 횟수를 늘린다'],correct:0,why:'R은 입력에 주는 비용입니다. 오차와 힘 사이의 절충을 바꾸지만 결과가 항상 좋아지는 것은 아닙니다.',formula:'J = Σ(xᵀQx + Ru²), u = −Kx. Q = diag(Qarm, Qangle, 0.3, 1). 이산 Riccati 방정식으로 K를 계산합니다.'},
+    lqr:{title:'LQR · 무엇을 더 중요하게 볼까?',text:'진자를 세우고 팔을 제자리로 돌리면서 모터 힘도 아끼도록 기준을 정합니다. 모델과 기준으로 상태 피드백 게인을 계산합니다.',rule:'Q: 오차를 줄이기 / R: 힘을 아끼기',mission:'힘을 아끼면 어떤 일이 생길까?',steps:['기본값에서 한 번 실행해 기준 기록을 만드세요.','R만 1에서 10으로 바꾸고 결과를 예상하세요.','평균 오차와 모터 지령 RMS를 함께 비교하세요. 어떤 절충이 생겼나요?'],question:'R을 크게 두는 의미는?',answers:['모터 힘 사용에 더 큰 비용을 준다','진자 질량을 늘린다','신경망 학습 횟수를 늘린다'],correct:0,why:'R은 입력에 주는 비용입니다. 오차와 힘 사이의 절충을 바꾸지만 결과가 항상 좋아지는 것은 아닙니다.',formula:'J = Σ(xᵀQx + Ru²), u = −Kx. Q = diag(Qarm, Qangle, 0.3, 1). 이산 Riccati 방정식으로 K를 계산합니다.'},
     lmpc:{title:'LMPC · 앞을 보고 첫 행동만 쓰기',text:'선형 모델로 앞으로의 기울기를 예측합니다. 힘의 상한을 지키는 명령 계획을 찾고, 첫 명령만 실행한 뒤 현재 상태로 다시 계획합니다.',rule:'예측 → 힘 제한 안에서 계획 → 첫 명령 → 다시 예측',mission:'예측 길이와 힘의 한계',steps:['처음 기울기 10°, 힘 상한 40%에서 실행하세요.','앞을 보는 칸 수를 5와 30으로 바꿔 비교하세요.','다음에는 힘 상한만 20%로 줄이세요. 예측을 길게 해도 힘이 부족하면 어떻게 될까요?'],question:'계획한 명령 중 실제로 적용하는 것은?',answers:['첫 명령 한 개, 이후 다시 계산','계획 전체를 마지막까지 고정','입력 상한을 넘는 명령'],correct:0,why:'MPC는 매 주기 현재 상태에서 다시 풉니다. 미래 계획은 예상이며 실제 움직임을 보장하지 않습니다.',formula:'min Σ(xᵀQx + Ru²) + xNᵀPxN, x(k+1)=Ax(k)+Bu(k), |u(k)|≤상한. N칸 QP를 풀고 u(0)만 적용합니다.'}
   };
   let lessonBridge=null;
@@ -28,7 +28,7 @@
   const finite=v=>typeof v==='number'&&Number.isFinite(v);
   const format=(v,digits,suffix='')=>finite(v)?v.toFixed(digits)+suffix:'—';
   function sourceName(o){return o.source==='kit'?(o.fake?'가상 키트':'실제 키트'):o.hybrid?'보정 · 스윙업':o.plant==='ideal'?'원리':'보정';}
-  function describe(o){return o.method.toUpperCase()+' · '+(o.source==='kit'||o.hybrid?'아래 자세 → 직립':o.angle+'°')+' · 상한 '+Math.round(o.limit*100)+'% · '+(o.source==='kit'?sourceName(o):o.hybrid?'실물 보정 모델':o.plant==='ideal'?'원리 보기':'실물 보정 모델');}
+  function describe(o){return o.method.toUpperCase()+' · '+(o.source==='kit'||o.hybrid?'아래 자세 → 직립':o.angle+'°')+' · 상한 '+Math.round(o.limit*100)+'% · '+(o.source==='kit'?sourceName(o):o.hybrid?'보정 모델':o.plant==='ideal'?'원리 보기':'보정 모델');}
   function hybridSelected(){return $('startMode').value==='swingup';}
   function requestKit(action,payload,timeout=12000){
     if(!bridgeAvailable)return Promise.reject(Error('설치한 앱의 제어실험실에서 키트를 연결해 주세요.'));
@@ -61,7 +61,7 @@
     for(const k of ['angle','disturbance','plant'])$(k).disabled=running||kitBusy||target==='kit'||hybridSelected();
     $('angle').closest('.numberField').classList.toggle('simulationOnly',target==='kit'||hybridSelected());
     setText('simulationOnlyNote',target==='kit'?'처음 기울기·흔들기·모델 선택은 시뮬레이션 전용입니다. 실물은 아래 자세에서 스윙업합니다.':'세 방법을 비교할 때 같은 조건을 씁니다.');
-    setText('startModeNote',target==='kit'?'실물은 수평 측정 후 자동 스윙업을 수행합니다.':hybridSelected()?'실물 보정 모델에서 아래 자세로 시작합니다. 초기각·외란 설정을 사용하지 않습니다. 후보 전환 조건: 직립 오차 5°·진자 속도 0.2 rad/s·팔 속도 4 rad/s 이내. 실물 성공이 검증된 범위는 아닙니다.':'직립 근처에서 제어기 원리를 비교합니다.');
+    setText('startModeNote',target==='kit'?'실물은 수평 측정 후 자동 스윙업을 수행합니다.':hybridSelected()?'보정 모델에서 아래 자세로 시작합니다. 초기각·외란 설정을 사용하지 않습니다. 후보 전환 조건: 직립 오차 5°·진자 속도 0.2 rad/s·팔 속도 4 rad/s 이내. 실물 성공이 검증된 범위는 아닙니다.':'직립 근처에서 제어기 원리를 비교합니다.');
   }
   function setTarget(value){if(running||kitBusy)return;target=value;outputs();paintKit();resultContext();if(!current)paint(null);}
   function hardwareExperiment(o,config){

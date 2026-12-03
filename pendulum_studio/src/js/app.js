@@ -170,6 +170,9 @@
     for (var i = 0; i < st.rows.length; i++) if (st.rows[i] !== st.curRow) return st.rows[i];
     return null;
   }
+  function recordedLearningContext() {
+    return PS.LearningContext.describe({source:st.curRow ? st.curRow.snapshot?.learningSource || '' : st.learningSource});
+  }
   function drawCharts(which) {
     var c = st.runData, cr = compareRow(), p = cr ? cr.data : null;
     function ser(xc, yc, xp, yp) {
@@ -179,9 +182,9 @@
       return out;
     }
     function idx(a) { return a.map(function (_v, i) { return i + 1; }); }
-    var comparableCurve=cr && cr.snapshot && st.curRow && st.curRow.snapshot && cr.snapshot.rewardKey===st.curRow.snapshot.rewardKey && cr.snapshot.learningSource===st.curRow.snapshot.learningSource;
+    var comparableCurve=cr && cr.snapshot && st.curRow && st.curRow.snapshot && cr.snapshot.rewardKey===st.curRow.snapshot.rewardKey && cr.snapshot.learningSource===st.curRow.snapshot.learningSource && cr.snapshot.modelSignature===st.curRow.snapshot.modelSignature;
     if (!which || which === "learn") {
-      var realCurve = PS.LearningContext.describe({source:st.learningSource}).curve;
+      var realCurve = recordedLearningContext().curve;
       charts.learn.set(realCurve ? ser(idx(c.curve), c.curve, p && comparableCurve ? idx(p.curve) : [], p && comparableCurve ? p.curve : []) : []);
       paintLearningContext();
     }
@@ -238,7 +241,7 @@
     if (this.th0 === null) this.th0 = s.th;
     this.th1 = s.th;
     this.peak = Math.max(this.peak, 180 - deg);
-    /* 공통 지표: 직립 유지 시간(|기울기| < 10°, 진자 속도 < 2 rad/s 인 시간의 합), 모터 출력 크기(실행 전체의 |지령| 평균) */
+    /* 공통 지표: 직립 유지 시간(|기울기| < 10°, 진자 속도 < 2 rad/s 인 시간의 합), 평균 지령 크기(실행 전체의 |지령| 평균) */
     if (deg < 10 && Math.abs(s.ald) < 2) this.hold += dt;
     this.psum += Math.abs(s.u); this.pn++; this.tEnd = t;
     if (deg < 17 && Math.abs(s.ald) < 3) {
@@ -324,36 +327,31 @@
    *    시뮬레이션에서 같은 정책을 미리 한 번 돌려 구합니다. ── */
   function valueTrace(mlp, r, secs) {
     var sim = new PS.Furuta(C), obs = new Float64Array(PS.OBS_N);
-    var n = Math.round(secs / sim.ctrlDt), R = new Float64Array(n), G = new Float64Array(n), g = 0.99;
+    var n = Math.round(secs / sim.ctrlDt), R = [];
     sim.reset(0, 0, 0, 0);
     for (var i = 0; i < n; i++) {
       sim.obs(obs);
       var u = mlp.forward(obs);
       sim.step(u);
-      R[i] = r.fn(sim.phi(), sim.ald, sim.thd, u, sim.th);
+      R.push(r.fn(sim.phi(), sim.ald, sim.thd, u, sim.th));
       if (r.lastError || !Number.isFinite(R[i])) throw blockCalculationError(r.lastError);
+      if (sim.dead) break;
     }
-    G[n - 1] = R[n - 1] / (1 - g);
-    if (!Number.isFinite(G[n - 1])) throw blockCalculationError();
-    for (i = n - 2; i >= 0; i--) { G[i] = R[i] + g * G[i + 1]; if (!Number.isFinite(G[i])) throw blockCalculationError(); }
-    var lo = Infinity, hi = -Infinity;
-    for (i = 0; i < n; i++) { lo = Math.min(lo, G[i]); hi = Math.max(hi, G[i]); }
-    var span = hi - lo || 1;
-    if (!Number.isFinite(span)) throw blockCalculationError();
-    for (i = 0; i < n; i++) G[i] = (G[i] - lo) / span;
-    return G;
+    try { return PS.LearningContext.returnPreview(R).scaled; }
+    catch (_) { throw blockCalculationError(); }
   }
 
   /* ── 한 번 시험하기 ── */
   function runTest(dev, label, r, mlp, secs, opts) {
     opts = opts || {};
-    var judge = new Judge(), vals = valueTrace(mlp, r, secs);
+    var judge = new Judge(), vals = dev.kind === 'sim' ? valueTrace(mlp, r, secs) : [];
     var rec = opts.record ? st.runData : null;
     stage.label(label);
     stage.busy(true);
     stage.clearResult();
-    var dt = dev.ctrlDt, lastT = 0, n = 0, failed = false, episode = null, latestReward = 0;
-    if (dev.kind === "kit") stage.show({ t: 0, th: 0, al: 0, thd: 0, ald: 0, u: 0, flags: 0 }, { reward: 0, value: 0, peak: 0, tend: secs });
+    var dt = dev.ctrlDt, lastT = 0, n = 0, failed = false, episode = null, latestReward = null;
+    function previewAt(t) { return t > 0 && vals.length ? vals[Math.min(vals.length - 1, Math.max(0, Math.round(t / dt) - 1))] : null; }
+    if (dev.kind === "kit") stage.show({ t: 0, th: 0, al: 0, thd: 0, ald: 0, u: 0, flags: 0 }, { reward: null, value: null, peak: 0, tend: secs });
     episode = PS.runEpisode(dev, function (o) { return mlp.forward(o); }, {
       seconds: secs,
       policy: mlp,
@@ -384,8 +382,7 @@
       },
       onTick: function (s) {
         if (failed) return;
-        var vi = Math.min(vals.length - 1, Math.max(0, Math.round(s.t / dt)));
-        stage.show(s, { reward: latestReward, value: vals[vi], peak: judge.peak, tend: secs });
+        stage.show(s, { reward: latestReward, value: previewAt(s.t), peak: judge.peak, tend: secs });
         n++;
         if (opts.live && r.trace && n % 3 === 0) blocks.live(r.trace(PS.wrap(s.al - Math.PI), s.ald, s.thd, s.u, s.th));
         if (rec && n % 6 === 0 && st.tab === "graphs") drawCharts("test");
@@ -400,7 +397,7 @@
         }
         var out = judge.outcome();
         stage.busy(false);
-        stage.show(s, { reward: 0, value: 0, peak: judge.peak, tend: secs, result: "결과: " + out.long });
+        stage.show(s, { reward: latestReward, value: previewAt(s.t), peak: judge.peak, tend: secs, result: "결과: " + out.long });
         blocks.live(null);
         if (rec) drawCharts("test");
         if (opts.onDone) opts.onDone(out, judge);
@@ -446,7 +443,7 @@
     st.safety = null; st.simPlayed = null;
     id("wrote").checked = false;
     id("trainBar").style.width = "0";
-    id("learnState").textContent = "모델없음";
+    id("learnState").textContent = "정책 없음";
     id("trainMsg").textContent = st.mode === 'guide' ? '사전 정책을 불러와 시험합니다' : '내 규칙으로 추가 학습합니다';
     id("resBanner").hidden = true;
     say("");
@@ -554,11 +551,12 @@
     if (!row) return "-";
     var sim = row.gate !== null && row.gate !== undefined, bits = [];
     if (sim) bits.push("시뮬 " + row.gate + "/" + GT);
-    if (row.kitN) bits.push("키트 " + row.kitOk + "/" + row.kitN);
+    var kitName = row.snapshot?.source === 'fake' ? '가상 키트' : '키트';
+    if (row.kitN) bits.push(kitName + " " + row.kitOk + "/" + row.kitN);
     if (!bits.length) return "-";
     if (!box) return bits.join(" · ");
-    var main = sim ? Math.round(100 * row.gate / GT) + "%" : Math.round(100 * row.kitOk / row.kitN) + "%";
-    return main + "<small>" + bits.join(" · ") + "</small>";
+    var main = sim ? row.gate + "/" + GT : row.kitOk + "/" + row.kitN;
+    return main + "<small>" + (sim ? '시뮬레이션 조건 통과' + (row.kitN ? ' · ' + bits[1] : '') : kitName + ' 시험 성공') + "</small>";
   }
   function cell(now, prev, digits, unit, tag, extra) {
     var bits = [];
@@ -685,7 +683,7 @@
     st.runMission=st.classroom.active;
     st.experimentSnapshot={mode:st.mode,smooth:st.smooth,effort:st.effort,seed:/CEM/.test(st.learningSource)?12345:null,rewardKey:r.key,options:runOpts(),modelSignature:JSON.stringify(PS.Project.runtime(C,PS.OBS_N)),source:kit?(dev.info?.fake?'fake':'kit'):'sim',start:kit?{kind:'observed'}:{arm:0,pendulum:0,armVelocity:0,pendulumVelocity:0},seconds:secs,learningSource:st.learningSource,policyDigest:PS.Classroom.digest(PS.Project.capturePolicy(st.policy)),createdAt:new Date().toISOString(),blocks:blocks.exportModel()};
     id("learnState").textContent = /미채택/.test(st.learningSource) ? '출발 정책 유지'
-      : st.replaying ? '기존 정책 재실행' : /CEM/.test(st.learningSource) ? '추가 학습 완료' : '사전 정책 불러옴';
+      : st.replaying ? '기존 정책 재실행' : /CEM/.test(st.learningSource) ? '추가 학습 완료' : /사전 정책/.test(st.learningSource) ? '사전 정책 불러옴' : '정책 불러옴';
     blocks.mark("test");
     try { st.run = runTest(dev, kit ? "실제 키트" : "시뮬레이션", r, st.policy, secs, {
       record: true, live: true,
@@ -866,17 +864,17 @@
     var tr = function (name, m, extra) {
       return "<tr><th>" + name + "</th><td>" + (m && m.up === null ? "못 세움" : f(m, "up", 1, "초")) + "</td><td>" + f(m, "hold", 1, "초") + "</td><td>" + f(m, "power", 0, "%") + "</td><td>" + extra + "</td></tr>";
     };
-    var html = "<table><thead><tr><th></th><th>세우는 시간</th><th>직립 유지</th><th>모터 출력</th><th>성공률</th></tr></thead><tbody>";
+    var html = "<table><thead><tr><th></th><th>세우는 시간</th><th>직립 유지</th><th>평균 지령</th><th>검증 결과</th></tr></thead><tbody>";
     var baseline = kit ? simulationFor(row) : row;
     if (baseline) html += tr("시뮬레이션 " + baseline.no + "회", baseline.ms, baseline.gate === null || baseline.gate === undefined ? "-" : baseline.gate + "/" + GT);
-    if (row.mk) html += tr("실제 키트", row.mk, row.kitOk + "/" + row.kitN);
+    if (row.mk) html += tr(row.snapshot?.source === 'fake' ? '가상 키트' : '실제 키트', row.mk, row.kitOk + "/" + row.kitN);
     id("lpMetrics").innerHTML = html + "</tbody></table>";
     id("lpMetrics").hidden = false;
   }
   /* ── 실제 키트에서 재생: 시뮬레이션에서 재생한 그 정책을 키트로 보내고, 끝나면 같은 공통 지표로 바로 보여 줍니다. ── */
   function playKit() {
     if (st.busy || st.fileBusy || devConnecting || kitChecking) return;
-    if (!policyCurrent() || st.simPlayed !== st.policy) { say("먼저 시작하기로 시뮬레이션에서 재생해야 키트에서 재생할 수 있어요."); return; }
+    if (!policyCurrent() || st.simPlayed !== st.policy) { say("먼저 시뮬레이션의 ‘학습하기’로 정책을 준비하고 재생 결과를 확인하세요."); return; }
     var sf = ensureSafety();
     if (!sf) { say("안전 등급을 확인하지 못했습니다. 시뮬레이션에서 다시 재생해 주세요."); return; }
     if (sf.tier !== "ok") { say("rev22 안전 시험을 통과한 정책만 실제 키트에서 실행할 수 있습니다 (" + sf.pass + "/" + sf.total + ")."); return; }
@@ -927,9 +925,9 @@
     if (!st.busy) return;
     if (st.kit && st.kit._cal) { st.kit.stop(); say("키트 맞추기 정지를 기다립니다."); return; }
     if (st.run) { st.run.cancel(); st.run = null; }
-    if (st.trainer) { st.trainer.stopped = true; st.trainer = null; id("learnState").textContent = "모델없음"; id("trainBar").style.width = "0"; }
+    if (st.trainer) { st.trainer.stopped = true; st.trainer = null; id("learnState").textContent = "정책 없음"; id("trainBar").style.width = "0"; }
     if (pop.open) popNote("정지했습니다");
-    if (st.anim) { st.anim.stop = true; st.anim = null; id("learnState").textContent = "모델없음"; id("trainBar").style.width = "0"; }
+    if (st.anim) { st.anim.stop = true; st.anim = null; id("learnState").textContent = "정책 없음"; id("trainBar").style.width = "0"; }
     if (st.policyCheck) {
       st.policyCheck.stopped = true; st.policyCheck = null;
       st.policyNeedsCheck = true; st.simOK = false;
@@ -1145,9 +1143,9 @@
       st.pin = st.rows.find(function (row) { return row.no === d.results.pinnedNo; }) || null;
       st.runData = d.results.runData;
       st.savedResults = st.rows.length > 0;
-      id("learnState").textContent = policy ? "정책 불러옴" : "모델없음";
+      id("learnState").textContent = policy ? "정책 불러옴" : "정책 없음";
       id("trainBar").style.width = "0";
-      id("trainMsg").textContent = policy ? "시작하기를 누르면 불러온 정책을 시뮬레이션에서 다시 확인합니다" : "시작하기를 누르면 배웁니다";
+      id("trainMsg").textContent = policy ? "‘학습하기’를 누르면 불러온 정책을 시뮬레이션에서 다시 확인합니다" : "‘학습하기’를 누르면 정책을 준비하고 시험합니다";
       setStep(d.view.step === 0 && st.kitReady ? 1 : d.view.step, true);
       setTab(d.view.tab);
       if (pop.chart) popCurve(PS.LearningContext.describe({source:st.learningSource}).curve ? st.runData.curve : [], null, Math.max(1,st.runData.curve.length));
@@ -1555,9 +1553,10 @@
     id('learningOutcome').hidden = !context.result;
     id('learningOutcomeReason').textContent = context.result;
     id('learningOutcomeNext').textContent = context.next;
-    id('lpCurveSource').textContent = id('graphCurveSource').textContent = context.curveNote;
-    id('lpChart').hidden = id('chLearn').hidden = !context.curve;
-    document.querySelector('.lplegend').hidden = !context.curve;
+    var recorded = recordedLearningContext();
+    id('lpCurveSource').textContent = id('graphCurveSource').textContent = (st.curRow ? st.curRow.no + '회 기록 · ' : '') + recorded.curveNote;
+    id('lpChart').hidden = id('chLearn').hidden = !recorded.curve;
+    document.querySelector('.lplegend').hidden = !recorded.curve;
     id('lpS1').textContent = context.curve ? '1 추가 학습' : '1 정책 준비';
   }
 

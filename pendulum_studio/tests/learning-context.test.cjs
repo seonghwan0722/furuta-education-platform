@@ -2,6 +2,22 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const {LearningContext:C} = require('../src/js/learning-context.js');
+
+test('finite preview includes only remaining rewards, including negative and empty trajectories', () => {
+  assert.deepEqual(Array.from(C.returnPreview([2,4],0.5).returns),[4,4]);
+  assert.deepEqual(Array.from(C.returnPreview([2,4],0.5).scaled),[0,0]);
+  assert.deepEqual(Array.from(C.returnPreview([-2,-4],1).returns),[-6,-4]);
+  assert.deepEqual(Array.from(C.returnPreview([-2,-4],1).scaled),[0,1]);
+  assert.deepEqual(Array.from(C.returnPreview([3],0.99).returns),[3]);
+  assert.equal(C.returnPreview([]).scaled.length,0);
+  assert.throws(()=>C.returnPreview([NaN]));
+  assert.throws(()=>C.returnPreview([1],1.1));
+});
+
+test('a policy of unknown origin is not described as pretrained', () => {
+  assert.equal(C.describe({source:'이전 파일',policy:true}).title,'불러온 정책 준비됨');
+  assert.equal(C.describe({policy:true}).title,'불러온 정책 준비됨');
+});
 test('a loaded preset never claims current training or offers a transformed curve', () => {
   const a = C.describe({source:'SAC 사전 정책',policy:true});
   assert.equal(a.curve,false); assert.match(a.result,/새 정책을 학습하지 않고/);

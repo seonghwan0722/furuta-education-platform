@@ -64,7 +64,7 @@
       <progress id="runProgress" value="0" max="10" aria-label="10초 실험 진행"></progress>
       <section class="metrics" aria-label="핵심 실험 결과">
         <div><span id="meanLabel">평균 기울기 오차</span><b id="mean">—</b><small id="meanHint">얼마나 바르게 서 있었나요?</small></div>
-        <div><span>모터 힘 RMS</span><b id="rms">—</b><small>힘을 얼마나 사용했나요?</small></div>
+        <div><span>모터 지령 RMS</span><b id="rms">—</b><small>정규화 지령 u의 실효값 · 전력 측정값 아님</small></div>
         <div><span>힘 상한 도달 비율</span><b id="sat">—</b><small id="satHint">최대 힘이 얼마나 필요했나요?</small></div>
       </section>
       <p id="status" class="statusMessage" role="status" aria-live="polite">먼저 결과를 예상해 보세요.</p>
@@ -89,7 +89,7 @@
         </div><p class="loopReturn"><span aria-hidden="true">↶</span> 진자가 움직이면, 달라진 상태를 다시 확인합니다.</p></section>
         <section class="card"><div class="sectionTitle"><span class="stepNo">2</span><h2>한 가지 조건을 바꾸고 차이를 찾아보세요</h2></div><div class="practiceSteps"><div><b>예상하기</b><p>값을 바꾸면 움직임이 어떻게 달라질까요?</p></div><div><b>관찰하기</b><p>왼쪽에서 움직임을, 그래프에서 오차와 힘을 보세요.</p></div><div><b>설명하기</b><p>조건이 같은 기록을 비교하고 이유를 적어 보세요.</p></div></div><div class="cardActions"><button class="primary" data-open-tab="settings">조건 바꾸러 가기 <span aria-hidden="true">→</span></button><button class="secondary" data-open-tab="notes">실험 노트에 예상 적기</button></div></section>
       <section class="card theory-card"><h3>세 방법은 어디가 다를까요?</h3><div class="theory-table-wrap" role="region" aria-label="PID LQR LMPC 비교" tabindex="0"><table><thead><tr><th>비교 기준</th><th>PID + 팔 피드백</th><th>LQR</th><th>LMPC</th></tr></thead><tbody><tr><th>명령을 정하는 방법</th><td>현재·누적·변화율의 합에 팔 피드백 추가</td><td>모델·비용으로 구한 K와 현재 상태의 곱</td><td>현재 상태에서 제한 안의 미래 입력 계획 계산</td></tr><tr><th>설정에서 바꾸는 것</th><td>P·I·D 기준 게인의 배율</td><td>상태와 힘의 중요도 Q·R</td><td>Q·R, 예측 길이 N</td></tr><tr><th>힘의 상한</th><td>합산한 명령을 제한, I 누적 조절 가능</td><td>계산한 명령을 상한에서 제한</td><td>계획을 계산할 때부터 입력 제한 포함</td></tr><tr><th>그래프에서 볼 것</th><td>흔들림, 누적, 상한 도달</td><td>오차와 힘 사용의 절충</td><td>예측, 상한, 재계획과 실제 응답</td></tr></tbody></table></div><p class="theory-note">세 방법 모두 다음 측정값을 받아 명령을 다시 계산합니다. 결과는 게인·시작 상태·마찰·상한에 따라 달라지며, 어떤 방법이 항상 우수하다고 정해져 있지는 않습니다.</p></section>
-      <details class="reference"><summary>공통 기호와 실험 조건 다시 보기</summary><div class="referenceBody"><p id="formula"></p><p>상태는 [팔 각도, 진자 직립 오차, 팔 각속도, 진자 각속도]입니다. 게인 계산은 직립점에서 선형화하고, 실험은 기존 비선형 Furuta 모델을 사용합니다. Q와 R은 게인을 계산하는 점수 기준이며 신경망을 학습하지 않습니다.</p><p>PID에는 팔의 위치·속도 피드백을 함께 씁니다. P·D 기본값은 기준 LQR 게인을 출발점으로 정했으므로 기본 PD와 LQR의 결과가 같을 수 있습니다. 슬라이더는 이 기준의 배율입니다.</p><p>LMPC는 입력 상한을 포함한 4상태 QP를 매 주기 풉니다. 종단 비용은 LQR 해입니다. 입력 제한이 작동하지 않으면 LQR과 같은 결과가 나올 수 있습니다. 각도·속도에는 QP 제약을 두지 않습니다.</p><p>모터 명령과 힘 RMS는 비율입니다. 1의 기준 토크는 2.52 N·m이며, 보정 모델의 실제 토크에는 추가 제한이 적용됩니다.</p><p>시뮬레이션은 직립 근처 또는 아래 자세에서 시작하는 10초 실험을 선택할 수 있습니다. 실제 키트는 수평 측정 후 자동 스윙업과 선택한 제어기의 직립 유지를 수행합니다. 실물의 스윙업 설정과 게인은 시험 전 후보이며, 시뮬레이션 통과가 실물 성공을 보장하지 않습니다. 기울기·속도·계산 실패 등의 종료 사유는 실험 기록에 남깁니다.</p></div></details>
+      <details class="reference"><summary>공통 기호와 실험 조건 다시 보기</summary><div class="referenceBody"><p id="formula"></p><p>상태는 [팔 각도, 진자 직립 오차, 팔 각속도, 진자 각속도]입니다. 게인 계산은 직립점에서 선형화하고, 실험은 기존 비선형 Furuta 모델을 사용합니다. Q와 R은 오차와 입력의 비용 가중치이며 신경망을 학습하지 않습니다.</p><p>PID에는 팔의 위치·속도 피드백을 함께 씁니다. P·D 기본값은 기준 LQR 게인을 출발점으로 정했으므로 기본 PD와 LQR의 결과가 같을 수 있습니다. 슬라이더는 이 기준의 배율입니다.</p><p>LMPC는 입력 상한을 포함한 4상태 QP를 매 주기 풉니다. 종단 비용은 LQR 해입니다. 입력 제한이 작동하지 않으면 LQR과 같은 결과가 나올 수 있습니다. 각도·속도에는 QP 제약을 두지 않습니다.</p><p>모터 지령 u와 그 RMS는 단위 없는 비율입니다. 실제 힘·전력을 측정한 값이 아닙니다. 1의 기준 토크는 2.52 N·m이며, 보정 모델의 계산 토크에는 추가 제한이 적용됩니다.</p><p>시뮬레이션은 직립 근처 또는 아래 자세에서 시작하는 10초 실험을 선택할 수 있습니다. rev22 CAD 기반 모델에 기존 마찰·센서 보정값을 적용했으며, 개별 키트의 물성을 새로 측정한 모델은 아닙니다. 실제 키트는 수평 측정 후 자동 스윙업과 선택한 제어기의 직립 유지를 수행합니다. 실물의 스윙업 설정과 게인은 시험 전 후보이며, 시뮬레이션 통과가 실물 성공을 보장하지 않습니다. 기울기·속도·계산 실패 등의 종료 사유는 실험 기록에 남깁니다.</p></div></details>
 </section>
 <section id="settingsPanel" class="tabPanel" role="tabpanel" aria-labelledby="settingsTab" data-lab-panel="settings" tabindex="0" hidden>
     <section class="card settings" aria-label="실험 설정">
@@ -116,7 +116,7 @@
         <label class="rangeField" for="limit"><span>힘의 상한</span><output for="limit"></output><input id="limit" type="range" min="0.05" max="1" step="0.05" value="0.8"></label><p class="hint">스윙업과 직립 유지에 쓰는 모터 명령의 최대 크기입니다. 1이 기준입니다. 실제 키트의 준비 단계인 수평 측정은 별도의 기존 설정(0.6 A 펄스)을 사용합니다.</p>
         <details class="advanced"><summary>흔들기 · 실험 환경</summary>
           <label class="selectField" for="disturbance">2초에 살짝 흔들기<select id="disturbance"><option value="0">없음</option><option value="0.2">+0.2 rad/s</option><option value="-0.2">−0.2 rad/s</option></select></label>
-          <label class="selectField" for="plant">실험 환경<select id="plant"><option value="ideal">원리 보기 · 마찰 단순화</option><option value="calibrated">실물 보정 · 센서와 마찰 포함</option></select></label>
+          <label class="selectField" for="plant">실험 환경<select id="plant"><option value="ideal">원리 보기 · 마찰 단순화</option><option value="calibrated">보정 모델 · 센서와 마찰 포함</option></select></label>
           <p id="plantNote" class="hint"></p>
         </details>
       </section>
@@ -132,7 +132,7 @@
         <section class="card mechanism" id="detailPanel"><div class="sectionHead"><h2 id="detailTitle">명령을 만드는 과정</h2><span class="subtleLabel">제어기 안 들여다보기</span></div><p id="detailText"></p><div class="chart compact" id="predictionChart" hidden></div><div id="components" class="components"></div></section>
         <section class="card recordsCard" id="recordsSection">
           <div class="sectionHead"><div><h2>실험 기록 <span id="recordCount" class="countBadge">0개 기록 · 0개 비교</span></h2><p class="hint">최대 3개를 선택해 그래프에서 겹쳐 보세요.</p></div><button id="csv" class="secondary" disabled>CSV 받기 <span aria-hidden="true">↓</span></button></div>
-          <div class="tableScroll" tabindex="0" role="region" aria-label="실험 기록 표"><table><thead><tr><th>선택</th><th>방법 · 환경</th><th>처음 각도 / 상한</th><th>평균 오차</th><th>힘 RMS</th><th>실행 상태</th></tr></thead><tbody id="records"></tbody></table></div>
+          <div class="tableScroll" tabindex="0" role="region" aria-label="실험 기록 표"><table><thead><tr><th>선택</th><th>방법 · 환경</th><th>처음 각도 / 상한</th><th>평균 오차</th><th>지령 RMS</th><th>실행 상태</th></tr></thead><tbody id="records"></tbody></table></div>
           <div id="recordsEmpty" class="emptyState"><span aria-hidden="true">＋</span><div><b>첫 번째 실험을 기다리고 있어요</b><p>왼쪽의 ‘시작하기’를 누르면 여기에 기록이 쌓입니다.</p></div></div>
           <p class="recordNote">최근 12개 기록을 보관합니다. 화면을 닫기 전에 CSV 또는 학습 기록 JSON을 저장하세요. JSON에는 실물 제어 설정과 종료 사유도 담깁니다. 실물의 전체 오차에는 스윙업 구간이 포함되므로 직립 유지 성능과 구분하세요. 앱에서 받지 못한 진단값은 빈칸으로 남깁니다.</p>
         </section>
