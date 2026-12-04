@@ -96,10 +96,12 @@
       var ub = $(".ubar"), f = Math.max(-1, Math.min(1, s.u));
       ub.style.width = Math.abs(f) * 50 + "%";
       ub.style.left = (f < 0 ? 50 + f * 50 : 50) + "%";
-      var rw = extra.reward === undefined ? 0 : extra.reward;
-      $(".rw").textContent = Math.abs(rw) >= 10 ? rw.toFixed(0) : rw.toFixed(2);
-      var v = extra.value === undefined ? 0 : extra.value;
-      $(".vbar").style.width = Math.max(0, Math.min(1, v)) * 100 + "%";
+      var rw = extra.reward;
+      $(".rw").textContent = !Number.isFinite(rw) ? '—' : Math.abs(rw) >= 10 ? rw.toFixed(0) : rw.toFixed(2);
+      var v = extra.value, hasValue = Number.isFinite(v);
+      $(".vbar").style.width = (hasValue ? Math.max(0, Math.min(1, v)) * 100 : 0) + "%";
+      $(".vbar").parentNode.hidden = !hasValue;
+      $(".vnote").textContent = hasValue ? '모델 예상' : '표시 안 함';
       var tend = extra.tend || 10;
       $(".time").textContent = s.t.toFixed(1);
       $(".tend").textContent = tend.toFixed(1);

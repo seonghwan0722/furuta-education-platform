@@ -25,7 +25,11 @@ const {_electron:electron}=require(process.env.RUNTIME_NODE_MODULES+'/playwright
     assert.equal(await page.locator('#lpChart').isVisible(),false);
     await page.locator('[data-tab="graphs"]').click();
     assert.equal(await page.locator('#chLearn').isVisible(),false);
-    assert.match(await page.locator('#graphCurveSource').innerText(),/추정 그래프는 표시하지 않습니다/);
+    assert.match(await page.locator('#graphCurveSource').innerText(),/추가 학습 곡선은 없습니다/);
+    assert.match(await page.locator('#mRate').innerText(),/\d+\/40/);
+    assert.equal((await page.locator('#mRate').innerText()).includes('%'),false);
+    assert.equal(await page.locator('.vnote').innerText(),'모델 예상');
+    assert.notEqual(await page.locator('.rw').innerText(),'0.00');
     await page.locator('#btnStart').click();await page.waitForFunction(()=>!document.getElementById('btnStart').disabled);
     assert.equal(await page.locator('#learningContextTitle').innerText(),'기존 정책 재실행');
     // Force the difficult-to-reproduce candidate rejection branch, retaining real playback and safety evaluation.
@@ -40,6 +44,11 @@ const {_electron:electron}=require(process.env.RUNTIME_NODE_MODULES+'/playwright
     assert.match(await page.locator('#learningOutcomeReason').innerText(),/개선되지 않아 출발 정책/);
     assert.match(await page.locator('#lpCurveSource').innerText(),/곡선과 실제 재생 정책은 다릅니다/);
     assert.equal(await page.locator('#lpChart').isVisible(),true);
+    await page.locator('[data-m="guide"]').click();
+    await page.locator('[data-tab="graphs"]').click();
+    assert.equal(await page.locator('#learningContextTitle').innerText(),'정책 준비 전');
+    assert.equal(await page.locator('#chLearn').isVisible(),true,'editing a rule must not hide the saved CEM record');
+    assert.match(await page.locator('#graphCurveSource').innerText(),/3회 기록.*CEM/);
     if(process.env.BLOCK_SCREENSHOTS){
       fs.mkdirSync(process.env.BLOCK_SCREENSHOTS,{recursive:true});
       const png=await app.evaluate(async({BrowserWindow})=>(await BrowserWindow.getAllWindows()[0].webContents.capturePage(undefined,{stayHidden:true,stayAwake:true})).toPNG().toString('base64'));

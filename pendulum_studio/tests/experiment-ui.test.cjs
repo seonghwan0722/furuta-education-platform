@@ -56,6 +56,9 @@ const server = http.createServer((req, res) => {
     });
     await page.locator('#mConn').click();await page.locator('.devcard').first().click();await page.locator('#devConnect').click();await page.locator('#devConnected').waitFor();await page.locator('#devClose').click();
     await page.locator('#lpKit').click();await page.waitForFunction(()=>!document.getElementById('btnStart').disabled);
+    assert.equal(await page.locator('.vnote').innerText(),'표시 안 함','nominal simulation return must not appear as a kit prediction');
+    assert.equal(await page.locator('.vbar').isVisible(),false);
+    assert.ok(Number(await page.locator('.rw').innerText())>0,'keep the measured final sample reward after playback');
     const withKit=await save();assert.equal(withKit.results.rows.length,5);assert.equal(withKit.results.rows[0].snapshot.source,'fake');assert.deepEqual(withKit.results.rows.slice(1),repeated.results.rows,'kit execution must not overwrite any simulation record');assert.match(await page.locator('#lpMetrics').innerText(),/시뮬레이션 4회/);
     await page.getByLabel('기록 분석 B',{exact:true}).selectOption('5');assert.match(await page.locator('.record-grid').innerText(),/가상 키트/);
     await page.getByRole('button',{name:'A 정책 보관',exact:true}).click();const archived=await save();const ar=archived.results.rows.find(r=>r.checkpoint);assert.ok(ar);assert.equal(ar.checkpoint.key,'s1e1');

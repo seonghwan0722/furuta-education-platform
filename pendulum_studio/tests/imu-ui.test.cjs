@@ -2,7 +2,7 @@
 const fs = require('node:fs'), path = require('node:path'), http = require('node:http');
 const assert = require('node:assert/strict');
 const {chromium} = require(process.env.RUNTIME_NODE_MODULES + '/playwright');
-const root = path.resolve(__dirname, '../src'), out = path.resolve(__dirname, '../design/imu_validation');
+const root = path.resolve(__dirname, '../src'), out = process.env.BLOCK_SCREENSHOTS || path.resolve(__dirname, '../design/imu_validation');
 fs.mkdirSync(out, {recursive: true});
 const types = {'.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.png':'image/png', '.svg':'image/svg+xml'};
 const server = http.createServer((req, res) => {
@@ -18,12 +18,13 @@ const server = http.createServer((req, res) => {
 function installMock() {
   const lineHandlers = [], closeHandlers = [];
   const mock = window.__imuMock = {status:'ok', roll:2.4, pitch:-1.7, tilt:2.94,
-    reply:true, imu1:true, seq:0, commands:[], checkDelay:800};
+    reply:true, imu1:true, seq:0, commands:[], checkDelay:800,
+    ports:[{path:'COM-IMU-TEST', friendlyName:'MPU-9250 가상 키트'}]};
   const send = (line, delay=5) => setTimeout(() => lineHandlers.forEach(fn => fn(line)), delay);
   mock.emit = line => send(line);
   window.studio = {serial:{
     available:async () => true,
-    list:async () => [{path:'COM-IMU-TEST', friendlyName:'MPU-9250 가상 키트'}],
+    list:async () => mock.ports,
     open:async () => true,
     close:async () => { closeHandlers.forEach(fn => fn()); return true; },
     onLine:fn => lineHandlers.push(fn), onClosed:fn => closeHandlers.push(fn), onError:() => {},
@@ -44,6 +45,55 @@ function installMock() {
       return true;
     }
   }};
+}
+
+async function assertChooserItemVisible(item) {
+  const result = await item.evaluate(el => {
+    el.scrollIntoView({block:'center', inline:'nearest'});
+    const dialog = el.closest('[role="dialog"]');
+    const header = dialog.querySelector('header').getBoundingClientRect();
+    const footer = dialog.querySelector('footer').getBoundingClientRect();
+    const rect = el.getBoundingClientRect();
+    const x = (rect.left + rect.right) / 2;
+    const visibleAt = y => el.contains(document.elementFromPoint(x, y));
+    return {
+      controlsInView:header.top >= 0 && footer.bottom <= innerHeight + 1,
+      betweenControls:rect.top >= header.bottom - 1 && rect.bottom <= footer.top + 1,
+      unobstructed:visibleAt(rect.top + 2) && visibleAt(rect.bottom - 2),
+      fitsWidth:rect.left >= 0 && rect.right <= innerWidth + 1 && dialog.scrollWidth <= dialog.clientWidth + 1
+    };
+  });
+  for (const [check, ok] of Object.entries(result))
+    assert.ok(ok, `${item} – ${check}`);
+}
+
+async function checkChooserLayout(page) {
+  const dialog = page.getByRole('dialog', {name:'키트 연결하기'});
+  const cards = dialog.locator('.devcard');
+  const ports = Array.from({length:9}, (_, i) => ({path:'COM' + (i + 1), friendlyName:'USB 직렬 포트'}));
+  ports.push({path:'/dev/serial/by-id/' + 'a'.repeat(96), friendlyName:'USB-Serial-' + 'b'.repeat(110)});
+  await page.evaluate(ports => { window.__imuMock.ports = ports; }, ports);
+  await dialog.locator('#devRefresh').click();
+  await cards.nth(ports.length - 1).waitFor();
+  await dialog.locator('.device-help summary').click();
+  for (const width of [1100, 430]) {
+    await page.setViewportSize({width, height:width === 1100 ? 720 : 600});
+    await assertChooserItemVisible(dialog.locator('.imu-target'));
+    await assertChooserItemVisible(cards.first());
+    await assertChooserItemVisible(cards.last());
+    assert.ok(await cards.last().evaluate(el => el.scrollWidth <= el.clientWidth + 1),
+      'a long port identifier and device name fit the port card');
+    await cards.last().focus();
+    await cards.last().press('Space');
+    assert.equal(await cards.last().getAttribute('aria-pressed'), 'true');
+    assert.ok(await cards.last().evaluate(el => document.activeElement === el), 'selecting a port keeps keyboard focus');
+    await assertChooserItemVisible(dialog.locator('.device-help li').last());
+  }
+  await dialog.locator('#devDisconnect').click();
+  await page.evaluate(() => { window.__imuMock.ports = []; });
+  await dialog.locator('#devRefresh').click();
+  await assertChooserItemVisible(dialog.locator('.device-empty'));
+  assert.equal(await dialog.locator('#devConnect').isDisabled(), true);
 }
 
 (async () => {
@@ -132,8 +182,9 @@ function installMock() {
     await waitState('unsupported');
     await page.waitForTimeout(600);
     assert.equal(await page.evaluate(() => window.__imuMock.commands.filter(line => line.startsWith('U ')).length), before, 'older receivers are not polled');
+    await checkChooserLayout(page);
     assert.deepEqual(errors, []);
-    console.log('PASS IMU UI: first connection, live angles, stationary hold, no automatic motor command, movement/stale/unavailable recovery, classical bridge, paused checks, old receiver, accessibility and 2 viewport sizes');
+    console.log('PASS IMU UI: first connection, live angles, stationary hold, no automatic motor command, movement/stale/unavailable recovery, classical bridge, paused checks, old receiver, accessibility and responsive kit chooser');
   } finally {
     await browser.close();
     server.close();

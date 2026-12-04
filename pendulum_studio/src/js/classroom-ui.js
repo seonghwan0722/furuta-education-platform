@@ -15,26 +15,38 @@
       b.onclick=()=>{tab=key;paint();};
     }
     const preview=panels.preview;
-    preview.append(el('h3','이 자세에서는 몇 점일까요?'),el('p','슬라이더로 한 순간의 상태를 정해 보세요. 정책을 학습하거나 키트를 움직이지 않고, 현재 규칙의 점수만 계산합니다.','inquiry-note'));
+    preview.append(el('h3','이 상태에서 정책은 어떻게 행동할까요?'),el('p','상태 설정 → 정책이 모터 지령 선택 → 현재 보상 규칙으로 점수 계산. 현재 정책이 없으면 최근 준비한 정책을 사용합니다. 실제 키트를 움직이거나 다음 상태로 진행하지 않습니다.','inquiry-note'));
+    const policyNote=el('p',undefined,'inquiry-policy-note');policyNote.id='inquiryPolicySource';policyNote.setAttribute('role','status');preview.append(policyNote);
     const workspace=el('div',undefined,'inquiry-work'),visual=el('div',undefined,'inquiry-visual'),controls=el('div',undefined,'inquiry-controls');workspace.append(visual,controls);preview.append(workspace);
     visual.innerHTML='<svg viewBox="0 0 240 190" role="img" aria-label="미리보기 진자 자세"><line x1="120" y1="185" x2="120" y2="20" stroke="#c7cfde" stroke-dasharray="4 4"/><rect x="96" y="105" width="48" height="8" rx="4" fill="#ccd5e5"/><line class="preview-rod" x1="120" y1="160" x2="120" y2="45" stroke="#3b6de4" stroke-width="7" stroke-linecap="round"/><circle class="preview-tip" cx="120" cy="45" r="10" fill="#eea437"/></svg>';
     const score=el('strong','—','preview-score');score.setAttribute('aria-live','polite');visual.append(el('span','이 순간의 점수'),score);
     const inputs={};
-    for(const [key,label,min,max,step,value,unit] of [['phi','직립에서 기울기',-180,180,1,0,'°'],['w','진자 각속도',-25,25,.1,0,'rad/s'],['v','팔 각속도',-20,20,.1,0,'rad/s'],['u','모터 지령',-1,1,.01,0,''],['th','팔 각도',-180,180,1,0,'°']]){
+    for(const [key,label,min,max,step,value,unit] of [['phi','직립에서 기울기',-180,180,1,0,'°'],['w','진자 각속도',-25,25,.1,0,'rad/s'],['v','팔 각속도',-20,20,.1,0,'rad/s'],['th','팔 각도',-180,180,1,0,'°']]){
       const line=el('label'),caption=el('span',label),out=el('output'),input=el('input');input.type='range';input.min=min;input.max=max;input.step=step;input.value=value;input.id='inquiry-'+key;input.setAttribute('aria-label',label);line.htmlFor=input.id;line.append(caption,out,input);controls.append(line);inputs[key]=input;
       input.oninput=()=>{out.textContent=input.value+' '+unit;calculate(true);};out.textContent=value+' '+unit;
     }
+    const actionBox=el('div',undefined,'inquiry-action-result'),actionOut=el('output','—');actionOut.id='inquiry-u';actionOut.setAttribute('aria-label','정책이 선택한 모터 지령');
+    actionBox.append(el('b','정책이 선택한 모터 지령'),actionOut,el('p','−1~1의 정규화 지령 · 부호는 회전 방향, 절댓값은 지령 크기','inquiry-note'));controls.append(actionBox);
     const problems=el('p',undefined,'inquiry-warning');problems.setAttribute('role','status');preview.append(problems);
     const bars=el('div',undefined,'reward-bars');preview.append(el('h3','어떤 규칙이 점수를 더하고 뺐을까요?'),bars);
     const traceTools=el('div',undefined,'inquiry-actions'),back=el('button','이전'),next=el('button','다음 한 단계'),reset=el('button','처음부터'),focus=el('button','해당 블록 보기');traceTools.append(back,next,reset,focus);
     const traceStatus=el('p'),detail=el('div',undefined,'trace-detail');detail.setAttribute('aria-live','polite');preview.append(el('h3','계산을 한 단계씩 따라가기'),traceTools,traceStatus,detail);
     back.onclick=()=>{at=Math.max(-1,at-1);drawTrace();};next.onclick=()=>{at++;drawTrace();};reset.onclick=()=>{at=-1;drawTrace();};focus.onclick=()=>{const e=trace?.events[at];if(e?.id)h.focus(e.id);};
     function calculate(force){
-      const r=h.rule(),values=Object.values(inputs).map(x=>+x.value),key=r.key+'|'+JSON.stringify(h.model().variables)+'|'+values.join(',');
+      const r=h.rule(),p=h.previewPolicy(),values=Object.values(inputs).map(x=>+x.value),key=r.key+'|'+JSON.stringify(h.model().variables)+'|'+values.join(',')+'|'+[p?.id,p?.label,p?.matches].join(':');
       if(!force&&key===traceKey)return;traceKey=key;at=-1;
-      try{trace=r.debug(+inputs.phi.value*Math.PI/180,+inputs.w.value,+inputs.v.value,+inputs.u.value,+inputs.th.value*Math.PI/180);}catch(e){trace={value:0,events:[],issues:[{message:e.message}]};}
-      const bad=trace.issues.some(x=>x.level==='error'||!x.level);problems.hidden=!trace.issues.length;problems.textContent=trace.issues.map(x=>x.message).join(' ');score.textContent=bad?'계산 확인 필요':fmt(trace.value);
       const a=+inputs.phi.value*Math.PI/180,x=120+100*Math.sin(a),y=105-75*Math.cos(a);visual.querySelector('line.preview-rod').setAttribute('y1','105');visual.querySelector('line.preview-rod').setAttribute('x2',x);visual.querySelector('line.preview-rod').setAttribute('y2',y);visual.querySelector('circle').setAttribute('cx',x);visual.querySelector('circle').setAttribute('cy',y);
+      actionOut.textContent='—';delete actionOut.dataset.action;
+      policyNote.dataset.mismatch=String(!!p&&!p.matches);
+      policyNote.textContent=p?p.label+' · '+p.source+' / 점수: 현재 보상 규칙'+(p.matches?'':' · 정책 준비 당시와 규칙·학습 조건이 다릅니다. 새 규칙으로 다시 학습한 정책은 아닙니다.'):'사용할 정책이 없습니다. 시뮬레이션의 ‘학습하기’로 정책을 준비하거나 정책이 포함된 수업 파일을 불러오세요.';
+      if(!p){trace=null;score.textContent='—';problems.hidden=true;bars.replaceChildren(el('p','정책을 준비하면 선택한 지령과 점수 기여도가 표시됩니다.'));drawTrace();return;}
+      try{
+        const state={phi:a,arm:+inputs.th.value*Math.PI/180,pendVelocity:+inputs.w.value,armVelocity:+inputs.v.value};
+        const result=PS.PolicyPreview.evaluate(p.mlp,p.model,state);
+        actionOut.textContent=fmt(result.action);actionOut.dataset.action=String(result.action);
+        trace=r.debug(state.phi,state.pendVelocity,state.armVelocity,result.action,state.arm);
+      }catch(e){trace={value:0,events:[],issues:[{message:e.message}]};}
+      const bad=trace.issues.some(x=>x.level==='error'||!x.level);problems.hidden=!trace.issues.length;problems.textContent=trace.issues.map(x=>x.message).join(' ');score.textContent=bad?'계산 확인 필요':fmt(trace.value);
       const grouped=new Map();for(const e of trace.events.filter(e=>e.kind==='score')){const key=e.id||e.label;const old=grouped.get(key)||{label:e.label,value:0,count:0};old.value+=e.value;old.count++;grouped.set(key,old);}
       bars.replaceChildren();const max=Math.max(1,...[...grouped.values()].map(x=>Math.abs(x.value)));
       if(!grouped.size||bad)bars.append(el('p',bad?'계산 오류를 고친 뒤 점수 기여도를 확인하세요.':'실행된 점수 블록이 없습니다.'));
@@ -44,7 +56,7 @@
     function drawTrace(){
       const events=trace?.events||[];at=Math.min(at,events.length-1);back.disabled=at<0;next.disabled=at>=events.length-1;reset.disabled=at<0;const e=events[at];focus.disabled=!e?.id;
       traceStatus.textContent=(at+1)+' / '+events.length+' 단계 · 선택된 조건과 반복 경로만 실행합니다.';
-      detail.replaceChildren();if(!e){detail.append(el('p','「다음 한 단계」를 눌러 값 → 조건 → 변수 → 점수 순서를 확인하세요.'));return;}
+      detail.replaceChildren();if(!e){detail.append(el('p',trace?'「다음 한 단계」를 눌러 값 → 조건 → 변수 → 점수 순서를 확인하세요.':'정책을 준비한 뒤 계산 과정을 확인하세요.'));return;}
       const names={value:'값 계산',condition:'조건 판단',variable:'변수 변경',score:'점수 반영',repeat:'반복 횟수',iteration:'반복 시작',control:'흐름 이동',break_loop:'반복 중단',continue_loop:'다음 반복으로'};
       detail.append(el('b',(names[e.kind]||e.kind)+' · '+e.label),el('p','결과 '+(typeof e.value==='boolean'?(e.value?'참':'거짓'):fmt(e.value))+' / 누적 보상 '+fmt(e.total)+(e.loop?' / 반복 '+e.loop+'회차':'')));
       const vars=Object.entries(e.vars||{}).map(([k,v])=>(h.model().variables?.[k]||k)+' = '+fmt(v));detail.append(el('p',vars.length?vars.join(' · '):'아직 대입한 변수가 없습니다.'));
@@ -74,7 +86,7 @@
     }
     csv.onclick=()=>{const safe=v=>'"'+String(v??'').replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';const rows=[['시험','규칙','준비 방식','환경','시간_s','직립합계_s','포착_s','포착후_MAE_deg','지령_RMS'],...h.rows().map(r=>[r.no,r.label,r.snapshot?.learningSource,r.snapshot?.source,r.analysis?.duration,r.analysis?.uprightSeconds,r.analysis?.captureTime,r.analysis?.postCaptureMAE,r.analysis?.rmsAction])];const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(row=>row.map(safe).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=el('a');a.href=url;a.download='탐구_실험요약.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
     const records=new PS.ExperimentUI(panels.records,h);
-    function paint(){if(tab!=='records')records.pause();records.refresh();nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.inquiry===tab)));for(const k of Object.keys(panels))panels[k].hidden=k!==tab;status.textContent=h.source()+' · 시험은 정책 평가 단계입니다.';calculate(false);paintMission();drawCompare();}
+    function paint(){if(tab!=='records')records.pause();records.refresh();nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.inquiry===tab)));for(const k of Object.keys(panels))panels[k].hidden=k!==tab;status.textContent=tab==='preview'?'설정한 상태에서 정책의 선택과 즉시 점수를 살펴봅니다.':h.source()+' · 저장된 시험 결과를 비교합니다.';calculate(false);paintMission();drawCompare();}
     this.refresh=paint;this.reset=()=>{selection=['',''];traceKey='';paint();};paint();
   };
   PS.LessonSession=function(h){
