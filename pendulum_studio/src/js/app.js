@@ -1621,7 +1621,7 @@
     });
     id("examples").querySelectorAll("button").forEach(function (b) { b.disabled = lock; });
     id("guideHint").textContent = HINT[st.step]();
-    id("wroteBox").style.visibility = st.step <= 1 ? "hidden" : "visible";
+    id("wroteBox").style.visibility = st.step === 0 ? "hidden" : "visible";
     controlEvent('status', controlStatus());
     if(inquiry && st.tab==="inquiry")inquiry.refresh();
     paintPlay();

@@ -54,6 +54,8 @@ const server = http.createServer((req, res) => {
     await page.locator('[data-inquiry="mission"]').click();
     await page.getByRole('textbox',{name:'01 예상',exact:true}).fill('같은 정책도 시험마다 독립 기록이 남을 것이다.');
     await page.locator('[data-step="0"]').click();
+    const prediction = page.getByRole('checkbox', {name:'학습지에 예상을 적었어요', exact:true});
+    assert.equal(await prediction.isVisible(), false);
     const primer=page.frameLocator('#primerFrame');await primer.locator('[data-topic="grid"]').click();await primer.locator('#trainHundred').click();
     await primer.locator('[data-topic="bandit"]').click();await primer.getByRole('button',{name:'직접 선택 A',exact:true}).click();
     await page.locator('[data-step="2"]').click();
@@ -65,7 +67,17 @@ const server = http.createServer((req, res) => {
     const before=await save();assert.equal(before.v,5);assert.equal(before.classroom.primer.history.length,100);assert.equal(before.classroom.primer.bandit.n[0],1);assert.equal(before.classroom.control.records.length,3);assert.equal(before.classroom.control.fields.qAngle,'50');
     // Speed only the simulation clock; the controller and physics still execute.
     await page.evaluate(()=>{const run=PS.runEpisode;PS.runEpisode=(dev,ctrl,opt)=>run(dev,ctrl,{...opt,speed:dev.kind==='sim'?20:1});});
-    await page.locator('#wrote').check();await page.locator('#btnStart').click();await page.waitForFunction(()=>!document.getElementById('btnStart').disabled);const first=await save();assert.equal(first.results.rows.length,1);
+    await page.locator('[data-step="1"]').click();
+    assert.equal(await prediction.isVisible(), true);
+    await prediction.press('Space');
+    assert.equal(await prediction.isChecked(), true);
+    await page.locator('[data-step="2"]').click();
+    assert.equal(await prediction.isChecked(), true);
+    await page.locator('[data-tab="intro"]').click();
+    assert.equal(await prediction.isChecked(), true);
+    await page.locator('[data-step="2"]').click();
+    await page.locator('#btnStart').click();await page.waitForFunction(()=>!document.getElementById('btnStart').disabled);const first=await save();assert.equal(first.results.rows.length,1);
+    assert.equal(first.progress.wrote, true);
     await page.locator('[data-tab="inquiry"]').click();await page.locator('[data-inquiry="preview"]').click();
     for(const [key,value] of [['phi','30'],['th','45'],['w','2'],['v','-3']]){await page.locator('#inquiry-'+key).fill(value);await page.locator('#inquiry-'+key).dispatchEvent('input');}
     const expected=await page.evaluate(policy=>{
