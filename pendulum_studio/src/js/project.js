@@ -262,7 +262,7 @@
     object(value, "실험 요약");
     return {
       up: optionalNumber(value.up, "직립 시간"), force: optionalNumber(value.force, "평균 힘"), arm: optionalNumber(value.arm, "팔 회전량"),
-      hold: extraNumber(value.hold, "직립 유지 시간"), power: extraNumber(value.power, "모터 출력 크기"), secs: extraNumber(value.secs, "실행 시간")
+      hold: extraNumber(value.hold, "직립 유지 시간"), power: extraNumber(value.power, "평균 지령 크기"), secs: extraNumber(value.secs, "실행 시간")
     };
   }
   function results(value) {

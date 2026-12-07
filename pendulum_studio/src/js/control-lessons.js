@@ -72,7 +72,7 @@
         </section>
         <section class="card theory-card">
           <h3>오차 하나만 보고 좋은 제어라고 판단하지 마세요</h3>
-          <div class="theory-table-wrap" tabindex="0" role="region" aria-label="LQR 비교 실험의 관찰점"><table><thead><tr><th>한 가지만 바꾸기</th><th>예상할 절충</th><th>함께 볼 값</th></tr></thead><tbody><tr><td>진자 Q 높이기</td><td>진자 기울기를 더 비싸게 평가</td><td>기울기 오차 · 힘 RMS · 상한 도달</td></tr><tr><td>팔 Q 높이기</td><td>팔의 시작 위치 이탈을 더 비싸게 평가</td><td>팔 움직임 · 진자 균형의 변화</td></tr><tr><td>R 높이기</td><td>같은 입력 사용의 비용 증가</td><td>힘 RMS · 오차 · 종료 여부</td></tr></tbody></table></div>
+          <div class="theory-table-wrap" tabindex="0" role="region" aria-label="LQR 비교 실험의 관찰점"><table><thead><tr><th>한 가지만 바꾸기</th><th>예상할 절충</th><th>함께 볼 값</th></tr></thead><tbody><tr><td>진자 Q 높이기</td><td>진자 기울기를 더 비싸게 평가</td><td>기울기 오차 · 지령 RMS · 상한 도달</td></tr><tr><td>팔 Q 높이기</td><td>팔의 시작 위치 이탈을 더 비싸게 평가</td><td>팔 움직임 · 진자 균형의 변화</td></tr><tr><td>R 높이기</td><td>같은 입력 사용의 비용 증가</td><td>지령 RMS · 오차 · 종료 여부</td></tr></tbody></table></div>
           <p class="theory-note">기본 PD와 기본 LQR이 같게 보일 수 있습니다. 이 앱의 기본 PD는 같은 기준 K에서 시작하도록 구성되어 있습니다.</p>
         </section>
       </div>`,

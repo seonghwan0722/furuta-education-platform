@@ -47,13 +47,15 @@ const server = http.createServer((req, res) => {
     });assert.equal(savedDuringInput,true,'continuous edits must not starve autosave');
     await page.locator('[data-tab="inquiry"]').click();
     await page.locator('#inquiry-phi').fill('90');await page.locator('#inquiry-phi').dispatchEvent('input');
-    const expected=await page.evaluate(()=>PS.reward.basic(1,1).fn(Math.PI/2,0,0,0));
-    assert.equal(await page.locator('.preview-score').innerText(),expected.toFixed(3));
-    await page.getByRole('button',{name:'다음 한 단계',exact:true}).click();assert.match(await page.locator('.trace-detail').innerText(),/직립 목표/);
+    assert.equal(await page.locator('.preview-score').innerText(),'—');
+    assert.match(await page.locator('#inquiryPolicySource').innerText(),/사용할 정책이 없습니다/);
+    assert.equal(await page.locator('#inquiry-u').evaluate(n=>n.tagName),'OUTPUT');
     if(out)await page.screenshot({path:path.join(out,'inquiry-preview.png')});
     await page.locator('[data-inquiry="mission"]').click();
     await page.getByRole('textbox',{name:'01 예상',exact:true}).fill('같은 정책도 시험마다 독립 기록이 남을 것이다.');
     await page.locator('[data-step="0"]').click();
+    const prediction = page.getByRole('checkbox', {name:'학습지에 예상을 적었어요', exact:true});
+    assert.equal(await prediction.isVisible(), false);
     const primer=page.frameLocator('#primerFrame');await primer.locator('[data-topic="grid"]').click();await primer.locator('#trainHundred').click();
     await primer.locator('[data-topic="bandit"]').click();await primer.getByRole('button',{name:'직접 선택 A',exact:true}).click();
     await page.locator('[data-step="2"]').click();
@@ -65,7 +67,28 @@ const server = http.createServer((req, res) => {
     const before=await save();assert.equal(before.v,5);assert.equal(before.classroom.primer.history.length,100);assert.equal(before.classroom.primer.bandit.n[0],1);assert.equal(before.classroom.control.records.length,3);assert.equal(before.classroom.control.fields.qAngle,'50');
     // Speed only the simulation clock; the controller and physics still execute.
     await page.evaluate(()=>{const run=PS.runEpisode;PS.runEpisode=(dev,ctrl,opt)=>run(dev,ctrl,{...opt,speed:dev.kind==='sim'?20:1});});
-    await page.locator('#wrote').check();await page.locator('#btnStart').click();await page.waitForFunction(()=>!document.getElementById('btnStart').disabled);const first=await save();assert.equal(first.results.rows.length,1);
+    await page.locator('[data-step="1"]').click();
+    assert.equal(await prediction.isVisible(), true);
+    await prediction.press('Space');
+    assert.equal(await prediction.isChecked(), true);
+    await page.locator('[data-step="2"]').click();
+    assert.equal(await prediction.isChecked(), true);
+    await page.locator('[data-tab="intro"]').click();
+    assert.equal(await prediction.isChecked(), true);
+    await page.locator('[data-step="2"]').click();
+    await page.locator('#btnStart').click();await page.waitForFunction(()=>!document.getElementById('btnStart').disabled);const first=await save();assert.equal(first.results.rows.length,1);
+    assert.equal(first.progress.wrote, true);
+    await page.locator('[data-tab="inquiry"]').click();await page.locator('[data-inquiry="preview"]').click();
+    for(const [key,value] of [['phi','30'],['th','45'],['w','2'],['v','-3']]){await page.locator('#inquiry-'+key).fill(value);await page.locator('#inquiry-'+key).dispatchEvent('input');}
+    const expected=await page.evaluate(policy=>{
+      const actor=new PS.MLP(policy),u=actor.forward(Float64Array.of(Math.cos(Math.PI/4),Math.sin(Math.PI/4),Math.cos(Math.PI+Math.PI/6),Math.sin(Math.PI+Math.PI/6),-3/PS.MODEL.obs_scale.arm,2/PS.MODEL.obs_scale.pend));
+      return {u,score:PS.reward.basic(1,1).fn(Math.PI/6,2,-3,u,Math.PI/4)};
+    },first.learning.policy);
+    assert.ok(Math.abs(Number(await page.locator('#inquiry-u').getAttribute('data-action'))-expected.u)<1e-12);
+    assert.equal(await page.locator('.preview-score').innerText(),expected.score.toFixed(3));
+    assert.match(await page.locator('#inquiryPolicySource').innerText(),/현재 정책/);
+    await page.getByRole('button',{name:'다음 한 단계',exact:true}).click();assert.match(await page.locator('.trace-detail').innerText(),/직립 목표/);
+    if(out)await page.screenshot({path:path.join(out,'inquiry-policy-preview.png')});
     await page.locator('[data-tab="inquiry"]').click();await page.locator('[data-inquiry="compare"]').click();
     assert.equal(await page.getByLabel('비교 실험 A',{exact:true}).isDisabled(),true);
     await page.locator('#btnStart').click();await page.waitForFunction(()=>!document.getElementById('btnStart').disabled);const second=await save();assert.equal(second.results.rows.length,2);assert.deepEqual(second.results.rows[1],first.results.rows[0]);assert.equal(second.results.rows[0].snapshot.learningSource,'SAC 사전 정책');
@@ -77,6 +100,9 @@ const server = http.createServer((req, res) => {
     const log=second.results.rows[0].data;assert.equal(log.t.length,500);assert.ok(Math.abs(log.t.at(-1)-10)<1e-8);
     for(let i=1;i<log.t.length;i++)assert.ok(Math.abs(log.t[i]-log.t[i-1]-.02)<1e-8,'record all 50 Hz samples even at 20x playback');
     if(out)await page.screenshot({path:path.join(out,'inquiry-comparison.png')});
+    await page.locator('[data-m="free"]').click();await page.locator('[data-tab="inquiry"]').click();await page.locator('[data-inquiry="preview"]').click();
+    assert.match(await page.locator('#inquiryPolicySource').innerText(),/최근 준비한 정책.*다릅니다/);
+    assert.ok(Math.abs(Number(await page.locator('#inquiry-u').getAttribute('data-action'))-expected.u)<1e-12,'rule edits must retain the most recent actor for preview only');
     await page.locator('#mOpen').click();await page.waitForFunction(()=>__files.reads===1);await page.locator('[data-step="0"]').click();assert.equal(await primer.locator('#episodes').innerText(),'100회');
     await page.locator('[data-step="2"]').click();await page.locator('#mControl').click();await lab.locator('body[data-lesson-ready="true"]').waitFor();assert.equal(await lab.locator('#qAngle').inputValue(),'50');assert.equal(await lab.locator('#records tr').count(),3);assert.equal(await lab.locator('#run').isEnabled(),true);await lab.locator('#back').click();await page.locator('#controlDialog').waitFor({state:'hidden'});
     const restored=await save();assert.deepEqual(restored.classroom.primer.grid,second.classroom.primer.grid);assert.deepEqual(restored.classroom.control.records,second.classroom.control.records);
@@ -90,7 +116,19 @@ const server = http.createServer((req, res) => {
     assert.equal(await page.locator('#controlDialog').isVisible(),true);assert.equal(await lab.locator('#stop').isEnabled(),true);
     await lab.locator('#stop').click();await lab.locator('#back').click();await page.locator('#controlDialog').waitFor({state:'hidden'});
     const stopped=await save();assert.equal(stopped.classroom.control.records.length,4);assert.equal(stopped.classroom.control.notes.lqr.predict,'이 수업의 LQR 예상');
+    // A saved checkpoint is the only legitimate recent actor after loading a file without a current policy.
+    await page.evaluate(project=>{
+      const r=project.results.rows[0];
+      r.checkpoint={policy:project.learning.policy,runtime:project.runtime,key:project.learning.key,seconds:project.learning.seconds};
+      project.learning=null;project.view={step:2,tab:'inquiry'};
+      __files.saved.text=JSON.stringify(project);
+    },stopped);
+    await page.locator('#mOpen').click();await page.locator('[data-tab="inquiry"]').click();await page.locator('[data-inquiry="preview"]').click();
+    assert.match(await page.locator('#inquiryPolicySource').innerText(),/2회 보관 정책/);
+    assert.notEqual(await page.locator('.preview-score').innerText(),'—');
     acceptNew=true;await page.locator('#mNew').click();acceptNew=false;
+    await page.locator('[data-step="2"]').click();await page.locator('[data-tab="inquiry"]').click();await page.locator('[data-inquiry="preview"]').click();
+    assert.equal(await page.locator('.preview-score').innerText(),'—','new project must not inherit a previous lesson actor');
     await page.locator('#mControl').click();await lab.locator('body[data-lesson-ready="true"]').waitFor();await lab.locator('[data-method="lqr"]').click();await lab.locator('#notesTab').click();
     assert.equal(await lab.locator('#predict').inputValue(),'','new projects must not inherit another project\'s local notes');
     assert.equal(await lab.locator('#records tr').count(),0);await lab.locator('#back').click();await page.locator('#controlDialog').waitFor({state:'hidden'});
